@@ -28,6 +28,33 @@ export const PATCH_NOTES_EDITED_AT = "2026-11-17";
 
 export const releaseNotes: [ReleaseNote, ...ReleaseNote[]] = [
   {
+    version: "1.17.2",
+    date: "2026-12-06",
+    summary: {
+      ko: "앱 구성 요소를 최신 버전으로 바꿔 안정성과 보안을 높였어요.",
+      en: "Updated the app's components for better stability and security.",
+    },
+    categories: [
+      {
+        type: "improvements",
+        items: [
+          {
+            ko: "앱을 이루는 구성 요소를 최신 버전으로 바꿔 안정성과 보안을 높였어요. 화면과 쓰는 방법은 그대로예요.",
+            en: "Updated the components the app is built on to their latest versions for better stability and security. Screens and features stay the same.",
+          },
+        ],
+      },
+    ],
+    storeNotes: {
+      ko: [
+        "앱을 이루는 구성 요소를 최신 버전으로 바꿔 안정성과 보안을 높였어요.",
+      ],
+      en: [
+        "Updated the components the app is built on to their latest versions for better stability and security.",
+      ],
+    },
+  },
+  {
     version: "1.17.1",
     date: "2026-11-28",
     summary: {
