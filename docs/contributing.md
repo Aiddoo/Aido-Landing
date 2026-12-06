@@ -46,7 +46,7 @@ Next.js 권장 작업은 공식 CLI `next typegen`, `next build`, `next start`�
 
 ## 의존성·보안 업데이트
 
-현재 버전은 `package.json`/`pnpm-lock.yaml`에서 관리하고 별도의 버전 표를 중복 유지하지 않습니다. npm stable/공식 보안 공지/peer 범위를 확인한 뒤 정확한 버전을 적용하고 로컬 `pnpm check`로 검증합니다. Node 타입은 런타임과 같은 24 major를 유지합니다. 2026-11-14 점검에서 Next 16.4.6·React 19.3.1이 latest stable이고, `pnpm audit`의 등록된 취약점은 전체 334개 의존성에서 0개였습니다. 등록 전 문제나 모든 환경의 안전성을 보장하는 결과는 아닙니다.
+현재 버전은 `package.json`/`pnpm-lock.yaml`에서 관리하고 별도의 버전 표를 중복 유지하지 않습니다. npm stable/공식 보안 공지/peer 범위를 확인한 뒤 정확한 버전을 적용하고 로컬 `pnpm check`로 검증합니다. 런타임은 Vercel이 지원하는 Node 26 major이고(`engines`·CI 같음) Node 타입도 같은 major를 유지합니다. 2026-12-06 점검에서 Next 16.5.0·React 19.3.1·pnpm 12.27.0이 latest stable이고, happy-dom을 거친 `ws`의 HIGH 권고(GHSA-37g9-w4hg-h9qr)를 lockfile 갱신으로 고친 뒤 `pnpm audit`의 등록된 취약점은 설치된 327개 패키지에서 0개였습니다. 등록 전 문제나 모든 환경의 안전성을 보장하는 결과는 아닙니다.
 
 보안 advisory는 npm dist-tags와 공식 수정 버전을 대조해 package/lockfile → 로컬 `pnpm check` → 리뷰 → Vercel Git 배포 순서로 처리하며, 근거 없이 canary나 개별 transitive override로 대체하지 않습니다.
 
