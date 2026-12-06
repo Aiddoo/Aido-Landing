@@ -29,7 +29,7 @@ export const PATCH_NOTES_EDITED_AT = "2026-11-17";
 export const releaseNotes: [ReleaseNote, ...ReleaseNote[]] = [
   {
     version: "1.17.2",
-    date: "2026-12-06",
+    date: "2026-12-07",
     summary: {
       ko: "앱 구성 요소를 최신 버전으로 바꿔 안정성과 보안을 높였어요.",
       en: "Updated the app's components for better stability and security.",
