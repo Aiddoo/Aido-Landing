@@ -36,8 +36,6 @@ function failureFromCode(
 export async function fetchInvitePreview(
   code: InviteCode,
 ): Promise<InvitePreview> {
-  const request = new AbortController();
-  const timeout = setTimeout(() => request.abort(), REQUEST_TIMEOUT_MS);
   try {
     const response = await fetch(
       `${API_URL}/v1/invites/${encodeURIComponent(code)}`,
@@ -45,7 +43,10 @@ export async function fetchInvitePreview(
         method: "GET",
         credentials: "omit",
         headers: { Accept: "application/json" },
-        signal: request.signal,
+        cache: "no-store",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       },
     );
     const body: unknown = await response.json().catch(() => null);
@@ -63,7 +64,5 @@ export async function fetchInvitePreview(
       : { status: "failed", failure: "unknown" };
   } catch {
     return { status: "failed", failure: "unknown" };
-  } finally {
-    clearTimeout(timeout);
   }
 }

@@ -418,6 +418,7 @@ export type MessageCatalog = {
     improvements: string;
     newRelease: string;
     latest: string;
+    submitted: string;
     closingNote: string;
     archiveTitle: string;
     archiveDescription: string;
@@ -3009,6 +3010,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
       improvements: "더 편해진 부분",
       newRelease: "첫 출시",
       latest: "최신",
+      submitted: "심사 제출",
       archiveTitle: "지난 업데이트",
       archiveDescription:
         "앱 업데이트와 서비스 개선을 월별로 모아뒀어요. 궁금한 기록을\u00a0펼쳐보세요.",
@@ -5566,6 +5568,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
       improvements: "Improvements",
       newRelease: "First release",
       latest: "Latest",
+      submitted: "Submitted for review",
       archiveTitle: "Earlier updates",
       archiveDescription:
         "Explore app updates and service improvements by month. Open a record to see what\u00a0changed.",

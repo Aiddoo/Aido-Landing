@@ -407,6 +407,22 @@ test("reduced motion shows the iPhone Duo unfolded without inline transforms", a
       await expect(element).not.toHaveAttribute("style", /transform|opacity/);
 });
 
+for (const path of [
+  "/i/invalid",
+  "/ko/invite/invalid",
+  "/en/invite/invalid",
+  "/invite/invalid",
+]) {
+  test(`keeps invite responses private on ${path}`, async ({ request }) => {
+    const response = await request.get(path);
+    expect(response.ok()).toBe(true);
+    const headers = response.headers();
+    expect(headers["referrer-policy"]).toBe("no-referrer");
+    expect(headers["cache-control"]).toContain("no-store");
+    expect(headers["x-robots-tag"]).toBe("noindex, nofollow");
+  });
+}
+
 test("a malformed invite link renders the invalid state on the server without hydration errors", async ({
   page,
 }) => {
@@ -431,4 +447,23 @@ test("a malformed invite link renders the invalid state on the server without hy
     page.getByRole("button", { name: /초대 코드 복사|Copy invite code/ }),
   ).toBeDisabled();
   expect(errors).toEqual([]);
+});
+
+test("localized pages remember real visits without rewriting cookies for prefetch or repeat visits", async ({
+  request,
+}) => {
+  const first = await request.get("/ko");
+  expect(first.headers()["set-cookie"]).toContain("NEXT_LOCALE=ko");
+  const repeat = await request.get("/ko/features");
+  expect(repeat.headers()["set-cookie"]).toBeUndefined();
+  const prefetch = await request.get("/en/features", {
+    headers: { purpose: "prefetch" },
+  });
+  expect(prefetch.headers()["set-cookie"]).toBeUndefined();
+  const home = await request.get("/");
+  expect(home.headers()["cache-control"]).toContain("no-store");
+  expect(await home.text()).toContain('lang="ko"');
+  const changed = await request.get("/en");
+  expect(changed.headers()["set-cookie"]).toContain("NEXT_LOCALE=en");
+  expect(await (await request.get("/")).text()).toContain('lang="en"');
 });

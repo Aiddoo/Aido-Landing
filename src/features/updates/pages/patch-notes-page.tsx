@@ -25,6 +25,7 @@ import {
   patchNotesUpdatedAt,
   type ReleaseCategory,
   releaseNotes,
+  reviewSubmissions,
   type UpdateNote,
   updateNotes,
 } from "@/features/updates/data/patch-notes";
@@ -101,6 +102,36 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
               </time>
             </p>
           </PageHeader>
+          {reviewSubmissions.map((submission) => (
+            <VStack
+              key={submission.version}
+              render={
+                <section
+                  id={`release-${submission.version.replaceAll(".", "-")}`}
+                />
+              }
+              gap={3}
+              className="rounded-xl bg-card p-6 shadow-card"
+            >
+              <HStack align="center" wrap="wrap" gap={2}>
+                <h2 className="font-display text-title-lg text-ink">
+                  v{submission.version}
+                </h2>
+                <span className={badgeVariants({ variant: "soft" })}>
+                  {labels.submitted}
+                </span>
+                <time
+                  dateTime={submission.submittedOn}
+                  className="text-caption text-gray-8"
+                >
+                  {formatContentDate(submission.submittedOn, locale)}
+                </time>
+              </HStack>
+              <p className="text-gray-9">
+                {keepPhrasesTogether(submission.summary[locale])}
+              </p>
+            </VStack>
+          ))}
           <UpdateCard
             release={latest}
             locale={locale}

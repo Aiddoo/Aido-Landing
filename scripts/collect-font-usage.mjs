@@ -29,7 +29,15 @@ for (const scheme of ["light", "dark"]) {
   for (const locale of ["ko", "en"]) {
     for (const path of paths) {
       const page = await browser.newPage({ colorScheme: scheme });
+      await page.route("https://www.googletagmanager.com/**", (route) =>
+        route.fulfill({ contentType: "application/javascript", body: "" }),
+      );
       await page.goto(`${origin}/${locale}${path}`, { waitUntil: "load" });
+      // load 이후에 붙는 동의 카드까지 포함해야 같은 빌드에서 같은 글자가 수집된다.
+      await page
+        .locator(`[role="region"] a[href="/${locale}/privacy"]`)
+        .first()
+        .waitFor();
       const faces = await page.evaluate(
         (families) => {
           const used = {};

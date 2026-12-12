@@ -26,6 +26,21 @@ export type UpdateNote =
 // Change this only when existing copy is edited, not on every build.
 export const PATCH_NOTES_EDITED_AT = "2026-11-17";
 
+// 두 스토어에 공개되면 submittedOn을 실제 출시일로 바꾸고 releaseNotes로 옮긴다.
+type ReviewSubmission = Pick<ReleaseNote, "version" | "summary"> & {
+  submittedOn: string;
+};
+export const reviewSubmissions: ReviewSubmission[] = [
+  {
+    version: "1.17.3",
+    submittedOn: "2026-12-12",
+    summary: {
+      ko: "앱의 안정성과 보안을 개선하고, Mac에서 사이드바가 열리며 할 일 목록이 옆으로 밀리던 문제를 고쳤어요.",
+      en: "Improved app stability and security. Fixed an issue on Mac where opening the sidebar pushed your to-do list to the side.",
+    },
+  },
+];
+
 export const releaseNotes: [ReleaseNote, ...ReleaseNote[]] = [
   {
     version: "1.17.2",
@@ -3120,12 +3135,11 @@ export const updateNotes: UpdateNote[] = [
   ...serviceUpdates.map((update) => ({ ...update, kind: "service" as const })),
 ].sort((a, b) => b.date.localeCompare(a.date));
 
-// 날짜는 YYYY-MM-DD 문자열이라 Math.max가 아니라 위 정렬과 같은 문자열 비교로 고른다.
-export const patchNotesUpdatedAt = updateNotes.reduce(
-  (latest, update) =>
-    update.date.localeCompare(latest) > 0 ? update.date : latest,
+export const patchNotesUpdatedAt = [
   PATCH_NOTES_EDITED_AT,
-);
+  ...reviewSubmissions.map(({ submittedOn }) => submittedOn),
+  ...updateNotes.map(({ date }) => date),
+].reduce((latest, date) => (date > latest ? date : latest));
 
 /** The exact plain text shared by the website clipboard and store submissions. */
 export function formatStoreNotes(release: ReleaseNote, locale: Locale): string {

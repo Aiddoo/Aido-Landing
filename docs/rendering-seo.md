@@ -15,9 +15,13 @@
 
 `[locale]/(static)/layout.tsx`의 `dynamic = "error"`는 요청 시 API나 캐시하지 않는 데이터가 공개 페이지에 들어오면 빌드를 실패시킵니다. `dynamicParams = false`는 등록하지 않은 언어·사용법·업데이트 소개 경로의 요청 시 생성을 막습니다. `pnpm seo:check`는 실제 빌드 결과에서 46개 페이지의 정적 생성·ISR 미사용, 본문의 초기 HTML 포함, canonical·hreflang·OG/Twitter·JSON-LD·실제 변경일의 사이트맵을 확인합니다. 패치노트와 FAQ는 브라우저 기본 `<details>`를 사용해 JavaScript 없이도 펼칠 수 있습니다.
 
+언어가 정해진 정규 경로는 같은 언어 쿠키가 있거나 링크 미리 읽기 요청이면 Proxy를 건너뜁니다. 새 언어로 방문하면 쿠키를 갱신합니다. 언어가 없는 주소는 요청마다 언어를 고르므로 rewrite 응답을 공유 캐시에 저장하지 않습니다.
+
 ## 친구 초대 링크 (/i/{코드})
 
 `src/proxy.ts`가 `/i/{코드}`의 코드를 검증·정규화(대문자, 하이픈 제거)해 현재 언어(쿠키·Accept-Language)의 `/{ko|en}/invite/{코드}`로 rewrite합니다. 형식이 틀린 코드는 정적 `/{ko|en}/invite`로 보내며, 이 페이지는 서버 HTML부터 "잘못된 링크" 상태입니다. 주소창은 `/i/{코드}`를 유지합니다.
+
+초대 주소에는 `no-referrer`와 `private, no-store`를 적용합니다. 미리보기 요청은 쿠키·리퍼러 없이 전송하고 리다이렉트를 거절합니다. 이름과 등록된 고양이 아이콘 키만 미리보기 데이터로 직렬화합니다. Play 설치 후 초대 연결에 필요한 Install Referrer는 유지합니다.
 
 라우트 그룹으로 렌더링 제약을 나눕니다. `[locale]/layout.tsx`는 로케일 `generateStaticParams`와 공통 HTML만 두고, `dynamic = "error"`·`dynamicParams = false`는 기존 공개 페이지를 담은 `[locale]/(static)/layout.tsx`에 있습니다. 초대 코드 페이지 `[locale]/(dynamic)/invite/[inviteCode]/page.tsx`만 `dynamic = "force-dynamic"`으로 요청마다 그리고 결과를 캐시하지 않습니다(빌드 표의 `ƒ /[locale]/invite/[inviteCode]`). 페이지는 공개 API `GET https://api.aido.kr/v1/invites/{code}` 조회를 기다리지 않고 시작한 뒤 셸을 먼저 스트리밍하고, 같은 응답 안에서 초대한 친구의 닉네임이 채워집니다(조회 제한 시간 8초, 넘으면 네트워크 오류 상태). 브라우저는 dehydrate된 결과를 쓰므로 API를 다시 호출하지 않습니다. 분석은 `/i/{코드}`와 `/{locale}/invite/{코드}`를 모두 코드 없이 `/{locale}/invite`로 집계합니다. 초대 페이지는 `noindex`(metadata와 `X-Robots-Tag`)이며 사이트맵·canonical·hreflang에 넣지 않습니다. `seo:check`가 정적 페이지의 SSG·noindex·OG·사이트맵 제외, 코드 페이지가 사전 생성되지 않음, TanStack Query 청크가 초대 페이지 밖에서 로드되지 않음을 확인합니다.
 

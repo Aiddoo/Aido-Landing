@@ -23,6 +23,7 @@ import {
   formatStoreNotes,
   patchNotesUpdatedAt,
   releaseNotes,
+  reviewSubmissions,
   updateNotes,
 } from "../src/features/updates/data/patch-notes.ts";
 import { releaseHighlights } from "../src/features/updates/data/release-highlights.ts";
@@ -538,6 +539,13 @@ for (const locale of ["ko", "en"]) {
           ),
           `${route}: ${item.version} links to its highlights`,
         );
+      for (const submission of reviewSubmissions) {
+        assert.ok(visibleText.includes(`v${submission.version}`));
+        assert.ok(
+          visibleText.includes(withPlainSpaces(submission.summary[locale])),
+        );
+        assert.ok(visibleText.includes(messages.patchNotes.submitted));
+      }
       const details = tags(html, "details");
       const updates = details.filter((item) => item["data-update-id"]);
       assert.deepEqual(

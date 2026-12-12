@@ -189,7 +189,9 @@ test.describe("invite links", () => {
   test("drops invite codes from every provider", async ({ page }) => {
     await mockVendors(page);
     await storeConsent(page, "rejected");
-    await page.goto("/i/BCD234");
+    const response = await page.goto("/i/BCD234?utm_campaign=BCD234");
+    expect(response?.headers()["referrer-policy"]).toBe("no-referrer");
+    expect(response?.headers()["cache-control"]).toContain("no-store");
     await expect
       .poll(async () => (await gaEvents(page, "page_view")).length)
       .toBe(1);

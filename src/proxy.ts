@@ -40,25 +40,16 @@ export function proxy(request: NextRequest) {
   const localeInPath = localeFromPathname(pathname);
 
   if (localeInPath) {
-    const requestHeaders = new Headers(request.headers);
-    requestHeaders.set("x-locale", localeInPath);
-
-    const response = NextResponse.next({
-      request: {
-        headers: requestHeaders,
-      },
-    });
-
+    const response = NextResponse.next();
     applyLocaleCookie(response, localeInPath);
     return response;
   }
 
-  const preferredLocale = getPreferredLocale({
+  const targetLocale = getPreferredLocale({
     cookieLocale: request.cookies.get(localeCookieName)?.value,
     acceptLanguage: request.headers.get("accept-language"),
   });
 
-  const targetLocale = preferredLocale;
   const targetUrl = request.nextUrl.clone();
   if (INVITE_LINK_PATTERN.test(pathname)) {
     // 주소창은 /i/{코드}로 둔다. 코드는 정규화(대문자·하이픈 제거)한 값만 rewrite 대상에 싣는다.
@@ -74,10 +65,33 @@ export function proxy(request: NextRequest) {
   }
 
   const response = NextResponse.rewrite(targetUrl);
-  applyLocaleCookie(response, targetLocale);
+  if (request.cookies.get(localeCookieName)?.value !== targetLocale) {
+    applyLocaleCookie(response, targetLocale);
+  }
+  // 같은 주소도 쿠키와 Accept-Language에 따라 다른 정적 문서를 선택한다.
+  response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
 
+// Next가 빌드 시 정적으로 읽는 설정이다. 같은 언어의 재방문과 미리 읽기는 Proxy를 건너뛴다.
 export const config = {
-  matcher: ["/((?!api|_next|\\.well-known|.*\\..*).*)"],
+  matcher: [
+    "/((?!ko(?:/|$)|en(?:/|$)|api|_next|\\.well-known|.*\\..*).*)",
+    {
+      source: "/ko/:path*",
+      missing: [
+        { type: "cookie", key: "NEXT_LOCALE", value: "ko" },
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+    {
+      source: "/en/:path*",
+      missing: [
+        { type: "cookie", key: "NEXT_LOCALE", value: "en" },
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+  ],
 };
