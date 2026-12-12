@@ -36,6 +36,13 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// 초대 링크는 같은 사이트의 자산 요청에도 원래 주소를 전달하지 않는다.
+const inviteHeaders = [
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+  { key: "Referrer-Policy", value: "no-referrer" },
+  { key: "Cache-Control", value: "private, no-store" },
+];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   typedRoutes: true,
@@ -72,12 +79,14 @@ const nextConfig: NextConfig = {
       // 코드가 담긴 초대 주소는 색인하지 않는다(페이지 metadata와 함께 적용).
       {
         source: "/i/:inviteCode",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: inviteHeaders,
       },
+      // 언어가 빠진 주소도 proxy가 로케일을 붙이기 전에 보호한다.
+      { source: "/invite/:inviteCode", headers: inviteHeaders },
       // proxy가 rewrite하는 실제 경로도 직접 열면 같은 정책을 쓴다.
       {
         source: "/:locale(ko|en)/invite/:inviteCode",
-        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+        headers: inviteHeaders,
       },
       {
         source: "/responsive/:path*",

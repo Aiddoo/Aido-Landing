@@ -22,7 +22,9 @@ export function getAnalyticsPage(rawUrl: string, fallbackLocale: Locale) {
         ? "home"
         : path.slice(1).replaceAll("-", "_");
     const location = new URL(`/${locale}${path}`, SITE_URL);
-    location.search = sanitizeCampaign(url.searchParams).toString();
+    // 초대 코드는 UTM 값에도 들어갈 수 있어 초대 경로에서는 쿼리 전체를 버린다.
+    if (path !== "/invite")
+      location.search = sanitizeCampaign(url.searchParams).toString();
     const result = analyticsPageSchema.safeParse({
       location: location.href,
       path: location.pathname,

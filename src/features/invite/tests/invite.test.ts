@@ -94,6 +94,20 @@ describe("미리보기 응답", () => {
     );
     expect(parsed).toEqual({ name: "마루", profileImage: null });
   });
+  it.each([
+    "https://example.org/avatar",
+    "__proto__",
+    "constructor",
+    "toString",
+  ])(
+    "허용하지 않은 프로필 값 %s는 브라우저에 전달하지 않는다",
+    (profileImage) => {
+      expect(
+        parseInvitePreview(envelope({ name: "마루", profileImage })),
+      ).toEqual({ name: "마루", profileImage: null });
+      expect(getInviterCat(profileImage)).toBe(getInviterCat(null));
+    },
+  );
   it("서버가 길이를 제한하지 않는 긴 이름도 읽는다", () => {
     const name = "가".repeat(80);
     expect(
@@ -142,7 +156,13 @@ describe("fetchInvitePreview", () => {
     });
     expect(mock).toHaveBeenCalledWith(
       "https://api.aido.kr/v1/invites/BCD234",
-      expect.objectContaining({ credentials: "omit", method: "GET" }),
+      expect.objectContaining({
+        credentials: "omit",
+        method: "GET",
+        cache: "no-store",
+        redirect: "error",
+        referrerPolicy: "no-referrer",
+      }),
     );
   });
   it.each([

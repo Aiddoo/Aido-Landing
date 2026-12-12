@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import { knownInviterIcon } from "../data/inviter-cats";
 
 // 서버 계약(@aido/api INVITE_CODE)과 같은 규칙. 랜딩은 별도 패키지라 값을 복제하되
 // 테스트로 형식을 고정한다.
@@ -37,7 +38,10 @@ export type InviteInviter = z.infer<typeof inviterSchema>;
 /** 서버 성공 봉투에서 초대한 사람을 꺼낸다. 형식이 다르면 null이다. */
 export function parseInvitePreview(body: unknown): InviteInviter | null {
   const envelope = previewEnvelopeSchema.safeParse(body);
-  return envelope.success ? envelope.data.data.inviter : null;
+  if (!envelope.success) return null;
+  // 외부 이미지 주소와 추가 필드는 스트리밍 응답에 직렬화하지 않는다.
+  const { name, profileImage } = envelope.data.data.inviter;
+  return { name, profileImage: knownInviterIcon(profileImage) };
 }
 
 const errorEnvelopeSchema = z.object({

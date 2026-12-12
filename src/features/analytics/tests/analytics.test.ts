@@ -305,7 +305,7 @@ describe("invite page analytics", () => {
     "집계 주소에서 초대 코드를 버린다 (%s)",
     (locale) => {
       const page = getAnalyticsPage(
-        "https://aido.kr/i/BCD234?token=secret#private",
+        "https://aido.kr/i/BCD234?utm_content=BCD234&token=secret#private",
         locale,
       );
       expect(page).toMatchObject({
@@ -321,7 +321,7 @@ describe("invite page analytics", () => {
     "rewrite된 실제 경로도 같은 /invite로 집계하고 코드를 버린다 (%s)",
     (locale) => {
       const page = getAnalyticsPage(
-        `https://aido.kr/${locale}/invite/BCD234?token=secret`,
+        `https://aido.kr/${locale}/invite/BCD234?utm_content=BCD234&token=secret`,
         locale,
       );
       expect(page).toMatchObject({
