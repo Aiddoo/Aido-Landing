@@ -4,6 +4,7 @@ import {
   PATCH_NOTES_EDITED_AT,
   patchNotesUpdatedAt,
   releaseNotes,
+  reviewSubmissions,
   serviceUpdates,
   updateNotes,
 } from "../src/features/updates/data/patch-notes.ts";
@@ -29,6 +30,18 @@ assert.equal(
 );
 assert.equal(new Set(updateNotes.map((r) => r.id)).size, updateNotes.length);
 assert.equal(updateNotes.length, releaseNotes.length + serviceUpdates.length);
+assert.equal(
+  new Set(reviewSubmissions.map((r) => r.version)).size,
+  reviewSubmissions.length,
+);
+for (const submission of reviewSubmissions) {
+  assert.match(submission.version, /^\d+\.\d+\.\d+$/);
+  checkDate(submission.submittedOn);
+  assert.ok(
+    !releaseNotes.some(({ version }) => version === submission.version),
+  );
+  for (const locale of locales) checkText(submission.summary[locale], locale);
+}
 checkDate(PATCH_NOTES_EDITED_AT);
 checkDate(patchNotesUpdatedAt);
 for (const [index, release] of releaseNotes.entries()) {
