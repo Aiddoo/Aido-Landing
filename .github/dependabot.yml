@@ -3,7 +3,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
       time: "09:00"
       timezone: Asia/Seoul
     labels: ["type: deps", "area: ci"]
@@ -17,7 +17,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
       time: "09:00"
       timezone: Asia/Seoul
     open-pull-requests-limit: 1
@@ -29,7 +29,7 @@ updates:
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
-    # 모든 npm 업데이트를 한 PR로 묶어 매달 PR 하나만 연다.
+    # 모든 npm 업데이트를 한 PR로 묶어 매주 PR 하나만 연다.
     groups:
       npm:
         patterns: ["*"]
