@@ -9,6 +9,10 @@ type ReleaseScreenDevice = Extract<DeviceFrame, "iphone" | "duo-open">;
 // 상태 막대·내비 헤더 아래부터 잘라 기기 틀의 섬 자리에 흰 띠를 두었다.
 // 1.17.0 캘린더 일정 가져오기 화면(calendar-import-*)은 한영 iPhone 캡처(1206×2622)를 640×1391로 줄였다.
 export const releaseScreenFiles = {
+  "todo-priority": "iphone",
+  "todo-time": "iphone",
+  "todo-reminder": "iphone",
+  "todo-reminder-list": "iphone",
   "calendar-import-intro": "iphone",
   "calendar-import-select": "iphone",
   "calendar-import-categories": "iphone",

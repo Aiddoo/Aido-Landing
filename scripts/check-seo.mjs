@@ -89,8 +89,8 @@ const paths = [
 ];
 assert.equal(
   paths.length * 2,
-  46,
-  "ko/en canonical pages: home, features, compare, patch notes, 3 legal, 13 guides and 3 release highlights",
+  48,
+  "ko/en canonical pages: home, features, compare, patch notes, 3 legal, 13 guides and 4 release highlights",
 );
 const decode = (text) =>
   text
