@@ -30,18 +30,95 @@ export const PATCH_NOTES_EDITED_AT = "2026-11-17";
 type ReviewSubmission = Pick<ReleaseNote, "version" | "summary"> & {
   submittedOn: string;
 };
-export const reviewSubmissions: ReviewSubmission[] = [
+export const reviewSubmissions: ReviewSubmission[] = [];
+
+export const releaseNotes: [ReleaseNote, ...ReleaseNote[]] = [
+  {
+    version: "1.18.0",
+    date: "2026-12-18",
+    summary: {
+      ko: "먼저 할 일에 깃발을 달고, 할 일마다 미리 알림을 받을 시각을 두 개까지 고를 수 있어요.",
+      en: "Flag your most important to-dos and choose up to two reminders for each one.",
+    },
+    categories: [
+      {
+        type: "features",
+        items: [
+          {
+            ko: "할 일을 쓰거나 수정할 때 깃발을 눌러 P1 높음, P2 보통, P3 낮음 중 하나를 골라요. 목록 순서는 그대로 두고 체크박스 색과 P1·P2·P3 표시로 구분해요.",
+            en: "Tap the flag when adding or editing a to-do. Choose P1 High, P2 Medium or P3 Low. The checkbox color and priority label change, and your list stays in the same order.",
+          },
+          {
+            ko: "할 일에 시간을 지정한 뒤 ‘미리 알림’을 눌러요. 시작 2시간 전부터 1분 전까지 원하는 시각을 두 개까지 고르거나, 이 할 일만 알림을 끌 수 있어요.",
+            en: "Set a time for your to-do, then tap Reminders. Pick up to two times between 1 minute and 2 hours before it starts, or turn off reminders for just this to-do.",
+          },
+          {
+            ko: "오전 9시 회의에 8시 45분과 8시 50분 알림을 설정해 보세요. 회의를 오전 10시로 미루면 알림도 9시 45분과 9시 50분으로 옮겨져요.",
+            en: "Set reminders for 8:45 and 8:50 AM for a 9 AM meeting. Move the meeting to 10 AM and the reminders move to 9:45 and 9:50 AM.",
+          },
+        ],
+      },
+      {
+        type: "improvements",
+        items: [
+          {
+            ko: "작성 화면에서 할 일 시간과 알림 개수를 따로 확인할 수 있어요. ‘종일’을 고르면 미리 알림은 꺼져요.",
+            en: "The editor shows the scheduled time and reminder count separately. Choosing All day turns off reminders for that to-do.",
+          },
+          {
+            ko: "미리 알림이 전날 울리면 ‘전날’이라고 표시해요. 이미 지난 시각의 알림은 건너뛰어요.",
+            en: "Reminders that fall on the previous day are labeled as such. Aido skips reminders whose time has already passed.",
+          },
+        ],
+      },
+    ],
+    storeNotes: {
+      ko: [
+        "P1·P2·P3 깃발과 체크박스 색으로 중요한 일을 한눈에 찾아요. 목록 순서는 바뀌지 않아요.",
+        "시간을 지정하고 ‘미리 알림’을 눌러 알림을 받을 시각을 고르거나, 이 할 일만 알림을 꺼요.",
+        "할 일 시간을 옮기면 미리 알림도 함께 옮겨져요.",
+      ],
+      en: [
+        "Spot priorities by checkbox color and P1, P2 or P3 labels without changing your list order.",
+        "Set a time and tap Reminders to choose when to get a reminder or turn reminders off for that to-do.",
+        "Reschedule a to-do and its reminders move with it.",
+      ],
+    },
+  },
   {
     version: "1.17.3",
-    submittedOn: "2026-12-12",
+    date: "2026-12-13",
     summary: {
       ko: "앱의 안정성과 보안을 개선하고, Mac에서 사이드바가 열리며 할 일 목록이 옆으로 밀리던 문제를 고쳤어요.",
       en: "Improved app stability and security. Fixed an issue on Mac where opening the sidebar pushed your to-do list to the side.",
     },
+    categories: [
+      {
+        type: "bugFixes",
+        items: [
+          {
+            ko: "Mac에서 사이드바를 열어도 보고 있던 할 일 목록이 제자리에 머물러요.",
+            en: "Fixed the to-do list shifting sideways when you open the sidebar on Mac.",
+          },
+        ],
+      },
+      {
+        type: "improvements",
+        items: [
+          {
+            ko: "앱 구성 요소를 업데이트해 안정성과 보안을 높였어요.",
+            en: "Updated app components to improve stability and security.",
+          },
+        ],
+      },
+    ],
+    storeNotes: {
+      ko: ["Mac에서 사이드바를 열어도 할 일 목록이 제자리에 머물러요."],
+      en: [
+        "Your to-do list now stays in place when you open the sidebar on Mac.",
+      ],
+    },
   },
-];
-
-export const releaseNotes: [ReleaseNote, ...ReleaseNote[]] = [
   {
     version: "1.17.2",
     date: "2026-12-07",

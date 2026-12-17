@@ -1279,6 +1279,48 @@ export const responsiveImages = {
       }
     ]
   },
+  "/app-assets/guides/en/todo-compose.webp": {
+    "sourceHash": "085151805641",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-compose-48-c77a825d4b23.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-compose-96-874aa7834f69.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-compose-160-3380712cce30.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-compose-240-4d7db70d1a57.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-compose-320-d526f1581e5c.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-compose-480-25113b80bfa9.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-compose-640-841a876520ca.webp"
+      }
+    ]
+  },
   "/app-assets/guides/en/todo-nudge.webp": {
     "sourceHash": "8257a8b45db2",
     "width": 640,
@@ -3516,44 +3558,44 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/guides/ko/todo-compose.webp": {
-    "sourceHash": "c370398b8a49",
+    "sourceHash": "2e57d192084c",
     "width": 640,
     "height": 1391,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/todo-compose-48-35783553cc57.webp"
+        "src": "/responsive/todo-compose-48-bc587c9a8fd0.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/todo-compose-96-32f5b3d44304.webp"
+        "src": "/responsive/todo-compose-96-5c3f51b2ec52.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/todo-compose-160-0bc75fb67a0f.webp"
+        "src": "/responsive/todo-compose-160-2ea833dfa0fc.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/todo-compose-240-ec7d428e6dfb.webp"
+        "src": "/responsive/todo-compose-240-4bc190b01640.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/todo-compose-320-b419f97ea6ac.webp"
+        "src": "/responsive/todo-compose-320-e3f76e7f2012.webp"
       },
       {
         "width": 480,
         "height": 1043,
-        "src": "/responsive/todo-compose-480-233abbf5d7c8.webp"
+        "src": "/responsive/todo-compose-480-844743dff2f6.webp"
       },
       {
         "width": 640,
         "height": 1391,
-        "src": "/responsive/todo-compose-640-9988a7803d8a.webp"
+        "src": "/responsive/todo-compose-640-3239a45ceabf.webp"
       }
     ]
   },
@@ -6504,6 +6546,174 @@ export const responsiveImages = {
       }
     ]
   },
+  "/app-assets/releases/en/todo-priority.webp": {
+    "sourceHash": "3c01ee9ce1a7",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-priority-48-1dc425703471.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-priority-96-18c8b6d2b34c.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-priority-160-3e767930917a.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-priority-240-fadf7bd94f69.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-priority-320-28bc7eb583d0.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-priority-480-9d3d7f84a893.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-priority-640-071ed97c60f9.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-reminder-list.webp": {
+    "sourceHash": "4a96c0f62eda",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-reminder-list-48-d0ab3e4e8179.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-reminder-list-96-51f12c4d474b.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-reminder-list-160-3304a6e482c4.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-reminder-list-240-3d505fa43ad4.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-reminder-list-320-7570e3d93125.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-reminder-list-480-cf38d3b7fd59.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-reminder-list-640-c5276e64e793.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-reminder.webp": {
+    "sourceHash": "76485ccbf30d",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-reminder-48-d8e0b3ed7144.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-reminder-96-58d8ef174ef8.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-reminder-160-33d0aac45573.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-reminder-240-0f27d42616fa.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-reminder-320-564862edce6b.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-reminder-480-d074f2919495.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-reminder-640-06e88fc7782d.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-time.webp": {
+    "sourceHash": "73cad0f2d2b1",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-time-48-2fb134bdfb5d.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-time-96-b30ed3e88db7.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-time-160-282bd8f1c01c.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-time-240-7aa50052912f.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-time-320-9b4b2d59059c.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-time-480-dd1a4696bae1.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-time-640-a42947e55be7.webp"
+      }
+    ]
+  },
   "/app-assets/releases/en/usage-card.webp": {
     "sourceHash": "13cb82e26677",
     "width": 640,
@@ -7435,6 +7645,174 @@ export const responsiveImages = {
         "width": 640,
         "height": 1062,
         "src": "/responsive/suggestion-rows-640-d8ae9f2939c4.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-priority.webp": {
+    "sourceHash": "f96eaa3fc49b",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-priority-48-c890f65ee3e5.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-priority-96-d88936dbc196.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-priority-160-c90f33b261a1.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-priority-240-4cd86cb432c9.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-priority-320-7f764c90de96.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-priority-480-36984b93a183.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-priority-640-c6a6e9e7793d.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-reminder-list.webp": {
+    "sourceHash": "59e4b16f56d2",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-reminder-list-48-1344b722353e.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-reminder-list-96-97023ded7a16.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-reminder-list-160-32039fe71222.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-reminder-list-240-40efddbf1bcc.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-reminder-list-320-b0d6141354a5.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-reminder-list-480-7daeb5961363.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-reminder-list-640-bbf6c6532a03.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-reminder.webp": {
+    "sourceHash": "2172196f1896",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-reminder-48-b3bdc9406a6b.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-reminder-96-6d69494cbf28.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-reminder-160-e9042ea66855.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-reminder-240-e0193fb7e96d.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-reminder-320-185a602e07ce.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-reminder-480-d00b989fe7f4.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-reminder-640-e176ed68c7fb.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-time.webp": {
+    "sourceHash": "0e3c18691741",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-time-48-ac0ff8a80390.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-time-96-e6054d9bf577.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-time-160-9b6f193c2903.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-time-240-5a98dad18e1b.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-time-320-3173635e2ba1.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-time-480-df6c2646de8a.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-time-640-72668bbf52fe.webp"
       }
     ]
   },

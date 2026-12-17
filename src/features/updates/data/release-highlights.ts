@@ -61,6 +61,151 @@ type PlanRow = {
  */
 export const releaseHighlights = [
   {
+    version: "1.18.0",
+    slug: "1-18-0",
+    path: "/patch-notes/1-18-0",
+    updatedAt: "2026-12-18",
+    kicker: { ko: "아이두 1.18.0 업데이트", en: "Aido 1.18.0 update" },
+    title: {
+      ko: "먼저 할 일에 깃발을 달고, 알림을 받을 때를 골라요",
+      en: "Flag what matters and choose when to get a reminder",
+    },
+    metaTitle: {
+      ko: "아이두 1.18.0 업데이트: 할 일 우선순위와 미리 알림 설정",
+      en: "Aido 1.18.0: Set priorities and reminders for each to-do",
+    },
+    description: {
+      ko: "오전 9시 회의 전에 자료를 보내야 하나요? 깃발로 중요한 일을 표시하고, 자료를 챙길 때와 회의에 들어갈 때 한 번씩 알림을 받아 보세요.",
+      en: "Have a meeting at 9 AM? Flag it as a priority and set two reminders, one to get your notes ready and another to join the call.",
+    },
+    sections: [
+      {
+        id: "priority",
+        icon: "tags",
+        navLabel: { ko: "우선순위", en: "Priority" },
+        title: {
+          ko: "목록 순서는 그대로, 중요한 일은 눈에 띄게",
+          en: "Mark a priority without reordering your list",
+        },
+        body: {
+          ko: "할 일을 추가하거나 수정할 때 깃발을 눌러요. P1 높음, P2 보통, P3 낮음 중 하나를 고르고 ‘확인’을 누른 뒤 할 일을 저장해요.",
+          en: "Tap the flag when adding or editing a to-do. Choose P1 High, P2 Medium or P3 Low, tap OK, then save the to-do.",
+        },
+        points: {
+          ko: [
+            "체크박스 색과 P1·P2·P3 표시를 함께 보면 먼저 할 일을 찾기 쉬워요.",
+            "표시를 지우려면 깃발을 다시 눌러 ‘우선순위 없음’을 골라요.",
+          ],
+          en: [
+            "Look for the checkbox color and the P1, P2 or P3 label to see what to tackle first.",
+            "To remove the flag, tap it again and choose No priority.",
+          ],
+        },
+        screens: [
+          {
+            key: "todo-priority",
+            alt: {
+              ko: "우선순위 없음과 세 단계의 깃발 중 P1 높음이 선택된 화면",
+              en: "Priority picker with P1 High selected above P2 Medium and P3 Low",
+            },
+            caption: {
+              ko: "먼저 할 일에 P1 깃발을 달아요.",
+              en: "Choose P1 for the to-do you want to tackle first.",
+            },
+          },
+        ],
+      },
+      {
+        id: "reminders",
+        icon: "bell",
+        navLabel: { ko: "미리 알림", en: "Reminders" },
+        title: {
+          ko: "할 일은 오전 9시, 알림은 8시 45분과 8시 50분",
+          en: "One meeting at 9 AM, two reminders at 8:45 and 8:50",
+        },
+        body: {
+          ko: "먼저 할 일의 시작 시간을 정해요. 그다음 ‘미리 알림’을 눌러 알림을 받을 시각을 골라요. 오전 9시 할 일에는 오전 7시부터 8시 59분까지 서로 다른 시각을 두 개까지 정할 수 있어요.",
+          en: "Set the time of the to-do first. Then tap Reminders and choose up to two different times, from 2 hours to 1 minute before it starts. For a 9 AM meeting, that’s 7:00 to 8:59 AM.",
+        },
+        points: {
+          ko: [
+            "기본 알림은 1시간 전과 10분 전이에요. 바꾸려면 목록에서 시각을 눌러요. 하나만 받으려면 다른 알림 옆의 ×를 눌러요.",
+            "회의를 오전 10시로 미루면 알림도 오전 9시 45분과 9시 50분으로 옮겨져요. 시작 15분 전과 10분 전이라는 간격은 그대로예요.",
+            "시간만 남기려면 ‘알림 모두 끄기’를 눌러요. 다시 1시간 전과 10분 전에 받으려면 ‘기본 알림 복원’을 눌러요.",
+          ],
+          en: [
+            "The defaults are 1 hour and 10 minutes before the start. Tap a time to change it, or tap × to remove just that reminder.",
+            "Move the meeting to 10 AM and your reminders move to 9:45 and 9:50 AM. You still get 15 minutes and 10 minutes of notice.",
+            "To keep the scheduled time without alerts, tap Turn off reminders. Tap Restore defaults to go back to the original two reminders.",
+          ],
+        },
+        screens: [
+          {
+            key: "todo-time",
+            alt: {
+              ko: "오전 9시로 지정한 할 일 시간 아래에 두 알림 시각이 보이는 화면",
+              en: "Task time set to 9 AM with two reminder times shown below",
+            },
+            caption: {
+              ko: "시간을 지정하면 ‘미리 알림’이 보여요.",
+              en: "Set a task time to see Reminders.",
+            },
+          },
+          {
+            key: "todo-reminder",
+            alt: {
+              ko: "오전 8시 45분과 8시 50분 미리 알림 중 첫 번째 시각을 조절하는 화면",
+              en: "Time picker editing the first of two reminders at 8:45 and 8:50 AM",
+            },
+            caption: {
+              ko: "시각을 고르면 몇 분 전인지 함께 보여요.",
+              en: "Each time shows how long before the to-do it is.",
+            },
+          },
+        ],
+      },
+    ],
+    plans: {
+      navLabel: { ko: "이용 범위", en: "Availability" },
+      title: {
+        ko: "할 일별 우선순위와 미리 알림은 무료예요",
+        en: "Priorities and per-to-do reminders are free",
+      },
+      rows: [
+        {
+          label: { ko: "우선순위", en: "Priority" },
+          free: { ko: "P1·P2·P3", en: "P1, P2, P3" },
+          premium: { ko: "P1·P2·P3", en: "P1, P2, P3" },
+        },
+        {
+          label: { ko: "할 일별 미리 알림", en: "Reminders per to-do" },
+          free: { ko: "최대 2개", en: "Up to 2" },
+          premium: { ko: "최대 2개", en: "Up to 2" },
+        },
+        {
+          label: { ko: "아침·저녁 리마인드", en: "Daily reminders" },
+          free: { ko: "오전 8시·오후 7시", en: "8 AM and 7 PM" },
+          premium: { ko: "원하는 시간", en: "Your choice" },
+        },
+      ],
+      note: {
+        ko: "종일 할 일에는 미리 알림이 없어요. 알림을 받으려면 기기와 아이두에서 푸시 알림을 켜 주세요. 이미 지난 시각의 알림은 건너뛰어요.",
+        en: "All-day to-dos have no reminders. Turn on notifications on your device and in Aido to receive alerts. Aido skips reminders for times that have already passed.",
+      },
+      screen: {
+        key: "todo-reminder-list",
+        alt: {
+          ko: "미리 알림 목록에 표시된 두 시각과 기본 알림 복원, 알림 모두 끄기 버튼",
+          en: "Two reminder times with Restore defaults and Turn off reminders below",
+        },
+        caption: {
+          ko: "이 할 일의 알림만 바꿀 수 있어요.",
+          en: "Changes here apply only to this to-do.",
+        },
+      },
+    },
+  },
+  {
     version: "1.17.0",
     slug: "1-17-0",
     path: "/patch-notes/1-17-0",

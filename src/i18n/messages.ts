@@ -763,8 +763,8 @@ const catalogs: Record<Locale, MessageCatalog> = {
               body: "할\u00a0일 탭에서 할\u00a0일 추가 시트를 열고 ‘무엇을 하고 싶나요?’ 칸에 적어요. 카테고리 이름 옆 +를 누르면 그 카테고리로 바로\u00a0추가돼요.",
             },
             {
-              title: "칩으로 날짜·시간·반복을 골라요",
-              body: "입력칸 아래 칩에서 오늘·내일 같은 날짜, 종일이나 시간, 반복, 공개 범위, 카테고리를 골라요. 고른 값은 칩에 바로 보여서 저장 전에 한 번에 확인할 수\u00a0있어요.",
+              title: "시간과 우선순위를 골라요",
+              body: "입력칸 아래에서 날짜와 시간을 고르고 깃발을 눌러 우선순위를 정해요. 시간을 지정하면 ‘미리 알림’에서 알림을 받을 시각도 고를 수 있어요. 반복, 공개 범위, 카테고리도 여기서\u00a0바꿔요.",
             },
             {
               title: "주·월 달력으로 계획을 살펴봐요",
@@ -845,8 +845,8 @@ const catalogs: Record<Locale, MessageCatalog> = {
               caption: "카테고리별로 묶인 오늘 할\u00a0일",
             },
             {
-              alt: "치과 예약하기를 적고 내일·오전 9:00·주중 반복·비공개 칩을 고른 아이두 할\u00a0일 추가\u00a0시트",
-              caption: "칩으로 날짜·시간·반복·공개 범위를 골라요",
+              alt: "‘회의 자료 보내기’에 오늘 오전 9시, 알림 2개, P1 깃발을 설정한 할 일 작성 화면",
+              caption: "할 일 시간, 알림 개수와 우선순위를 확인해요",
             },
             {
               alt: "2026년 11월 월간 달력에 날짜마다 할\u00a0일 표시가 있는 아이두\u00a0화면",
@@ -1069,11 +1069,16 @@ const catalogs: Record<Locale, MessageCatalog> = {
             },
           ],
           plans: {
-            free: "오전 8시·오후 7시 리마인드, 알림함, 날씨 알림을 무료로\u00a0받아요.",
+            free: "할 일마다 미리 알림을 두 개까지 설정할 수 있어요. 오전 8시·오후 7시 리마인드와 알림함, 날씨 알림도\u00a0무료예요.",
             premium:
-              "리마인드 시간을 원하는 때로 바꿀 수 있어요. 예를 들어 오전 6시 30분과 밤 10시처럼 내 생활에\u00a0맞춰요.",
+              "아침·저녁 리마인드 시간을 바꿀 수 있어요. 예를 들어 오전 6시 30분과 밤 10시처럼 내 생활에\u00a0맞춰요.",
           },
           faq: [
+            {
+              question: "할 일 하나만 알림을 끌 수 있나요?",
+              answer:
+                "네. 할 일을 수정할 때 알림 개수를 누른 뒤 ‘알림 모두 끄기’를 고르고 저장해요. 다른 할 일의 미리 알림과 아침·저녁 리마인드는 그대로예요.",
+            },
             {
               question: "밤에는 알림을 줄이고 싶어요.",
               answer:
@@ -1278,7 +1283,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
           kicker: "더 쓰고 싶어지면",
           title: "아이두 무료와 프리미엄 비교",
           summary:
-            "아이두는 할\u00a0일·달력·반복·메모·친구·콕·댓글·위젯을 무료로 쓸 수 있는 할\u00a0일 앱이에요. 프리미엄은 AI 할\u00a0일 만들기와 말로 메모를 넉넉하게, AI 주간·월간 리포트와 반복 제안, 친구·콕 무제한, 리마인드 시간 설정, 카테고리 30개, 캘린더 일정 365일 뒤까지 가져오기, 고양이 앱 아이콘을\u00a0더해요.",
+            "아이두는 할\u00a0일·달력·반복·메모·친구·콕·댓글·위젯을 무료로 쓸 수 있는 할\u00a0일 앱이에요. 프리미엄은 AI 할\u00a0일 만들기와 말로 메모를 넉넉하게, AI 주간·월간 리포트와 반복 제안, 친구·콕 무제한, 아침·저녁 리마인드 시간 설정, 카테고리 30개, 캘린더 일정 365일 뒤까지 가져오기, 고양이 앱 아이콘을\u00a0더해요.",
           cardDescription:
             "무료로 충분히 쓰고, 필요할 때 프리미엄으로 넉넉하게. 한눈에\u00a0비교해요.",
           steps: [
@@ -1317,7 +1322,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
           plans: {
             free: "할\u00a0일·달력·반복·체크리스트·메모·친구 5명·콕 하루 3회·댓글·위젯·날씨·알림을 무료로 써요. AI 할\u00a0일 만들기는 월 10회, 말로 메모는 월 3회, 캘린더 일정은 오늘부터 30일 뒤까지\u00a0가져와요.",
             premium:
-              "AI 할\u00a0일 만들기 월 1,000회, 말로 메모 월 100회, AI 리포트·반복 제안, 친구·콕 무제한, 리마인드 시간 설정, 카테고리 30개, 캘린더 일정 가져오기 365일, 고양이 앱 아이콘을\u00a0더해요.",
+              "AI 할\u00a0일 만들기 월 1,000회, 말로 메모 월 100회, AI 리포트·반복 제안, 친구·콕 무제한, 아침·저녁 리마인드 시간 설정, 카테고리 30개, 캘린더 일정 가져오기 365일, 고양이 앱 아이콘을\u00a0더해요.",
           },
           comparison: {
             title: "한눈에 비교해요",
@@ -1347,7 +1352,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
               { feature: "친구", free: "5명", premium: "무제한" },
               { feature: "콕 찌르기", free: "하루 3회", premium: "무제한" },
               {
-                feature: "리마인드 시간",
+                feature: "아침·저녁 리마인드",
                 free: "오전 8시·오후 7시",
                 premium: "원하는 시간",
               },
@@ -2546,7 +2551,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
     },
     home: {
       hero: {
-        release: "1.17.0 새 기능: 캘린더 일정, 아이두로 쉽게 옮겨\u00a0보세요",
+        release: "1.18.0 새 기능: 우선순위와 미리\u00a0알림",
         titleLead: "혼자 하면 미루고,",
         titleTail: "같이 하면 끝내요",
         description:
@@ -2773,8 +2778,8 @@ const catalogs: Record<Locale, MessageCatalog> = {
           },
           {
             id: "reminder",
-            title: "리마인더 시간 자유 설정",
-            description: "고정 시간 대신, 내가 원하는 시간에 알림을 받아요",
+            title: "아침·저녁 리마인드 시간 설정",
+            description: "하루를 시작하고 마칠 때 받을 알림 시간을 골라요",
           },
           {
             id: "aiReport",
@@ -3293,8 +3298,8 @@ const catalogs: Record<Locale, MessageCatalog> = {
               body: "On the To-dos tab, open the add sheet and type into “What do you want to do?”. Tap + next to a category name to add straight into that\u00a0category.",
             },
             {
-              title: "Pick the date, time and repeat with\u00a0chips",
-              body: "The chips under the text field set the date (today, tomorrow…), all-day or a time, repeat, visibility and category. Everything you pick shows on the chips, so you can check it at a glance before\u00a0saving.",
+              title: "Choose a time and\u00a0priority",
+              body: "Pick a date and time below the text field. Tap the flag to set a priority. Once you set a time, tap Reminders to choose when to get an alert. You can also change repeats, visibility and\u00a0category.",
             },
             {
               title: "Switch between week and\u00a0month",
@@ -3375,8 +3380,8 @@ const catalogs: Record<Locale, MessageCatalog> = {
               caption: "Today’s to-dos, grouped by\u00a0category",
             },
             {
-              alt: "Aido add sheet with “Book a dentist appointment” and chips for tomorrow, 9:00 AM, weekdays and private (Korean\u00a0UI)",
-              caption: "Pick date, time, repeat and visibility with\u00a0chips",
+              alt: "“Send meeting notes” scheduled for 9 AM today with two reminders and a P1 flag",
+              caption: "Check the time, reminder count and priority",
             },
             {
               alt: "Aido monthly calendar for November 2026 with to-do markers under each date (Korean\u00a0UI)",
@@ -3600,11 +3605,16 @@ const catalogs: Record<Locale, MessageCatalog> = {
             },
           ],
           plans: {
-            free: "8 AM and 7 PM reminders, the notification inbox and weather alerts are\u00a0free.",
+            free: "Set up to two reminders per to-do for free. Daily reminders at 8 AM and 7 PM, the notification inbox and weather alerts are also\u00a0free.",
             premium:
-              "Change your reminder times to fit your day, like 6:30 AM and 10\u00a0PM.",
+              "Change your morning and evening reminder times to fit your day, like 6:30 AM and 10\u00a0PM.",
           },
           faq: [
+            {
+              question: "Can I turn off reminders for just one to-do?",
+              answer:
+                "Yes. Edit the to-do, tap the reminder count, choose Turn off reminders and save. Your other to-dos and daily reminders stay the same.",
+            },
             {
               question: "I want fewer notifications at\u00a0night.",
               answer:
@@ -3811,7 +3821,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
           kicker: "When you want more",
           title: "Aido Free vs Premium",
           summary:
-            "Aido’s to-dos, calendar, repeats, notes, friends, nudges, comments and widgets are free. Premium adds more AI to-do creation and Voice notes, weekly and monthly AI reports, AI repeat suggestions, unlimited friends and nudges, custom reminder times, 30 categories, calendar imports up to 365 days ahead and cat app\u00a0icons.",
+            "Aido’s to-dos, calendar, repeats, notes, friends, nudges, comments and widgets are free. Premium adds more AI to-do creation and Voice notes, weekly and monthly AI reports, AI repeat suggestions, unlimited friends and nudges, custom daily reminder times, 30 categories, calendar imports up to 365 days ahead and cat app\u00a0icons.",
           cardDescription:
             "Plenty for free, more with Premium. Compare them side by\u00a0side.",
           steps: [
@@ -3850,7 +3860,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
           plans: {
             free: "To-dos, calendar, repeats, checklists, notes, 5 friends, 3 nudges a day, comments, widgets, weather and notifications are free. AI to-do creation is 10 a month, Voice notes 3 a month, and calendar imports reach 30 days\u00a0ahead.",
             premium:
-              "1,000 AI to-dos a month, 100 Voice notes a month, AI reports and repeat suggestions, unlimited friends and nudges, custom reminder times, 30 categories, calendar imports up to 365 days ahead and cat app\u00a0icons.",
+              "1,000 AI to-dos a month, 100 Voice notes a month, AI reports and repeat suggestions, unlimited friends and nudges, custom daily reminder times, 30 categories, calendar imports up to 365 days ahead and cat app\u00a0icons.",
           },
           comparison: {
             title: "Side by side",
@@ -3880,7 +3890,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
               { feature: "Friends", free: "5", premium: "Unlimited" },
               { feature: "Nudges", free: "3 / day", premium: "Unlimited" },
               {
-                feature: "Reminder times",
+                feature: "Daily reminders",
                 free: "8 AM and 7 PM",
                 premium: "Any time",
               },
@@ -5097,8 +5107,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
     },
     home: {
       hero: {
-        release:
-          "New in 1.17.0: Move your calendar events to Aido, the easy\u00a0way",
+        release: "New in 1.18.0: Priorities and custom\u00a0reminders",
         titleLead: "Put it off alone.",
         titleTail: "Get it done together.",
         description:
@@ -5331,8 +5340,9 @@ const catalogs: Record<Locale, MessageCatalog> = {
           },
           {
             id: "reminder",
-            title: "Custom reminder times",
-            description: "Get notified when you want, not at fixed\u00a0times",
+            title: "Custom daily reminders",
+            description:
+              "Choose when to get your morning and evening reminders",
           },
           {
             id: "aiReport",

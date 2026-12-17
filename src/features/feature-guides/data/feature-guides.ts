@@ -17,7 +17,7 @@ export const featureGuides = [
     slug: "todo-calendar",
     path: "/features/todo-calendar",
     group: "plan",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-18",
     screens: ["todo-home", "todo-compose", "todo-month", "todo-checklist"],
   },
   {
@@ -78,7 +78,7 @@ export const featureGuides = [
     slug: "reminders",
     path: "/features/reminders",
     group: "daily",
-    updatedAt: "2026-11-14",
+    updatedAt: "2026-12-18",
     screens: ["reminder-inbox", "reminder-times", "reminder-weather"],
   },
   {
@@ -116,7 +116,7 @@ export const featureGuides = [
     slug: "premium",
     path: "/features/premium",
     group: "me",
-    updatedAt: "2026-11-25",
+    updatedAt: "2026-12-18",
     screens: ["premium-usage", "premium-friend-limit", "premium-mypage"],
   },
 ] as const satisfies ReadonlyArray<{

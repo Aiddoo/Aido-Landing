@@ -115,7 +115,6 @@ const croppedScreenHeights: Partial<Record<GuideScreenKey, number>> = {
 /** 영어 캡처가 아직 없는 화면. 영어 캡처를 guides/en/에 넣으면 여기서 지운다. */
 const koreanOnlyScreens: ReadonlySet<GuideScreenKey> = new Set([
   "todo-home",
-  "todo-compose",
   "todo-month",
   "todo-checklist",
   "memo-list",
