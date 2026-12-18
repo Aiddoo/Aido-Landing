@@ -1,5 +1,6 @@
 import { getFeatureGroups } from "@/features/feature-guides/data/feature-guides";
 import { releaseNotes } from "@/features/updates/data/patch-notes";
+import { getReleaseHighlightByVersion } from "@/features/updates/data/release-highlights";
 import type { Locale } from "@/i18n/config";
 import { getMessages } from "@/i18n/messages";
 import {
@@ -18,6 +19,7 @@ const plain = (text: string) => text.replaceAll(" ", " ");
 function section(locale: Locale) {
   const messages = getMessages(locale);
   const hub = messages.featureHub;
+  const latest = getReleaseHighlightByVersion(releaseNotes[0].version);
   const groups = getFeatureGroups().map(({ id, guides }) => {
     const lines = guides.map((guide) => {
       const text = messages.featureGuides.guides[guide.slug];
@@ -31,7 +33,13 @@ function section(locale: Locale) {
     `- [${plain(hub.title)}](${SITE_URL}/${locale}/features): ${plain(hub.description)}`,
     `- [${plain(messages.compare.title)}](${SITE_URL}/${locale}/compare): ${plain(messages.compare.description)}`,
     `- [${plain(messages.patchNotes.title)}](${SITE_URL}/${locale}/patch-notes): ${plain(messages.patchNotes.description)}`,
-    `- [${plain(messages.legal.termsTitle)}](${SITE_URL}/${locale}/terms), [${plain(messages.legal.privacyTitle)}](${SITE_URL}/${locale}/privacy)`,
+    ...(latest
+      ? [
+          `- [${latest.version}: ${plain(latest.title[locale])}](${SITE_URL}/${locale}${latest.path})`,
+        ]
+      : []),
+    `- [${plain(messages.legal.termsTitle)}](${SITE_URL}/${locale}/terms)`,
+    `- [${plain(messages.legal.privacyTitle)}](${SITE_URL}/${locale}/privacy)`,
     "",
     groups.join("\n\n"),
   ].join("\n");
