@@ -351,7 +351,6 @@ export type MessageCatalog = {
     openGraphDescription: string;
     ogKicker: string;
     ogBadge: string;
-    keywords: string[];
   };
   home: HomeCatalog;
   faq: {
@@ -1404,9 +1403,9 @@ const catalogs: Record<Locale, MessageCatalog> = {
         },
         "ai-todo": {
           kicker: "말 한마디면 정리 끝",
-          title: "말과 메모를 AI로 할\u00a0일로 정리하기",
+          title: "AI로 음성과 메모를 할\u00a0일로 정리하기",
           summary:
-            "아이두는 길게 말하거나 적어 둔 메모를 AI가 할\u00a0일 여러 개로 나누고 날짜·시간·반복까지 채워 주는 투두 리스트 앱이에요. 나눈 할\u00a0일은 추가하기 전에 하나씩 확인하고 고칠 수 있어서, 원하는 것만 내 계획에\u00a0담겨요.",
+            "아이두에서 “매주 월요일 아침 7시 운동”이라고 말하면 AI가 시간과 반복 요일을 채워요. 여러 일을 한 번에 말하거나 메모에서 ‘AI로 할\u00a0일 나누기’를 누르면 AI가 각각의 할\u00a0일로 나눠요. 내용을 확인하고 필요한 일만\u00a0골라요.",
           steps: [
             {
               title: "할\u00a0일 추가 시트의 마이크를 눌러요",
@@ -1590,7 +1589,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
           kicker: "같이 하면 끝까지 해요",
           title: "친구와 할\u00a0일을 나누고 응원하기",
           summary:
-            "아이두에서는 친구가 공개한 할\u00a0일을 보고, 콕 찌르기와 댓글과 답글로 응원할 수 있어요. 각자의 투두 리스트를 관리하면서 필요한 일만 공유해요. 개인적인 할\u00a0일은 비공개로 설정하고, 혼자서 사용하는 것도\u00a0괜찮아요.",
+            "아이두에서는 각자 투두 리스트를 관리하면서 원하는 할\u00a0일만 친구에게 공개해요. 친구가 공개한 할\u00a0일에는 콕 찌르기와 댓글로 응원을 보내요. 혼자 볼 일은 비공개로\u00a0남겨요.",
           steps: [
             {
               title: "이름이나 해시태그로 친구를 찾아요",
@@ -2505,31 +2504,14 @@ const catalogs: Record<Locale, MessageCatalog> = {
     },
     media: { play: "영상 재생", pause: "영상 일시정지" },
     meta: {
-      title: "아이두(Aido) | 친구와 함께 끝내는 AI 투두\u00a0플래너",
+      title: "아이두 | 친구와 함께 쓰는 AI 할\u00a0일 관리 앱",
       description:
-        "말하면 AI가 날짜·시간·반복까지 채워 할\u00a0일로 만들어요. 친구와 할\u00a0일을 나누고 콕으로 응원하며, 친구를 초대하면 발자국 판에 발자국이 찍혀요. 홈 화면 위젯과 iPhone\u00a0Duo·폴더블·태블릿 두 칸 화면도 지원해요. iPhone·iPad·Android, Apple 실리콘 Mac에서 무료로\u00a0시작해요.",
+        "아이두는 말이나 메모로 투두 리스트를 만드는 할\u00a0일 관리 앱이에요. AI가 날짜와 시간, 반복 주기를 채워요. 원하는 할\u00a0일만 친구와 공유하고 서로 콕 찔러 응원해\u00a0보세요.",
       openGraphTitle: "아이두 | 혼자 하면 미루고, 같이 하면 끝내요",
       openGraphDescription:
         "말하면 AI가 할\u00a0일로 정리하고, 친구가 콕 찔러 응원해요. 친구를 초대하면 발자국이\u00a0찍혀요.",
       ogKicker: "오늘 할\u00a0일, 이번엔 끝까지",
       ogBadge: "iPhone · Android 무료",
-      keywords: [
-        "아이두",
-        "Aido",
-        "친구와 할\u00a0일",
-        "할\u00a0일 공유",
-        "할\u00a0일 관리 앱",
-        "투두 리스트",
-        "반복 할\u00a0일",
-        "AI 할\u00a0일 정리",
-        "AI 투두",
-        "친구 초대",
-        "홈 화면 위젯",
-        "캘린더 일정 할\u00a0일로 가져오기",
-        "아이폰 캘린더 할\u00a0일 앱",
-        "구글 캘린더 할\u00a0일 가져오기",
-        "Microsoft To Do 대안",
-      ],
     },
     nav: {
       label: "주요 메뉴",
@@ -2555,7 +2537,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
         titleLead: "혼자 하면 미루고,",
         titleTail: "같이 하면 끝내요",
         description:
-          "말하면 AI가 할\u00a0일로 정리하고, 친구가 콕 찔러 응원해요. 오늘 할\u00a0일, 이번엔 끝까지\u00a0해봐요.",
+          "아이두는 친구와 함께 쓰는 할\u00a0일 관리 앱이에요. 말하면 AI가 할\u00a0일을 정리하고 친구는 콕 찔러\u00a0응원해요.",
         note: "iPhone·iPad·Android, Apple\u00a0실리콘 Mac에서 무료로\u00a0시작해요",
         screenAlt:
           "오늘 할\u00a0일 목록과 친구들의 고양이 프로필이 보이는 아이두 홈\u00a0화면",
@@ -3944,9 +3926,9 @@ const catalogs: Record<Locale, MessageCatalog> = {
         },
         "ai-todo": {
           kicker: "Just say it",
-          title: "Turn what you say and write into to-dos with\u00a0AI",
+          title: "Turn voice and notes into to-dos with\u00a0AI",
           summary:
-            "Aido is a to-do list app where AI splits what you say or a note you wrote into several to-dos and fills in dates, times and repeats. You check and edit each to-do before adding it, so only what you want goes into your\u00a0plan.",
+            "Tell Aido “Work out every Monday at 7 am” and AI sets the time and weekly repeat. Speak several tasks at once or use a note to create a to-do list. Review each task and save only the ones you\u00a0want.",
           steps: [
             {
               title: "Tap the mic on the add sheet",
@@ -4131,7 +4113,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
           kicker: "Finish more, together",
           title: "Share to-dos with friends",
           summary:
-            "In Aido, you can see friends' public to-dos and encourage them with nudges, comments and replies. Manage your own to-do list and choose what to share. Keep personal to-dos private, and use the app on your own whenever you\u00a0prefer.",
+            "In Aido, each friend keeps their own to-do list and chooses which tasks to share. Send a nudge or leave a comment on a friend’s shared task to cheer them on. Personal tasks can stay\u00a0private.",
           steps: [
             {
               title: "Find a friend by name or hashtag",
@@ -5062,30 +5044,14 @@ const catalogs: Record<Locale, MessageCatalog> = {
     },
     media: { play: "Play video", pause: "Pause video" },
     meta: {
-      title: "Aido | AI To-Do Planner You Finish with\u00a0Friends",
+      title: "Aido | AI To-Do List App for Friends",
       description:
-        "Say it and AI fills in the date, time and repeat. Share to-dos with friends, cheer each other on with nudges, and collect paw prints when friends join from your invite. Home screen widgets and a two-pane view on iPhone\u00a0Duo, foldables and tablets, too. Start free on iPhone, iPad, Android and Apple\u00a0silicon\u00a0Macs.",
+        "Turn speech and notes into tasks with Aido. AI adds dates, times and repeat schedules. Share selected to-dos with friends and cheer each other on with nudges.",
       openGraphTitle: "Aido | Put it off alone. Get it done together.",
       openGraphDescription:
         "Say it and AI turns it into a to-do. Friends nudge you along. Invite a friend and collect paw\u00a0prints.",
       ogKicker: "Finish today’s list this time",
       ogBadge: "Free on iPhone & Android",
-      keywords: [
-        "Aido",
-        "to-dos with friends",
-        "share to-dos",
-        "task management app",
-        "daily planner",
-        "recurring tasks",
-        "AI to-do planning",
-        "AI to-do app",
-        "invite friends",
-        "home screen widget",
-        "import calendar events as to-dos",
-        "iCloud calendar to-do import",
-        "Outlook calendar to-do import",
-        "Microsoft To Do alternative",
-      ],
     },
     nav: {
       label: "Main navigation",
@@ -5111,7 +5077,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
         titleLead: "Put it off alone.",
         titleTail: "Get it done together.",
         description:
-          "Say it and AI turns it into a to-do. Friends nudge you along. This time, see today's list\u00a0through.",
+          "Aido is a to-do list app for friends. Say what you need to do and AI makes your list. Share a task and friends can nudge you\u00a0along.",
         note: "Start free on iPhone, iPad, Android and Macs with Apple\u00a0silicon",
         screenAlt:
           "Aido home screen with today's to-dos and friends' cat profiles",

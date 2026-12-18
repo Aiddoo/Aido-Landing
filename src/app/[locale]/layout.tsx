@@ -46,7 +46,6 @@ export async function generateMetadata({
       template: `%s | ${SITE_NAME}`,
     },
     description: messages.meta.description,
-    keywords: messages.meta.keywords,
     alternates: {
       canonical: `/${locale}`,
       languages: {

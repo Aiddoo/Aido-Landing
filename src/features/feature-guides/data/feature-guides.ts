@@ -31,7 +31,7 @@ export const featureGuides = [
     slug: "ai-todo",
     path: "/features/ai-todo",
     group: "plan",
-    updatedAt: "2026-11-10",
+    updatedAt: "2026-12-18",
     screens: [
       "ai-speak-review",
       "ai-memo-split",
@@ -50,7 +50,7 @@ export const featureGuides = [
     slug: "shared-todo",
     path: "/features/shared-todo",
     group: "friends",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-12-18",
     screens: ["friend-feed", "todo-nudge"],
   },
   {
