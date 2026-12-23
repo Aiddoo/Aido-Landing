@@ -8,7 +8,16 @@ type ReleaseScreenDevice = Extract<DeviceFrame, "iphone" | "duo-open">;
 // 1.16.0 화면(suggestion-rows·report-*)은 iPhone SE 무료 계정의 예시 화면이다. 한영 캡처가 따로 있고,
 // 상태 막대·내비 헤더 아래부터 잘라 기기 틀의 섬 자리에 흰 띠를 두었다.
 // 1.17.0 캘린더 일정 가져오기 화면(calendar-import-*)은 한영 iPhone 캡처(1206×2622)를 640×1391로 줄였다.
+// 1.19.0 화면(todo-written-date부터 todo-duplicate까지)은 한영 iPhone 캡처이고, 다크 모드 캡처가 releases/{언어}/dark/에 함께 있다.
 export const releaseScreenFiles = {
+  "todo-written-date": "iphone",
+  "todo-subtasks": "iphone",
+  "todo-added": "iphone",
+  "todo-saturday": "iphone",
+  "todo-search": "iphone",
+  "todo-paste": "iphone",
+  "todo-undo": "iphone",
+  "todo-duplicate": "iphone",
   "todo-priority": "iphone",
   "todo-time": "iphone",
   "todo-reminder": "iphone",
@@ -63,12 +72,27 @@ const croppedScreenHeights: Partial<Record<ReleaseScreenKey, number>> = {
   "usage-card": 724,
 };
 
+/** 다크 모드 캡처가 함께 있는 화면. 방문자의 화면 모드에 맞춰 바뀐다. */
+const darkScreens: ReadonlySet<ReleaseScreenKey> = new Set([
+  "todo-written-date",
+  "todo-subtasks",
+  "todo-added",
+  "todo-saturday",
+  "todo-search",
+  "todo-paste",
+  "todo-undo",
+  "todo-duplicate",
+] satisfies ReleaseScreenKey[]);
+
 export function getReleaseScreen(locale: Locale, key: ReleaseScreenKey) {
   const device = releaseScreenFiles[key];
   const size = releaseScreenSizes[device];
   return {
     device,
     src: `/app-assets/releases/${locale}/${key}.webp`,
+    darkSrc: darkScreens.has(key)
+      ? `/app-assets/releases/${locale}/dark/${key}.webp`
+      : undefined,
     width: size.width,
     height:
       localeScreenHeights[key]?.[locale] ??

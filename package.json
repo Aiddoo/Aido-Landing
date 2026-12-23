@@ -16,6 +16,7 @@
     "analytics:check": "vitest run src/features/analytics",
     "seo:check": "node scripts/check-seo.mjs",
     "patch-notes:check": "node scripts/check-patch-notes.mjs",
+    "indexnow:submit": "node scripts/submit-indexnow.mjs",
     "images:generate": "node scripts/generate-images.mjs",
     "images:check": "node scripts/generate-images.mjs --check",
     "images:invite-share": "node scripts/generate-invite-share-image.mjs",

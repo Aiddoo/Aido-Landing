@@ -34,6 +34,91 @@ export const reviewSubmissions: ReviewSubmission[] = [];
 
 export const releaseNotes: [ReleaseNote, ...ReleaseNote[]] = [
   {
+    version: "1.19.0",
+    date: "2026-12-23",
+    summary: {
+      ko: "‘내일 오후 3시’처럼 쓰면 날짜가 채워지고, 지난 할 일은 검색으로 바로 찾아요.",
+      en: "Type a date in the title and it fills in for you. Find any to-do with search.",
+    },
+    categories: [
+      {
+        type: "features",
+        items: [
+          {
+            ko: "제목에 ‘내일 오후 3시’, ‘매주 월요일’, ‘글피’처럼 쓰면 날짜·시간·반복이 채워져요. 아이두가 읽은 글자는 형광펜으로 표시해요.",
+            en: "Write “tomorrow at 3pm” or “every Monday” in the title and the date, time and repeat fill in. The words Aido picked up are highlighted.",
+          },
+          {
+            ko: "할 일을 만들 때 ‘더 보기’에서 하위 할 일을 골라 최대 20개까지 함께 적을 수 있어요.",
+            en: "Add up to 20 subtasks while you create a to-do. Tap More and choose Subtasks.",
+          },
+          {
+            ko: "할 일 화면 위의 돋보기를 눌러 제목으로 찾아요. 지난 할 일과 완료한 할 일도 나오고 최근 검색어도 남아요.",
+            en: "Tap the magnifying glass at the top of To-dos to search by title. Past and completed to-dos show up too, and your recent searches are saved.",
+          },
+          {
+            ko: "여러 줄을 붙여 넣으면 한 줄에 하나씩, 한 번에 10개까지 할 일을 만들 수 있어요.",
+            en: "Paste several lines to add up to 10 to-dos at once, one per line.",
+          },
+          {
+            ko: "실수로 지우거나 날짜를 옮긴 할 일은 ‘되돌리기’로 바로 되돌릴 수 있어요.",
+            en: "Deleted a to-do or moved it to another date by mistake? Tap Undo right away.",
+          },
+          {
+            ko: "비슷한 할 일은 메뉴의 ‘하나 더 만들기’로, 쓰다가 닫은 할 일은 ‘이어 쓰기’로 이어 갈 수 있어요.",
+            en: "Choose Make another from the menu for a similar to-do, or tap Keep writing to finish one you closed early.",
+          },
+        ],
+      },
+      {
+        type: "improvements",
+        items: [
+          {
+            ko: "할 일 작성 창과 아이콘, 알림 메시지를 보기 편하게 다듬었어요. iPad와 접는 기기에서도 작성 창이 가려지지 않아요.",
+            en: "The to-do editor, icons and in-app messages are easier to read, and the editor fits better on iPad and foldable devices.",
+          },
+          {
+            ko: "화면이 막혔을 때 무엇을 하면 되는지 알려 주고, 바로 갈 수 있는 버튼을 더했어요.",
+            en: "When something gets in the way, Aido tells you what to do next and gives you a button to get there.",
+          },
+          {
+            ko: "지난 AI 리포트를 이어서 볼 수 있어요. 구독 결제가 확인되지 않으면 언제까지 확인해야 하는지도 알려 줘요.",
+            en: "Load more of your past AI reports. If a subscription payment isn’t confirmed, Aido shows the date to confirm it by.",
+          },
+        ],
+      },
+      {
+        type: "bugFixes",
+        items: [
+          {
+            ko: "작성 창을 연 채 알림이나 링크로 다른 화면을 열면 앱이 멈추던 문제를 고쳤어요.",
+            en: "Fixed the app freezing when a notification or link opened another screen over the to-do editor.",
+          },
+          {
+            ko: "날씨 화면이 위치를 계속 다시 찾던 문제와 긴 메모가 첫 줄부터 열리지 않던 문제를 고쳤어요.",
+            en: "Fixed Weather repeatedly looking for your location and long notes not opening at the first line.",
+          },
+        ],
+      },
+    ],
+    storeNotes: {
+      ko: [
+        "제목에 ‘내일 3시’, ‘매주 월요일’처럼 쓰면 날짜·시간·반복이 알아서 채워져요.",
+        "할 일을 만들 때 하위 할 일까지 한 번에 적을 수 있어요.",
+        "할 일 화면 위의 돋보기로 지난 할 일과 완료한 할 일도 제목으로 찾아보세요.",
+        "여러 줄을 붙여 넣으면 할 일을 한 번에 여러 개 만들 수 있어요.",
+        "실수로 지운 할 일은 바로 되돌릴 수 있어요.",
+      ],
+      en: [
+        "Write “tomorrow at 3pm” or “every Monday” in the title and the date, time and repeat fill in for you.",
+        "Add subtasks while you create a to-do.",
+        "Tap the magnifying glass in To-dos to find past and completed to-dos by title.",
+        "Paste several lines to add several to-dos at once.",
+        "Deleted a to-do by mistake? Undo it right away.",
+      ],
+    },
+  },
+  {
     version: "1.18.0",
     date: "2026-12-18",
     summary: {

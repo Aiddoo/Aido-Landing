@@ -17,7 +17,7 @@ export const featureGuides = [
     slug: "todo-calendar",
     path: "/features/todo-calendar",
     group: "plan",
-    updatedAt: "2026-12-18",
+    updatedAt: "2026-12-23",
     screens: ["todo-home", "todo-compose", "todo-month", "todo-checklist"],
   },
   {

@@ -37,6 +37,7 @@ for (const locale of ["ko", "en"]) {
     "/patch-notes/1-15-0",
     "/patch-notes/1-16-0",
     "/patch-notes/1-17-0",
+    "/patch-notes/1-19-0",
     "/patch-notes/1-18-0",
   ]) {
     test(`${locale}${path || "/"} fits mobile, tablet and desktop widths`, async ({

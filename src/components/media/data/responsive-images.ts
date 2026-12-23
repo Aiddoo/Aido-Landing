@@ -1280,44 +1280,86 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/guides/en/todo-compose.webp": {
-    "sourceHash": "085151805641",
+    "sourceHash": "6846de5b93ae",
     "width": 640,
     "height": 1391,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/todo-compose-48-c77a825d4b23.webp"
+        "src": "/responsive/todo-compose-48-fc67ead905d4.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/todo-compose-96-874aa7834f69.webp"
+        "src": "/responsive/todo-compose-96-295c3f80b7ca.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/todo-compose-160-3380712cce30.webp"
+        "src": "/responsive/todo-compose-160-8dd480e5a5b1.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/todo-compose-240-4d7db70d1a57.webp"
+        "src": "/responsive/todo-compose-240-6ba44109dc99.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/todo-compose-320-d526f1581e5c.webp"
+        "src": "/responsive/todo-compose-320-66c600fc7271.webp"
       },
       {
         "width": 480,
         "height": 1043,
-        "src": "/responsive/todo-compose-480-25113b80bfa9.webp"
+        "src": "/responsive/todo-compose-480-743a4de29c77.webp"
       },
       {
         "width": 640,
         "height": 1391,
-        "src": "/responsive/todo-compose-640-841a876520ca.webp"
+        "src": "/responsive/todo-compose-640-70f238ca4bfc.webp"
+      }
+    ]
+  },
+  "/app-assets/guides/en/todo-home.webp": {
+    "sourceHash": "c3d15ef1230d",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-home-48-8597ce6f1306.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-home-96-bc0ef717af76.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-home-160-6807be45a736.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-home-240-d05f08c5304d.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-home-320-8b46c6e6d4ed.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-home-480-2e94eb37e88d.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-home-640-309703f5de4e.webp"
       }
     ]
   },
@@ -3558,86 +3600,86 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/guides/ko/todo-compose.webp": {
-    "sourceHash": "2e57d192084c",
+    "sourceHash": "d38773653aae",
     "width": 640,
     "height": 1391,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/todo-compose-48-bc587c9a8fd0.webp"
+        "src": "/responsive/todo-compose-48-af4ebd5bebde.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/todo-compose-96-5c3f51b2ec52.webp"
+        "src": "/responsive/todo-compose-96-3de8c1a1e0a6.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/todo-compose-160-2ea833dfa0fc.webp"
+        "src": "/responsive/todo-compose-160-b2976439dd80.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/todo-compose-240-4bc190b01640.webp"
+        "src": "/responsive/todo-compose-240-b791c5a22e3e.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/todo-compose-320-e3f76e7f2012.webp"
+        "src": "/responsive/todo-compose-320-d29ae761d3e7.webp"
       },
       {
         "width": 480,
         "height": 1043,
-        "src": "/responsive/todo-compose-480-844743dff2f6.webp"
+        "src": "/responsive/todo-compose-480-395355c49ba4.webp"
       },
       {
         "width": 640,
         "height": 1391,
-        "src": "/responsive/todo-compose-640-3239a45ceabf.webp"
+        "src": "/responsive/todo-compose-640-cc54b2cd0414.webp"
       }
     ]
   },
   "/app-assets/guides/ko/todo-home.webp": {
-    "sourceHash": "bd4e96c50d12",
+    "sourceHash": "d74099f615ed",
     "width": 640,
     "height": 1391,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/todo-home-48-4f80aa4a9709.webp"
+        "src": "/responsive/todo-home-48-11e215f72cb4.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/todo-home-96-1b92a616aa26.webp"
+        "src": "/responsive/todo-home-96-18212bd7a8cd.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/todo-home-160-dbb635bcba19.webp"
+        "src": "/responsive/todo-home-160-d7ba25549ff9.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/todo-home-240-f9596fd5e600.webp"
+        "src": "/responsive/todo-home-240-0e6aeabaa494.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/todo-home-320-48e5bbc416b4.webp"
+        "src": "/responsive/todo-home-320-37510b6bf189.webp"
       },
       {
         "width": 480,
         "height": 1043,
-        "src": "/responsive/todo-home-480-a29a0ead58f9.webp"
+        "src": "/responsive/todo-home-480-36ceaa581e6d.webp"
       },
       {
         "width": 640,
         "height": 1391,
-        "src": "/responsive/todo-home-640-4587d3e908d5.webp"
+        "src": "/responsive/todo-home-640-8f6af1bc61b3.webp"
       }
     ]
   },
@@ -4925,49 +4967,49 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/home/en/repeat.webp": {
-    "sourceHash": "c2c047b61b7f",
+    "sourceHash": "f5400b309981",
     "width": 900,
     "height": 1957,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/repeat-48-f95fa99742c0.webp"
+        "src": "/responsive/repeat-48-fcfd9cbba6ee.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/repeat-96-c314828f31fb.webp"
+        "src": "/responsive/repeat-96-2d7156a2705c.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/repeat-160-e77f3e14eb0c.webp"
+        "src": "/responsive/repeat-160-9fff06e12ca3.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/repeat-240-fb2f86be1ffe.webp"
+        "src": "/responsive/repeat-240-34e4ec4e70ab.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/repeat-320-3a59c5dbf1c9.webp"
+        "src": "/responsive/repeat-320-920540c9522c.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/repeat-480-cf8b14de1264.webp"
+        "src": "/responsive/repeat-480-168cd457a8cb.webp"
       },
       {
         "width": 640,
         "height": 1392,
-        "src": "/responsive/repeat-640-38a19a81317a.webp"
+        "src": "/responsive/repeat-640-57592b8db2b6.webp"
       },
       {
         "width": 900,
         "height": 1957,
-        "src": "/responsive/repeat-900-77d6b64216ba.webp"
+        "src": "/responsive/repeat-900-259cc60dc19a.webp"
       }
     ]
   },
@@ -5019,49 +5061,49 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/home/en/today.webp": {
-    "sourceHash": "4e7e8b94e268",
+    "sourceHash": "49af50a5871e",
     "width": 900,
     "height": 1957,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/today-48-5cb5a40557ac.webp"
+        "src": "/responsive/today-48-eb71fdd2ec2b.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/today-96-2d270bec45e6.webp"
+        "src": "/responsive/today-96-a29b30629e3e.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/today-160-e665421f5747.webp"
+        "src": "/responsive/today-160-7a80264541b3.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/today-240-8741221179da.webp"
+        "src": "/responsive/today-240-57fe2007e9bf.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/today-320-3076b07a77ce.webp"
+        "src": "/responsive/today-320-d66b03239548.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/today-480-1f1df69b9f82.webp"
+        "src": "/responsive/today-480-911d1e48e9d9.webp"
       },
       {
         "width": 640,
         "height": 1392,
-        "src": "/responsive/today-640-75d1a8071294.webp"
+        "src": "/responsive/today-640-38fa3c1303a8.webp"
       },
       {
         "width": 900,
         "height": 1957,
-        "src": "/responsive/today-900-920c4d443f55.webp"
+        "src": "/responsive/today-900-6efeb33990e1.webp"
       }
     ]
   },
@@ -5551,49 +5593,49 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/home/ko/repeat.webp": {
-    "sourceHash": "949dfb089f02",
+    "sourceHash": "d8695e2f3312",
     "width": 900,
     "height": 1957,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/repeat-48-425bc6360532.webp"
+        "src": "/responsive/repeat-48-25631e5001cf.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/repeat-96-1aa749a37c59.webp"
+        "src": "/responsive/repeat-96-7cd461254db7.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/repeat-160-db1be5b36cf1.webp"
+        "src": "/responsive/repeat-160-5cad79acdeb5.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/repeat-240-22ce63f709da.webp"
+        "src": "/responsive/repeat-240-4b9038f14ecd.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/repeat-320-5befc5662c26.webp"
+        "src": "/responsive/repeat-320-82438f620384.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/repeat-480-47393f38f1d1.webp"
+        "src": "/responsive/repeat-480-47bb1351aec1.webp"
       },
       {
         "width": 640,
         "height": 1392,
-        "src": "/responsive/repeat-640-eefdb60168cf.webp"
+        "src": "/responsive/repeat-640-d448e9dd830a.webp"
       },
       {
         "width": 900,
         "height": 1957,
-        "src": "/responsive/repeat-900-485b30cad7b6.webp"
+        "src": "/responsive/repeat-900-af8c5f19996f.webp"
       }
     ]
   },
@@ -5645,49 +5687,49 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/home/ko/today.webp": {
-    "sourceHash": "03913c48cc72",
+    "sourceHash": "b8ce1d15b287",
     "width": 900,
     "height": 1957,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/today-48-7f28bda203dd.webp"
+        "src": "/responsive/today-48-156832689d53.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/today-96-3b80e1b65291.webp"
+        "src": "/responsive/today-96-eed90e25e460.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/today-160-b1f48511b3b0.webp"
+        "src": "/responsive/today-160-7a4bc923dded.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/today-240-ce815422a98e.webp"
+        "src": "/responsive/today-240-0ce1f6a9f5a0.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/today-320-4a45bcb9cb72.webp"
+        "src": "/responsive/today-320-b3fee5dbe9ad.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/today-480-d3453f69db47.webp"
+        "src": "/responsive/today-480-899913c8f6da.webp"
       },
       {
         "width": 640,
         "height": 1392,
-        "src": "/responsive/today-640-f2563754a9d3.webp"
+        "src": "/responsive/today-640-329165e575d2.webp"
       },
       {
         "width": 900,
         "height": 1957,
-        "src": "/responsive/today-900-366f927f6544.webp"
+        "src": "/responsive/today-900-c7ec17a2e63f.webp"
       }
     ]
   },
@@ -5987,6 +6029,342 @@ export const responsiveImages = {
         "width": 640,
         "height": 1391,
         "src": "/responsive/calendar-import-select-640-366c95dbc46f.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-added.webp": {
+    "sourceHash": "56b6f870d56c",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-added-48-1182182201b7.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-added-96-adef52bc63aa.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-added-160-73648edfb670.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-added-240-865c0cedd9f6.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-added-320-165179af1328.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-added-480-eb8a2131ecf2.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-added-640-c1a86ba3a14e.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-duplicate.webp": {
+    "sourceHash": "9d12d72a4d27",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-duplicate-48-59e61c3d78d0.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-duplicate-96-a844617c0af1.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-duplicate-160-02695a27f1ed.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-duplicate-240-76415bcb0887.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-duplicate-320-f5e8659cd781.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-duplicate-480-579c845837c8.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-duplicate-640-f96b33606149.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-paste.webp": {
+    "sourceHash": "ab46f16aea2c",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-paste-48-c365231b141b.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-paste-96-7c7636d8cd7d.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-paste-160-2b3d8b31b411.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-paste-240-b91f0c924600.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-paste-320-8e85e3198c48.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-paste-480-74778f42ff0a.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-paste-640-7c60f513106a.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-saturday.webp": {
+    "sourceHash": "d9e864b85068",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-saturday-48-ceda6aafe492.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-saturday-96-2f94b4673216.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-saturday-160-0b4f9b35d307.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-saturday-240-6cd6c6025b3e.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-saturday-320-fc32f97d380d.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-saturday-480-a9d681e17a81.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-saturday-640-6aa99273fa07.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-search.webp": {
+    "sourceHash": "609d73f910c3",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-search-48-9a91f91b90df.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-search-96-ed1ca873ef45.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-search-160-02dad0585ce8.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-search-240-a8a3d002fe00.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-search-320-b5a8867f0e16.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-search-480-63e116ee775d.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-search-640-768e397ddfc8.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-subtasks.webp": {
+    "sourceHash": "9b536d322c8f",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-subtasks-48-8edf35fc2c65.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-subtasks-96-c44e321086c1.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-subtasks-160-2bbff083a57f.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-subtasks-240-d195b1efbcb1.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-subtasks-320-1a35d4aa3587.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-subtasks-480-6dd2858229ef.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-subtasks-640-a0d21cdf31a4.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-undo.webp": {
+    "sourceHash": "b4ee9038a9fd",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-undo-48-fbfe26356430.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-undo-96-5955218d3deb.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-undo-160-0a4d457c4ac7.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-undo-240-c83d066241fc.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-undo-320-a72c41f7139b.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-undo-480-63a79e9d4341.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-undo-640-25d1ae3a366c.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/dark/todo-written-date.webp": {
+    "sourceHash": "c9a633313dbc",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-written-date-48-b83e0333156f.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-written-date-96-ff33b90fc9d3.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-written-date-160-c08f97251624.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-written-date-240-ad0052d0a5a2.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-written-date-320-9ee9864112fd.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-written-date-480-3d99b8b0a787.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-written-date-640-15ada021f00a.webp"
       }
     ]
   },
@@ -6546,6 +6924,132 @@ export const responsiveImages = {
       }
     ]
   },
+  "/app-assets/releases/en/todo-added.webp": {
+    "sourceHash": "381569600635",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-added-48-e08b75aef782.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-added-96-a9f8f8414a3b.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-added-160-ad54675aeb76.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-added-240-da47da02c35f.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-added-320-4bf110a0f2fd.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-added-480-a5115d01f6bd.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-added-640-883013d50a2f.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-duplicate.webp": {
+    "sourceHash": "7fec0c21a02c",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-duplicate-48-d733d6eec951.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-duplicate-96-92e2c8a78509.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-duplicate-160-d27e9c0012ed.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-duplicate-240-955aa9da6bef.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-duplicate-320-a77082ab89b7.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-duplicate-480-abf90435da8b.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-duplicate-640-a0152c0ea85a.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-paste.webp": {
+    "sourceHash": "45741ad6de3d",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-paste-48-25303fe109e2.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-paste-96-b78e874abec6.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-paste-160-33c43adfaada.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-paste-240-2eec33a339e1.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-paste-320-10b2adb46c2a.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-paste-480-2b3b6b9cff3c.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-paste-640-a0daa68c0a11.webp"
+      }
+    ]
+  },
   "/app-assets/releases/en/todo-priority.webp": {
     "sourceHash": "3c01ee9ce1a7",
     "width": 640,
@@ -6672,6 +7176,132 @@ export const responsiveImages = {
       }
     ]
   },
+  "/app-assets/releases/en/todo-saturday.webp": {
+    "sourceHash": "8c2f678fd2ea",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-saturday-48-eed9fc929499.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-saturday-96-f3d2aa174efb.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-saturday-160-cd175b342c36.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-saturday-240-7533b685d55d.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-saturday-320-a2a7969779e3.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-saturday-480-3f32ba488ec3.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-saturday-640-afb80fb98f11.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-search.webp": {
+    "sourceHash": "ac886c4e8513",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-search-48-18e3d35135c2.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-search-96-17adb724f3ff.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-search-160-b6774071a4e6.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-search-240-a9b4882810af.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-search-320-b1dd94853ff2.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-search-480-ae4211f74701.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-search-640-190194a5796f.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-subtasks.webp": {
+    "sourceHash": "f59f3ef72511",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-subtasks-48-a6948a06fa4a.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-subtasks-96-05a419297e87.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-subtasks-160-1d63550178d0.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-subtasks-240-e18b278958c7.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-subtasks-320-123ed3757950.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-subtasks-480-abf14a66ba76.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-subtasks-640-a6118ea888ae.webp"
+      }
+    ]
+  },
   "/app-assets/releases/en/todo-time.webp": {
     "sourceHash": "73cad0f2d2b1",
     "width": 640,
@@ -6711,6 +7341,90 @@ export const responsiveImages = {
         "width": 640,
         "height": 1391,
         "src": "/responsive/todo-time-640-a42947e55be7.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-undo.webp": {
+    "sourceHash": "d2a2df318096",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-undo-48-5267dac8beb9.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-undo-96-0f84cda56c35.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-undo-160-7b2fb8a8a8c8.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-undo-240-0d6e4bd2811a.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-undo-320-4bb551d1f40b.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-undo-480-9a5a6a9cdc16.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-undo-640-c5b187d2918d.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/en/todo-written-date.webp": {
+    "sourceHash": "6846de5b93ae",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-written-date-48-fc67ead905d4.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-written-date-96-295c3f80b7ca.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-written-date-160-8dd480e5a5b1.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-written-date-240-6ba44109dc99.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-written-date-320-66c600fc7271.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-written-date-480-743a4de29c77.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-written-date-640-70f238ca4bfc.webp"
       }
     ]
   },
@@ -7089,6 +7803,342 @@ export const responsiveImages = {
         "width": 640,
         "height": 1391,
         "src": "/responsive/calendar-import-select-640-2e2f170ac787.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-added.webp": {
+    "sourceHash": "35b5d38a542b",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-added-48-77dc0ee1817d.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-added-96-f071ccb91d4d.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-added-160-17631efc2c47.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-added-240-6abae97ac9b7.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-added-320-758e02b10d86.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-added-480-dccde7afd3f8.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-added-640-6421cfb4e5e1.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-duplicate.webp": {
+    "sourceHash": "3735a23bde17",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-duplicate-48-cef0ef2a66c7.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-duplicate-96-79f6d342a27b.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-duplicate-160-399e134c1419.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-duplicate-240-1a154c8aca90.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-duplicate-320-480b5140c06e.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-duplicate-480-9214fd5c5b99.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-duplicate-640-ed0f85557c1c.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-paste.webp": {
+    "sourceHash": "8752cb6bfbe3",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-paste-48-06863ce10fb9.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-paste-96-b514b815cc9b.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-paste-160-5bd06a8c6a60.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-paste-240-cfc1206edcf8.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-paste-320-80a9e1ea6fc9.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-paste-480-527fbc42c436.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-paste-640-3940308deffe.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-saturday.webp": {
+    "sourceHash": "c7c83f73fc3b",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-saturday-48-bed769c63895.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-saturday-96-7f203a8ab390.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-saturday-160-ce9399af988d.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-saturday-240-82c7045b44ba.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-saturday-320-d13ca1d0509b.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-saturday-480-9a4ddae05a3f.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-saturday-640-8e725dbea097.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-search.webp": {
+    "sourceHash": "162a99fbad96",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-search-48-927617e7e229.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-search-96-1872dc03aba5.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-search-160-d50dd21e2b7a.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-search-240-894fdcbf20b9.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-search-320-f21a30c37f93.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-search-480-aac232b21ce1.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-search-640-7edcc212fa17.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-subtasks.webp": {
+    "sourceHash": "2766a7a0d87c",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-subtasks-48-b3b234561c42.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-subtasks-96-b2d1c83bab29.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-subtasks-160-5affce3b2aa9.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-subtasks-240-abe0e0bebddd.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-subtasks-320-8b409318a4ca.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-subtasks-480-9e646f5c8bfb.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-subtasks-640-3a3bc328ee35.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-undo.webp": {
+    "sourceHash": "26a405a18ef9",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-undo-48-99d93c3d5305.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-undo-96-18c39f34ae7c.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-undo-160-afedd0793c77.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-undo-240-b801db4306b7.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-undo-320-5700ec7a44cd.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-undo-480-5ef49209d767.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-undo-640-79372fa04a35.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/dark/todo-written-date.webp": {
+    "sourceHash": "0941611fdf4f",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-written-date-48-b2671ff3a4f8.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-written-date-96-c9c7dbbc1927.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-written-date-160-e7b2517c8aa6.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-written-date-240-3fa0882bc4fb.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-written-date-320-649c53ea08b3.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-written-date-480-f4a90c9cee8e.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-written-date-640-a6c7ad151cca.webp"
       }
     ]
   },
@@ -7648,6 +8698,132 @@ export const responsiveImages = {
       }
     ]
   },
+  "/app-assets/releases/ko/todo-added.webp": {
+    "sourceHash": "561a9e564cce",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-added-48-320b40d77220.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-added-96-3aac3f8cbda8.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-added-160-a7a6605dbd1a.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-added-240-1e97b26759a4.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-added-320-d962246b0711.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-added-480-74f9d02c1b6c.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-added-640-0fe405fd7a1f.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-duplicate.webp": {
+    "sourceHash": "b4d4c8cfb6cd",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-duplicate-48-3e8346d7022b.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-duplicate-96-93990116fd8c.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-duplicate-160-0e7d0e29435b.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-duplicate-240-1e6a9bf682c1.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-duplicate-320-c3c7290a32c6.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-duplicate-480-3449b00b5bbe.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-duplicate-640-7dfafb9c89de.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-paste.webp": {
+    "sourceHash": "19d6f1687b88",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-paste-48-4c97089fff44.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-paste-96-a35fa78e601e.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-paste-160-755b8f974aec.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-paste-240-8d6f48a7005f.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-paste-320-0a384d7fbd8e.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-paste-480-eb3749f61e82.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-paste-640-551df1b20c94.webp"
+      }
+    ]
+  },
   "/app-assets/releases/ko/todo-priority.webp": {
     "sourceHash": "f96eaa3fc49b",
     "width": 640,
@@ -7774,6 +8950,132 @@ export const responsiveImages = {
       }
     ]
   },
+  "/app-assets/releases/ko/todo-saturday.webp": {
+    "sourceHash": "db378be49a11",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-saturday-48-c67991d5f78e.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-saturday-96-9d9727b45326.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-saturday-160-bdcfb4266117.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-saturday-240-a2ad662010c1.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-saturday-320-4ead968ebb5f.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-saturday-480-abd27f72fdb3.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-saturday-640-71c28894ab65.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-search.webp": {
+    "sourceHash": "10a587b8fde8",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-search-48-172eaee3c4d3.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-search-96-25c4acfa4ae7.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-search-160-2bcea9c09fc3.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-search-240-acaeae01c670.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-search-320-9636a1878131.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-search-480-26ba7f5ddea5.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-search-640-490d5475a0bf.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-subtasks.webp": {
+    "sourceHash": "e4b6ec31539b",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-subtasks-48-fb289adc8db2.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-subtasks-96-ba42d11aea75.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-subtasks-160-1629dca3db7b.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-subtasks-240-0b771d133f03.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-subtasks-320-6f210734674e.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-subtasks-480-3017b02e91e5.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-subtasks-640-1b8890c17dcb.webp"
+      }
+    ]
+  },
   "/app-assets/releases/ko/todo-time.webp": {
     "sourceHash": "0e3c18691741",
     "width": 640,
@@ -7813,6 +9115,90 @@ export const responsiveImages = {
         "width": 640,
         "height": 1391,
         "src": "/responsive/todo-time-640-72668bbf52fe.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-undo.webp": {
+    "sourceHash": "1c3d9f5ac3bd",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-undo-48-6db7a0039091.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-undo-96-b6daa686f976.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-undo-160-f11937d18545.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-undo-240-1c1d3644f1ad.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-undo-320-1b518ed280a0.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-undo-480-c0240a1db65c.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-undo-640-681268def4b2.webp"
+      }
+    ]
+  },
+  "/app-assets/releases/ko/todo-written-date.webp": {
+    "sourceHash": "d38773653aae",
+    "width": 640,
+    "height": 1391,
+    "variants": [
+      {
+        "width": 48,
+        "height": 104,
+        "src": "/responsive/todo-written-date-48-af4ebd5bebde.webp"
+      },
+      {
+        "width": 96,
+        "height": 209,
+        "src": "/responsive/todo-written-date-96-3de8c1a1e0a6.webp"
+      },
+      {
+        "width": 160,
+        "height": 348,
+        "src": "/responsive/todo-written-date-160-b2976439dd80.webp"
+      },
+      {
+        "width": 240,
+        "height": 522,
+        "src": "/responsive/todo-written-date-240-b791c5a22e3e.webp"
+      },
+      {
+        "width": 320,
+        "height": 696,
+        "src": "/responsive/todo-written-date-320-d29ae761d3e7.webp"
+      },
+      {
+        "width": 480,
+        "height": 1043,
+        "src": "/responsive/todo-written-date-480-395355c49ba4.webp"
+      },
+      {
+        "width": 640,
+        "height": 1391,
+        "src": "/responsive/todo-written-date-640-cc54b2cd0414.webp"
       }
     ]
   },
@@ -8350,76 +9736,76 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/screenshots/en/ios/home-dark.webp": {
-    "sourceHash": "2c729e84db4d",
+    "sourceHash": "59d92bea1099",
     "width": 480,
     "height": 1044,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/home-dark-48-59996ecc8e59.webp"
+        "src": "/responsive/home-dark-48-f92789ddbae9.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/home-dark-96-ec9197810730.webp"
+        "src": "/responsive/home-dark-96-73211ec8bc98.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/home-dark-160-dad9faef18f7.webp"
+        "src": "/responsive/home-dark-160-eb5c8a04d035.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/home-dark-240-f863d93cc4aa.webp"
+        "src": "/responsive/home-dark-240-98371fa0e839.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/home-dark-320-d6936b93c629.webp"
+        "src": "/responsive/home-dark-320-f92156793b72.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/home-dark-480-567fb61390ab.webp"
+        "src": "/responsive/home-dark-480-8f3c2b7fd8c9.webp"
       }
     ]
   },
   "/app-assets/screenshots/en/ios/home-week.webp": {
-    "sourceHash": "9fd14060655f",
+    "sourceHash": "5adca89970c8",
     "width": 480,
     "height": 1044,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/home-week-48-f3ab6d4b5239.webp"
+        "src": "/responsive/home-week-48-879fac1636ed.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/home-week-96-8bb30b3c90bb.webp"
+        "src": "/responsive/home-week-96-49effed99cb5.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/home-week-160-187dd016be20.webp"
+        "src": "/responsive/home-week-160-deaccb46a0cb.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/home-week-240-74113d037706.webp"
+        "src": "/responsive/home-week-240-56e15d0c68cf.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/home-week-320-3ab1e5a27912.webp"
+        "src": "/responsive/home-week-320-995d588b0c16.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/home-week-480-479690ad8b8a.webp"
+        "src": "/responsive/home-week-480-7449303a1d7b.webp"
       }
     ]
   },
@@ -9238,76 +10624,76 @@ export const responsiveImages = {
     ]
   },
   "/app-assets/screenshots/ko/ios/home-dark.webp": {
-    "sourceHash": "cde3878d5a1b",
+    "sourceHash": "5205adea695a",
     "width": 480,
     "height": 1044,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/home-dark-48-f41140044cb6.webp"
+        "src": "/responsive/home-dark-48-db7f806449f5.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/home-dark-96-553ec6370b61.webp"
+        "src": "/responsive/home-dark-96-5b0beb6239b6.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/home-dark-160-a1ae91b7880c.webp"
+        "src": "/responsive/home-dark-160-42ce0771a18a.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/home-dark-240-0d55f0d6ed93.webp"
+        "src": "/responsive/home-dark-240-b1663558b673.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/home-dark-320-cd9ea344ac8e.webp"
+        "src": "/responsive/home-dark-320-a12f75b682ae.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/home-dark-480-b0c5ad2f4dec.webp"
+        "src": "/responsive/home-dark-480-2d4056f5c1b3.webp"
       }
     ]
   },
   "/app-assets/screenshots/ko/ios/home-week.webp": {
-    "sourceHash": "6d71c3414123",
+    "sourceHash": "2ffee4f68ba8",
     "width": 480,
     "height": 1044,
     "variants": [
       {
         "width": 48,
         "height": 104,
-        "src": "/responsive/home-week-48-36be89af4267.webp"
+        "src": "/responsive/home-week-48-003d4b8b8ac3.webp"
       },
       {
         "width": 96,
         "height": 209,
-        "src": "/responsive/home-week-96-6a581cb328c7.webp"
+        "src": "/responsive/home-week-96-f171a14ce0da.webp"
       },
       {
         "width": 160,
         "height": 348,
-        "src": "/responsive/home-week-160-bff2cbbe1853.webp"
+        "src": "/responsive/home-week-160-ef26600a135f.webp"
       },
       {
         "width": 240,
         "height": 522,
-        "src": "/responsive/home-week-240-d8181af498fa.webp"
+        "src": "/responsive/home-week-240-714308951fcd.webp"
       },
       {
         "width": 320,
         "height": 696,
-        "src": "/responsive/home-week-320-d1981148172b.webp"
+        "src": "/responsive/home-week-320-f3249d18837b.webp"
       },
       {
         "width": 480,
         "height": 1044,
-        "src": "/responsive/home-week-480-b18f0eb28379.webp"
+        "src": "/responsive/home-week-480-4acae9aae5b7.webp"
       }
     ]
   },

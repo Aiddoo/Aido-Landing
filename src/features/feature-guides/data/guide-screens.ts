@@ -9,6 +9,7 @@ type GuideScreenDevice = Extract<
 // 1.13.0 iPhone(6.3인치) 라이트 모드 실제 화면, 1.14.0 Android 날씨 화면, 1.14.1 댓글·기기별 날씨 화면,
 // 1.15.0 AI 할 일 화면(ai-*, 한국어 캡처를 영어 페이지에도 쓴다). voice-add·memo-ai는 1.15.0 소개 페이지의 이전 화면 비교에 남겨 둔다.
 // 원본은 ko/en 캡처를 640px(iPad는 1280px) WebP로 줄였다. 영어 캡처가 없는 하트·iPhone Duo·iPad는 한국어 화면을 함께 쓴다.
+// todo-home·todo-compose는 1.19.0 한영 화면이다.
 // AI 리포트 가이드(report-*·suggestion-rows)는 1.16.0 소개 페이지와 같은 iPhone SE 예시 화면이다(release-screens.ts).
 export const guideScreenFiles = {
   "friend-feed": "iphone",
@@ -114,7 +115,6 @@ const croppedScreenHeights: Partial<Record<GuideScreenKey, number>> = {
 
 /** 영어 캡처가 아직 없는 화면. 영어 캡처를 guides/en/에 넣으면 여기서 지운다. */
 const koreanOnlyScreens: ReadonlySet<GuideScreenKey> = new Set([
-  "todo-home",
   "todo-month",
   "todo-checklist",
   "memo-list",

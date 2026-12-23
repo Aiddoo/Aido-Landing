@@ -56,6 +56,11 @@ GA4에서 웹 스트림 또는 플랫폼 Web을 필터로 적용한다. 앱 전�
 
 Google AI Overviews/AI Mode의 노출·클릭은 Search Console의 웹 검색 실적에 포함된다. 현재 별도 AI 노출 필터가 제공되는 것으로 가정하지 않는다. 일반 검색과 AI 검색 모두 색인 가능한 실제 HTML, canonical/hreflang, 내부 링크를 유지한다. 순위나 AI 인용을 보장하지 않는다.
 
+## 배포 뒤 검색 수집 요청
+
+- **네이버**: `pnpm indexnow:submit -- 2026-12-23`이 사이트맵에서 그 날짜 이후 바뀐 주소만 [IndexNow](https://www.indexnow.org/documentation)로 알린다. 응답 200·202는 접수일 뿐 색인을 보장하지 않는다. 키는 비밀이 아니라 소유확인 값이며 `public/{키}.txt`를 지우면 요청이 거절된다. 네이버 수집 로봇 Yeti는 robots.txt의 `User-Agent: * / Allow: /`로 이미 허용된다.
+- **Google**: IndexNow를 받지 않는다. 사이트맵의 `lastmod`로 알리고, 급한 페이지만 Search Console URL 검사에서 색인을 요청한다.
+
 ## 공급자와 키 관리
 
 환경변수는 `features/analytics/config/analytics-config.server.ts` 한 곳에서 읽고 Zod로 검증합니다. 공용 스키마는 공식 `zod/mini`의 strictObject/discriminatedUnion과 z.infer를 사용합니다. Production에서 잘못된 ID/공급자/SDK 설정은 빌드를 실패시킵니다. ID가 비어 있으면 GA만 제외합니다(이때 동의 카드·쿠키 설정도 없음). Preview와 로컬은 설정을 전달하지 않습니다.

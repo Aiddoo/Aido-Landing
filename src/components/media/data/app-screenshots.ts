@@ -30,7 +30,7 @@ export const screenshotFiles = {
 } as const;
 
 export type AppScreenshotKey = keyof typeof screenshotFiles;
-export const SERVICE_CONTENT_UPDATED_AT = "2026-11-17";
+export const SERVICE_CONTENT_UPDATED_AT = "2026-12-23";
 
 /** 일부만 쓴 캡처의 실제 높이 */
 const croppedScreenHeights: Partial<Record<AppScreenshotKey, number>> = {

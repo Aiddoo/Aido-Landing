@@ -46,7 +46,14 @@ export type DeviceFrame = HomeScreenDevice | "android";
 /** 홈 카탈로그의 화면, 또는 가이드·서비스 캡처처럼 직접 가진 이미지와 원본 크기 */
 type DeviceScreenSource =
   | { locale: Locale; screen: HomeScreenKey }
-  | { device: DeviceFrame; src: string; width: number; height: number };
+  | {
+      device: DeviceFrame;
+      src: string;
+      /** 다크 모드에서 대신 보여 줄 캡처. 없으면 밝은 화면을 그대로 쓴다. */
+      darkSrc?: string | undefined;
+      width: number;
+      height: number;
+    };
 
 type DeviceScreenImageProps = Omit<
   ComponentProps<typeof Image>,
@@ -67,10 +74,10 @@ function resolveDeviceScreen(
 ) {
   if ("screen" in props) {
     const { locale, screen, ...imageProps } = props;
-    return { ...getHomeScreen(locale, screen), imageProps };
+    return { ...getHomeScreen(locale, screen), darkSrc: undefined, imageProps };
   }
-  const { device, src, width, height, ...imageProps } = props;
-  return { device, src, width, height, imageProps };
+  const { device, src, darkSrc, width, height, ...imageProps } = props;
+  return { device, src, darkSrc, width, height, imageProps };
 }
 
 /** 실제 앱 화면을 CSS로 그린 기기 틀(iPhone·iPhone Duo·iPad·Android)에 넣는다. */
@@ -80,7 +87,8 @@ export function DeviceScreen({
   overlay,
   ...props
 }: DeviceScreenProps) {
-  const { src, device, width, height, imageProps } = resolveDeviceScreen(props);
+  const { src, darkSrc, device, width, height, imageProps } =
+    resolveDeviceScreen(props);
   return (
     <DeviceBezel
       device={device}
@@ -88,7 +96,22 @@ export function DeviceScreen({
       ratio={width / height}
       className={className}
     >
-      <Image src={src} fill className="object-cover" {...imageProps} />
+      <Image
+        src={src}
+        fill
+        className={cn("object-cover", darkSrc && "dark:hidden")}
+        {...imageProps}
+      />
+      {/* 숨긴 lazy 이미지는 브라우저가 내려받지 않아 화면 모드에 맞는 한 장만 받는다. */}
+      {darkSrc && (
+        <Image
+          src={darkSrc}
+          fill
+          className="hidden object-cover dark:block"
+          {...imageProps}
+          preload={false}
+        />
+      )}
       {overlay}
     </DeviceBezel>
   );
