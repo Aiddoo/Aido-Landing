@@ -751,19 +751,19 @@ const catalogs: Record<Locale, MessageCatalog> = {
       guides: {
         "todo-calendar": {
           kicker: "오늘 할\u00a0일, 한눈에 쏙",
-          title: "할\u00a0일과 달력으로 하루·한 달\u00a0계획하기",
+          title: "투두 리스트와 달력으로 하루·한 달\u00a0계획하기",
           summary:
-            "아이두는 할\u00a0일을 적고 주간·월간 달력에서 한눈에 보는 투두 리스트 앱이에요. 날짜·시간·반복·카테고리를 칩으로 바로 고르고, 큰 일은 체크리스트로 잘게 나눠요. 기기의 iCloud·Google·Outlook 캘린더 일정도 할\u00a0일로 가져오고, 혼자만 볼 일은 비공개로 두면 친구에게 보이지\u00a0않아요.",
+            "아이두는 할\u00a0일을 적고 주간·월간 달력에서 한눈에 보는 투두 리스트 앱이에요. ‘내일 오후 3시 치과 예약’처럼 쓰면 날짜와 시간이 채워지고, 큰 일은 하위 할\u00a0일로 나눠요. 지난 할\u00a0일은 검색으로 찾고, iCloud·Google·Outlook 캘린더 일정도 할\u00a0일로\u00a0가져와요.",
           cardDescription:
-            "할\u00a0일을 적고 주·월 달력에서 계획을 봐요. 체크리스트로 큰 일을 잘게\u00a0나눠요.",
+            "글로 쓰면 날짜가 채워져요. 주·월 달력으로 계획을 보고, 검색으로 지난 할\u00a0일을\u00a0찾아요.",
           steps: [
             {
               title: "+를 눌러 할\u00a0일을 적어요",
               body: "할\u00a0일 탭에서 할\u00a0일 추가 시트를 열고 ‘무엇을 하고 싶나요?’ 칸에 적어요. 카테고리 이름 옆 +를 누르면 그 카테고리로 바로\u00a0추가돼요.",
             },
             {
-              title: "시간과 우선순위를 골라요",
-              body: "입력칸 아래에서 날짜와 시간을 고르고 깃발을 눌러 우선순위를 정해요. 시간을 지정하면 ‘미리 알림’에서 알림을 받을 시각도 고를 수 있어요. 반복, 공개 범위, 카테고리도 여기서\u00a0바꿔요.",
+              title: "날짜와 시간은 글로 써요",
+              body: "‘내일 오후 3시 치과 예약’처럼 쓰면 날짜와 시간이 채워지고, 읽은 글자는 형광펜으로 보여요. 입력칸 아래에서 직접 골라도 돼요. ‘더 보기’를 누르면 우선순위, 반복, 미리 알림과 하위 할\u00a0일도\u00a0정해요.",
             },
             {
               title: "주·월 달력으로 계획을 살펴봐요",
@@ -771,16 +771,16 @@ const catalogs: Record<Locale, MessageCatalog> = {
             },
             {
               title: "끝낸 일은 체크해요",
-              body: "동그란 체크 칸을 누르면 완료돼요. 할\u00a0일을 누르면 상세 화면에서 체크리스트와 댓글을 보고, 더보기(⋯)에서 수정·날짜 변경·시간 변경·카테고리 변경·삭제를\u00a0해요.",
+              body: "동그란 체크 칸을 누르면 완료돼요. 할\u00a0일을 누르면 상세 화면에서 체크리스트와 댓글을 보고, 더보기(⋯)에서 수정·날짜 변경·시간 변경·카테고리 변경·하나 더 만들기·삭제를\u00a0해요.",
             },
           ],
           example: {
             introduction:
               "여행 준비처럼 챙길 게 많은 일은 이렇게 나눠\u00a0봐요.",
             items: [
-              "할\u00a0일: 제주 여행 짐 리스트 만들기 · 오후 5:00 ·\u00a0생활",
-              "체크리스트: 충전기랑 보조배터리, 선크림·선글라스, 필름 카메라, 두부 펫시터\u00a0연락",
-              "하나씩 체크할 때마다 진행 막대가 2/4, 3/4처럼\u00a0차올라요.",
+              "쓰는 말: 토요일 제주 여행 짐\u00a0싸기",
+              "하위 할\u00a0일: 충전기 챙기기, 필름 카메라 챙기기, 두부 펫시터\u00a0연락하기",
+              "저장하면 토요일 목록에 담기고, 하나씩 체크할 때마다 진행 막대가 1/3, 2/3처럼\u00a0차올라요.",
             ],
             note: "사용 방법을 설명하기 위한 예시예요. 화면의 이름과 할\u00a0일은 예시\u00a0계정이에요.",
           },
@@ -794,8 +794,16 @@ const catalogs: Record<Locale, MessageCatalog> = {
               body: "할\u00a0일을 만들 때 공개 칩을 눌러 비공개로 바꾸면 친구 피드에 보이지 않아요. 병원 예약처럼 혼자 챙길 일에\u00a0좋아요.",
             },
             {
-              title: "체크리스트로 큰 일을 잘게",
-              body: "할\u00a0일에 하위 할\u00a0일을 더하면 상세 화면에서 하나씩 체크하고, 홈에서도 진행률을 볼 수\u00a0있어요.",
+              title: "하위 할\u00a0일로 큰 일을 잘게",
+              body: "할\u00a0일을 만들 때 하위 할\u00a0일을 최대 20개까지 함께 적어요. 체크리스트처럼 하나씩 끝내고, 홈에서도 진행률을 볼 수\u00a0있어요.",
+            },
+            {
+              title: "지난 할\u00a0일도 검색으로 찾아요",
+              body: "할\u00a0일 화면 위의 돋보기를 누르고 제목에 들어간 말을 적어요. 지난 할\u00a0일과 완료한 할\u00a0일도 날짜, 카테고리와 함께\u00a0나와요.",
+            },
+            {
+              title: "목록은 통째로 붙여 넣어요",
+              body: "메모장이나 채팅에 적어 둔 목록을 붙여 넣으면 한 줄에 하나씩, 한 번에 10개까지 할\u00a0일이 돼요. 실수로 지운 할\u00a0일은 ‘되돌리기’로 바로\u00a0되돌려요.",
             },
             {
               title: "말로 한 번에 적어도 돼요",
@@ -807,11 +815,27 @@ const catalogs: Record<Locale, MessageCatalog> = {
             },
           ],
           plans: {
-            free: "할\u00a0일 추가·체크·주간·월간 달력·반복·체크리스트·비공개 할\u00a0일을 무료로 써요. 카테고리는 3개까지 만들고, 캘린더 일정은 오늘부터 30일 뒤까지 가져올 수\u00a0있어요.",
+            free: "할\u00a0일 추가·체크·주간·월간 달력·반복·하위 할\u00a0일·검색·비공개 할\u00a0일을 무료로 써요. 카테고리는 3개까지 만들고, 캘린더 일정은 오늘부터 30일 뒤까지 가져올 수\u00a0있어요.",
             premium:
               "카테고리를 30개까지 만들고, 캘린더 일정을 365일 뒤까지 가져오며, AI 할\u00a0일 만들기를 월 1,000회까지 넉넉하게\u00a0써요.",
           },
           faq: [
+            {
+              question: "글로 쓰면 날짜가 자동으로 입력되나요?",
+              answer:
+                "네. 할\u00a0일 제목에 ‘내일 오후 3시’, ‘다음 주 금요일’, ‘매주 월요일’처럼 쓰면 날짜·시간·반복이 채워져요. 한국어·영어·일본어로 쓴 날짜를 읽고, AI를 쓰지 않아 무료로 제한 없이 쓸 수\u00a0있어요.",
+            },
+            {
+              question:
+                "지난 할\u00a0일이나 완료한 할\u00a0일도 검색할 수\u00a0있나요?",
+              answer:
+                "네. 할\u00a0일 화면 위의 돋보기를 눌러 제목으로 찾아요. 앞으로 할\u00a0일은 물론 지난 할\u00a0일과 완료한 할\u00a0일도 나오고, 최근 검색어도\u00a0남아요.",
+            },
+            {
+              question: "하위 할\u00a0일은 몇 개까지 만들 수\u00a0있나요?",
+              answer:
+                "할\u00a0일 하나에 20개까지 만들 수 있어요. 무료와 프리미엄이\u00a0같아요.",
+            },
             {
               question: "할\u00a0일 날짜를 바꿀 수 있나요?",
               answer:
@@ -840,12 +864,12 @@ const catalogs: Record<Locale, MessageCatalog> = {
           ],
           screens: [
             {
-              alt: "주간 달력 아래 업무·운동·생활 카테고리별 할\u00a0일과 체크리스트 진행률이 보이는 아이두 홈\u00a0화면",
+              alt: "주간 달력 아래 생활·업무·운동 카테고리별 할\u00a0일과 위쪽 검색 버튼이 보이는 아이두 할\u00a0일\u00a0화면",
               caption: "카테고리별로 묶인 오늘 할\u00a0일",
             },
             {
-              alt: "‘회의 자료 보내기’에 오늘 오전 9시, 알림 2개, P1 깃발을 설정한 할 일 작성 화면",
-              caption: "할 일 시간, 알림 개수와 우선순위를 확인해요",
+              alt: "‘내일 오후 3시 치과 예약’이라고 쓰자 날짜와 시간이 채워진 할\u00a0일 작성\u00a0화면",
+              caption: "글로 쓰면 날짜와 시간이 채워져요",
             },
             {
               alt: "2026년 11월 월간 달력에 날짜마다 할\u00a0일 표시가 있는 아이두\u00a0화면",
@@ -2533,7 +2557,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
     },
     home: {
       hero: {
-        release: "1.18.0 새 기능: 우선순위와 미리\u00a0알림",
+        release: "1.19.0 새 기능: 글로 쓰는 날짜와\u00a0검색",
         titleLead: "혼자 하면 미루고,",
         titleTail: "같이 하면 끝내요",
         description:
@@ -2568,7 +2592,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
         parseAlt:
           "이사 준비 메모를 AI가 할\u00a0일 4개로 나눈 아이두\u00a0화면",
         repeatAlt:
-          "필라테스 할\u00a0일에 날짜와 시간이 채워진 아이두 할\u00a0일 추가\u00a0화면",
+          "‘내일 오후 3시 치과 예약’이라고 쓰자 날짜와 시간이 채워진 아이두 할\u00a0일 작성\u00a0화면",
         guideLink: "AI 할\u00a0일 사용법",
         repeatGuideLink: "반복 할\u00a0일 사용법",
       },
@@ -2791,6 +2815,8 @@ const catalogs: Record<Locale, MessageCatalog> = {
         ],
       },
       appFeatures: [
+        "글로 쓰면 날짜·시간·반복이 채워지는 할\u00a0일 작성과 하위 할\u00a0일",
+        "지난 할\u00a0일과 완료한 할\u00a0일까지 찾는 할\u00a0일\u00a0검색",
         "말하면 AI가 할\u00a0일 여러 개로 나누고 날짜·시간·반복을 채우는 말로 할\u00a0일\u00a0만들기",
         "회의·수업 녹음을 AI가 요약하고 할\u00a0일을 찾아 주는 말로\u00a0메모하기",
         "친구와 할\u00a0일을 나누고 콕과 댓글로 응원하기",
@@ -2815,6 +2841,11 @@ const catalogs: Record<Locale, MessageCatalog> = {
           question: "아이두는 무료로 사용할 수 있나요?",
           answer:
             "네, 무료로 시작할 수 있어요. 기본 할\u00a0일 관리와 캘린더, 친구 기능을 이용하고, AI 정리 등 일부 기능은 사용 한도가 있어요. 프리미엄에서는 AI 리포트와 반복 제안, 고양이 아이콘 변경과 더 넉넉한 사용 범위를 제공해요. 구독 가격과 상세 조건은 앱에서 확인할 수\u00a0있어요.",
+        },
+        {
+          question: "날짜를 글로 쓰면 자동으로 입력되나요?",
+          answer:
+            "네. 할\u00a0일 제목에 ‘내일 오후 3시 치과 예약’이나 ‘매주 월요일 분리수거’처럼 쓰면 날짜와 시간, 반복이 채워져요. AI를 쓰지 않는 무료 기능이라 사용 횟수가 줄지\u00a0않아요.",
         },
         {
           question: "AI가 메모와 음성을 어떻게 정리해주나요?",
@@ -3269,19 +3300,19 @@ const catalogs: Record<Locale, MessageCatalog> = {
       guides: {
         "todo-calendar": {
           kicker: "Your day at a glance",
-          title: "Plan your day and month with to-dos and a\u00a0calendar",
+          title: "Plan your day and month with a to-do list and\u00a0calendar",
           summary:
-            "Aido is a to-do list app where you jot down tasks and see them in weekly and monthly calendar views. Pick the date, time, repeat and category with quick chips, and break bigger tasks into checklists. Bring in events from the iCloud, Google or Outlook calendars on your device, and keep personal tasks private so they won’t show up for\u00a0friends.",
+            "Aido is a to-do list app where you jot down tasks and see them in weekly and monthly calendar views. Type “Dentist tomorrow at 3pm” and the date and time fill in. Break bigger tasks into subtasks, search past to-dos, and bring in events from the iCloud, Google or Outlook calendars on your\u00a0device.",
           cardDescription:
-            "Write to-dos and see your plans by week or month. Break big tasks into\u00a0checklists.",
+            "Type a date and it fills in. See plans by week or month, and search past\u00a0to-dos.",
           steps: [
             {
               title: "Tap + and write a to-do",
               body: "On the To-dos tab, open the add sheet and type into “What do you want to do?”. Tap + next to a category name to add straight into that\u00a0category.",
             },
             {
-              title: "Choose a time and\u00a0priority",
-              body: "Pick a date and time below the text field. Tap the flag to set a priority. Once you set a time, tap Reminders to choose when to get an alert. You can also change repeats, visibility and\u00a0category.",
+              title: "Type the date and\u00a0time",
+              body: "Write “Dentist tomorrow at 3pm” and the date and time fill in, with those words highlighted. You can also pick them below the title. Tap More for priority, repeats, reminders and\u00a0subtasks.",
             },
             {
               title: "Switch between week and\u00a0month",
@@ -3289,16 +3320,16 @@ const catalogs: Record<Locale, MessageCatalog> = {
             },
             {
               title: "Check things off",
-              body: "Tap the round checkbox to complete a to-do. Open a to-do to see its checklist and comments, and use More (⋯) to edit, change the date, time or category, or delete\u00a0it.",
+              body: "Tap the round checkbox to complete a to-do. Open a to-do to see its checklist and comments, and use More (⋯) to edit, change the date, time or category, make another, or delete\u00a0it.",
             },
           ],
           example: {
             introduction:
               "For something with lots of parts, like packing for a\u00a0trip:",
             items: [
-              "To-do: Make a packing list for Jeju · 5:00 PM ·\u00a0Life",
-              "Checklist: charger and power bank, sunscreen and sunglasses, film camera, call Dubu’s pet\u00a0sitter",
-              "The progress bar fills up as you go: 2/4, then\u00a03/4.",
+              "What you type: Pack for Jeju on\u00a0Saturday",
+              "Subtasks: phone charger, film camera, call the pet\u00a0sitter",
+              "It lands on Saturday’s list, and the progress bar fills up as you go: 1/3, then\u00a02/3.",
             ],
             note: "An example to show how it works. Names and to-dos on screen come from a sample\u00a0account.",
           },
@@ -3312,8 +3343,16 @@ const catalogs: Record<Locale, MessageCatalog> = {
               body: "Tap the visibility chip and switch to Private while adding a to-do, and it won’t appear in your friends’ feed. Handy for things like a doctor’s\u00a0appointment.",
             },
             {
-              title: "Break big tasks into a\u00a0checklist",
-              body: "Add sub-to-dos to a to-do, tick them off one by one in its details, and see the progress right on the home\u00a0screen.",
+              title: "Break big tasks into\u00a0subtasks",
+              body: "Write up to 20 subtasks while adding a to-do. Check them off like a checklist and see the progress right on the home\u00a0screen.",
+            },
+            {
+              title: "Search past\u00a0to-dos",
+              body: "Tap the magnifying glass at the top of To-dos and type a word from the title. Past and completed to-dos show up with their dates and\u00a0categories.",
+            },
+            {
+              title: "Paste a whole\u00a0list",
+              body: "Paste a list from your notes or a chat and each line becomes a to-do, up to 10 at a time. Deleted one by mistake? Tap\u00a0Undo.",
             },
             {
               title: "Or just say it",
@@ -3325,11 +3364,26 @@ const catalogs: Record<Locale, MessageCatalog> = {
             },
           ],
           plans: {
-            free: "Adding and checking off to-dos, weekly and monthly calendars, repeats, checklists and private to-dos are all free. You can create up to 3 categories and import calendar events up to 30 days\u00a0ahead.",
+            free: "Adding and checking off to-dos, weekly and monthly calendars, repeats, subtasks, search and private to-dos are all free. You can create up to 3 categories and import calendar events up to 30 days\u00a0ahead.",
             premium:
               "Create up to 30 categories, import calendar events up to 365 days ahead and use AI to-do creation up to 1,000 times a\u00a0month.",
           },
           faq: [
+            {
+              question: "Does Aido understand natural language\u00a0dates?",
+              answer:
+                "Yes. Write “tomorrow at 3pm”, “next Friday” or “every Monday” in the title and the date, time and repeat fill in. It reads dates in English, Korean and Japanese, and it’s free with no limit because it doesn’t use\u00a0AI.",
+            },
+            {
+              question: "Can I search past or completed\u00a0to-dos?",
+              answer:
+                "Yes. Tap the magnifying glass at the top of To-dos to search by title. Upcoming, past and completed to-dos all show up, and your recent searches are\u00a0saved.",
+            },
+            {
+              question: "How many subtasks can I\u00a0add?",
+              answer:
+                "Up to 20 per to-do, on both the free plan and\u00a0Premium.",
+            },
             {
               question: "Can I change a to-do’s\u00a0date?",
               answer:
@@ -3358,12 +3412,12 @@ const catalogs: Record<Locale, MessageCatalog> = {
           ],
           screens: [
             {
-              alt: "Aido home screen with a weekly calendar and to-dos grouped under Work, Exercise and Life, including checklist progress (Korean\u00a0UI)",
+              alt: "Aido to-do list with a weekly calendar, a search button and to-dos grouped under Life, Work and\u00a0Fitness",
               caption: "Today’s to-dos, grouped by\u00a0category",
             },
             {
-              alt: "“Send meeting notes” scheduled for 9 AM today with two reminders and a P1 flag",
-              caption: "Check the time, reminder count and priority",
+              alt: "New to-do “Dentist tomorrow at 3pm” with the date and time filled\u00a0in",
+              caption: "Type a date and it fills\u00a0in",
             },
             {
               alt: "Aido monthly calendar for November 2026 with to-do markers under each date (Korean\u00a0UI)",
@@ -5073,7 +5127,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
     },
     home: {
       hero: {
-        release: "New in 1.18.0: Priorities and custom\u00a0reminders",
+        release: "New in 1.19.0: Typed dates and\u00a0search",
         titleLead: "Put it off alone.",
         titleTail: "Get it done together.",
         description:
@@ -5108,7 +5162,7 @@ const catalogs: Record<Locale, MessageCatalog> = {
         parseAlt:
           "Aido screen where AI made 4\u00a0to-dos from a single\u00a0note",
         repeatAlt:
-          "Aido add-to-do screen with the date and time filled in for\u00a0Pilates",
+          "Aido add-to-do screen with “Dentist tomorrow at 3pm” typed and the date and time filled\u00a0in",
         guideLink: "How AI to-dos work",
         repeatGuideLink: "How recurring to-dos work",
       },
@@ -5339,6 +5393,8 @@ const catalogs: Record<Locale, MessageCatalog> = {
         ],
       },
       appFeatures: [
+        "To-dos that fill in the date, time and repeat as you type, with\u00a0subtasks",
+        "Search across upcoming, past and completed\u00a0to-dos",
         "Speak to add: AI splits what you say into to-dos with the date, time and repeat filled\u00a0in",
         "Voice notes: AI sums up meetings and classes and finds\u00a0to-dos",
         "Share to-dos with friends and cheer them on with nudges and comments",
@@ -5363,6 +5419,11 @@ const catalogs: Record<Locale, MessageCatalog> = {
           question: "Can I use Aido for free?",
           answer:
             "Yes, you can start for free with task management, calendars, and friend features. Some features, including AI task planning, have usage limits. Premium adds AI reports, recurring suggestions, custom cat icons, and higher limits. Check the app for current subscription prices and\u00a0details.",
+        },
+        {
+          question: "Can I type dates in plain\u00a0English?",
+          answer:
+            "Yes. Write “Dentist tomorrow at 3pm” or “Laundry every Monday” as the title and the date, time and repeat fill in. It’s free and doesn’t count toward your AI\u00a0limit.",
         },
         {
           question: "How does AI work with notes and voice\u00a0input?",

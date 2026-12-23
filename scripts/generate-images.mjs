@@ -58,9 +58,10 @@ const sources = [
       ),
     ),
     ...["ko", "en"].flatMap((locale) =>
-      Object.keys(releaseScreenFiles).map(
-        (key) => getReleaseScreen(locale, key).src,
-      ),
+      Object.keys(releaseScreenFiles).flatMap((key) => {
+        const { src, darkSrc } = getReleaseScreen(locale, key);
+        return darkSrc ? [src, darkSrc] : [src];
+      }),
     ),
   ]),
 ].sort();

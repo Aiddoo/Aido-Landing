@@ -5,13 +5,16 @@ import {
   CalendarArrowDown,
   ChartColumn,
   Check,
+  ClipboardPaste,
   Crown,
   Gift,
+  Highlighter,
   ListChecks,
   type LucideIcon,
   Mic,
   NotebookPen,
   Repeat,
+  Search,
   SlidersHorizontal,
   Sparkles,
   TabletSmartphone,
@@ -55,6 +58,8 @@ type HighlightLabels = MessageCatalog["releaseHighlights"];
 type Section = ReleaseHighlight["sections"][number];
 
 const PLANS_ID = "plans";
+/** 화면이 이만큼이면 나란한 예시가 아니라 이어지는 순서로 보여 준다. */
+const FLOW_MIN_SCREENS = 3;
 
 /** 큰 앱 업데이트를 실제 화면과 함께 위에서 아래로 소개한다. 전체 변경 목록은 패치노트가 맡는다. */
 export function ReleaseHighlightsPage({
@@ -224,6 +229,9 @@ const sectionIcons = {
   tags: Tags,
   sliders: SlidersHorizontal,
   undo: Undo2,
+  highlighter: Highlighter,
+  search: Search,
+  clipboard: ClipboardPaste,
 } as const satisfies Record<HighlightIcon, LucideIcon>;
 
 function SectionIcon({
@@ -243,6 +251,7 @@ function HighlightSection({
   const wide = section.screens.some(
     (screen) => getReleaseScreen(locale, screen.key).device === "duo-open",
   );
+  const isFlow = FLOW_MIN_SCREENS <= section.screens.length;
   const hasVisual = section.screens.length > 0 || "comparison" in section;
   return (
     <Box
@@ -251,6 +260,7 @@ function HighlightSection({
         "grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-8 rounded-3xl bg-card p-6 shadow-card sm:p-10",
         hasVisual &&
           !wide &&
+          !isFlow &&
           "md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center",
       )}
     >
@@ -289,6 +299,8 @@ function HighlightSection({
       </VStack>
       {"comparison" in section ? (
         <Comparison section={section} locale={locale} />
+      ) : isFlow ? (
+        <ScreenFlow screens={section.screens} locale={locale} labels={labels} />
       ) : (
         section.screens.length > 0 && (
           <Screens
@@ -347,6 +359,53 @@ function Screens({
               {screen.caption[locale]}
             </figcaption>
           </VStack>
+        </Box>
+      ))}
+    </HStack>
+  );
+}
+
+/** 한 동작이 이어지는 순서. 좁은 화면은 옆으로 넘기고, 넓은 화면은 한 줄로 나란히 둔다. */
+function ScreenFlow({
+  screens,
+  locale,
+  labels,
+}: BlockProps & { screens: Section["screens"] }) {
+  return (
+    <HStack
+      render={<ol aria-label={labels.screenNote} />}
+      align="start"
+      gap={6}
+      className="-mx-6 snap-x snap-mandatory overflow-x-auto px-6 pb-2 scrollbar-hide sm:mx-0 sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0 md:gap-10"
+    >
+      {screens.map((screen, index) => (
+        <Box
+          key={screen.key}
+          render={<li />}
+          className="relative w-[62%] max-w-60 shrink-0 snap-center sm:w-auto sm:max-w-56 sm:flex-1 sm:shrink"
+        >
+          <VStack render={<figure />} gap={3}>
+            <DeviceScreen
+              {...getReleaseScreen(locale, screen.key)}
+              alt={screen.alt[locale]}
+              sizes="(min-width: 640px) 224px, 60vw"
+            />
+            <figcaption className="grid justify-items-center gap-2 text-center text-caption text-gray-8">
+              <Centered
+                aria-hidden="true"
+                className="size-7 rounded-full bg-brand font-display text-primary-foreground"
+              >
+                {index + 1}
+              </Centered>
+              {screen.caption[locale]}
+            </figcaption>
+          </VStack>
+          {index < screens.length - 1 && (
+            <ArrowRight
+              aria-hidden="true"
+              className="absolute top-[42%] -right-5.5 size-5 text-brand-deep md:-right-7.5"
+            />
+          )}
         </Box>
       ))}
     </HStack>

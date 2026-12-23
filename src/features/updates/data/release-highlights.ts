@@ -33,7 +33,10 @@ export type HighlightIcon =
   | "calendar"
   | "tags"
   | "sliders"
-  | "undo";
+  | "undo"
+  | "highlighter"
+  | "search"
+  | "clipboard";
 
 type HighlightSection = {
   /** 페이지 안 앵커. 공개 후 바꾸지 않는다. */
@@ -60,6 +63,250 @@ type PlanRow = {
  * updatedAt은 이 페이지 내용을 실제로 고친 날이며 사이트맵이 쓴다.
  */
 export const releaseHighlights = [
+  {
+    version: "1.19.0",
+    slug: "1-19-0",
+    path: "/patch-notes/1-19-0",
+    updatedAt: "2026-12-23",
+    kicker: { ko: "아이두 1.19.0 업데이트", en: "Aido 1.19.0 update" },
+    title: {
+      ko: "글로 쓰면 날짜가 채워지고, 검색으로 바로 찾아요",
+      en: "Type a date in the title, find any to-do with search",
+    },
+    metaTitle: {
+      ko: "아이두 1.19.0 업데이트: 날짜 자동 입력, 하위 할 일, 할 일 검색",
+      en: "Aido 1.19.0: Natural language dates, subtasks and to-do search",
+    },
+    description: {
+      ko: "할 일 관리 앱 아이두에서 ‘내일 오후 3시 치과 예약’이라고 쓰면 날짜와 시간이 채워져요. 하위 할 일을 한 번에 적고, 지난 할 일을 검색하고, 실수로 지운 할 일은 되돌려 보세요.",
+      en: "Write “Dentist tomorrow at 3pm” in Aido and the date and time fill in. Add subtasks as you write, search past to-dos, paste a list and undo a delete.",
+    },
+    sections: [
+      {
+        id: "written-date",
+        icon: "highlighter",
+        navLabel: { ko: "글로 쓴 날짜", en: "Written dates" },
+        title: {
+          ko: "‘내일 오후 3시 치과 예약’이라고 쓰면 끝이에요",
+          en: "Type “Dentist tomorrow at 3pm” and you’re done",
+        },
+        body: {
+          ko: "제목에 쓴 날짜와 시간을 아이두가 읽어 칸을 채워요. 읽은 글자는 형광펜으로 표시하고, 저장한 제목에는 ‘치과 예약’만 남아요.",
+          en: "Aido reads the date and time in your title and fills them in. The words it picked up are highlighted, and the saved title is simply “Dentist”.",
+        },
+        points: {
+          ko: [
+            "‘모레’, ‘글피’, ‘다음 주 금요일’, ‘12월 25일’, ‘매주 월요일’처럼 평소 쓰는 말로 적어요.",
+            "원한 날짜가 아니면 아래 날짜나 시간을 눌러 직접 골라요.",
+            "한국어·영어·일본어로 쓴 날짜를 읽고, AI 사용 횟수는 줄지 않아요.",
+          ],
+          en: [
+            "Write it the way you’d say it: “next Friday”, “Dec 25” or “every Monday”.",
+            "Not the date you meant? Tap the date or time below the title and pick another.",
+            "It reads dates in English, Korean and Japanese, and never counts toward your AI limit.",
+          ],
+        },
+        screens: [
+          {
+            key: "todo-written-date",
+            alt: {
+              ko: "‘내일 오후 3시 치과 예약’에서 ‘내일 오후 3시’가 형광펜으로 칠해지고 날짜와 시간이 채워진 할 일 작성 화면",
+              en: "New to-do “Dentist tomorrow at 3pm” with the date words highlighted and Tomorrow, 3:00 PM filled in",
+            },
+            caption: {
+              ko: "읽은 글자는 형광펜, 날짜와 시간은 바로 아래에.",
+              en: "Highlighted words turn into a date and time.",
+            },
+          },
+        ],
+      },
+      {
+        id: "subtasks",
+        icon: "list-checks",
+        navLabel: { ko: "하위 할 일", en: "Subtasks" },
+        title: {
+          ko: "토요일 제주 여행 짐 싸기, 챙길 것까지 한 번에",
+          en: "Pack for Jeju on Saturday, checklist included",
+        },
+        body: {
+          ko: "할 일을 쓸 때 ‘더 보기’에서 하위 할 일을 고르고 챙길 것을 한 줄씩 적어요. 저장하면 토요일 목록에 그대로 담겨요.",
+          en: "While adding a to-do, tap More, choose Subtasks and write what you need line by line. Save it and everything lands on Saturday’s list.",
+        },
+        points: {
+          ko: [
+            "키보드의 다음 버튼을 누르면 새 줄이 생기고, 최대 20개까지 적어요.",
+            "다른 날짜에 추가하면 알려 주는 메시지의 ‘보기’를 눌러 그날 목록으로 바로 가요.",
+          ],
+          en: [
+            "Press Next on the keyboard for a new line, up to 20 subtasks.",
+            "Added it to another day? Tap View in the message to jump to that day’s list.",
+          ],
+        },
+        screens: [
+          {
+            key: "todo-subtasks",
+            alt: {
+              ko: "‘토요일 제주 여행 짐 싸기’ 아래에 충전기 챙기기, 필름 카메라 챙기기, 두부 펫시터 연락하기를 하위 할 일로 적은 작성 화면",
+              en: "New to-do “Pack for Jeju on Saturday” with phone charger, film camera and call the pet sitter as subtasks",
+            },
+            caption: {
+              ko: "‘토요일’을 쓰면 12월 26일이 채워져요.",
+              en: "“On Saturday” becomes Dec 26.",
+            },
+          },
+          {
+            key: "todo-added",
+            alt: {
+              ko: "할 일 화면 위에 ‘12월 26일에 추가했어요’ 메시지와 보기 버튼이 나타난 화면",
+              en: "To-dos screen showing the message “Added to Dec 26” with a View button",
+            },
+            caption: {
+              ko: "추가한 날짜를 확인하고 ‘보기’를 눌러요.",
+              en: "Check the date, then tap View.",
+            },
+          },
+          {
+            key: "todo-saturday",
+            alt: {
+              ko: "12월 26일 토요일 목록에 제주 여행 짐 싸기와 하위 할 일 세 개가 보이는 할 일 화면",
+              en: "Saturday, Dec 26 list showing Pack for Jeju with its three subtasks",
+            },
+            caption: {
+              ko: "토요일 목록에 챙길 것까지 담겼어요.",
+              en: "It’s all on Saturday’s list.",
+            },
+          },
+        ],
+      },
+      {
+        id: "search",
+        icon: "search",
+        navLabel: { ko: "할 일 검색", en: "Search" },
+        title: {
+          ko: "‘그 회의가 언제였지?’ 검색하면 바로 나와요",
+          en: "When was that meeting? Just search",
+        },
+        body: {
+          ko: "할 일 화면 위의 돋보기를 누르고 제목에 들어간 말을 적어요. 앞으로 할 일부터 지난 할 일, 완료한 할 일까지 날짜와 카테고리를 함께 보여줘요.",
+          en: "Tap the magnifying glass at the top of To-dos and type a word from the title. You’ll see upcoming, past and completed to-dos with their dates and categories.",
+        },
+        points: {
+          ko: [
+            "찾은 할 일을 누르면 상세 화면이 열리고, 목록에서 바로 완료할 수도 있어요.",
+            "최근 검색어가 남아 다시 찾기 쉽고, 하나씩 또는 모두 지울 수 있어요.",
+          ],
+          en: [
+            "Tap a result to open it, or check it off right from the list.",
+            "Recent searches are saved for next time. Remove them one by one or all at once.",
+          ],
+        },
+        screens: [
+          {
+            key: "todo-search",
+            alt: {
+              ko: "‘회의’를 검색해 팀 회의 자료 보내기와 완료한 회의 할 일들이 날짜·카테고리와 함께 나온 검색 화면",
+              en: "Search results for “meeting” listing an upcoming to-do and completed ones with dates and categories",
+            },
+            caption: {
+              ko: "지난 할 일과 완료한 할 일도 찾아요.",
+              en: "Past and completed to-dos show up too.",
+            },
+          },
+        ],
+      },
+      {
+        id: "paste-undo",
+        icon: "clipboard",
+        navLabel: { ko: "붙여넣기·되돌리기", en: "Paste and undo" },
+        title: {
+          ko: "여러 개는 한 번에, 실수는 되돌리기",
+          en: "Add several at once, undo a slip",
+        },
+        body: {
+          ko: "메모장이나 채팅에 적어 둔 목록을 복사해 붙여 넣으면 한 줄이 할 일 하나가 돼요. 실수로 지운 할 일은 바로 되돌려요.",
+          en: "Copy a list from your notes or a chat and paste it. Each line becomes its own to-do. Deleted one by mistake? Undo it right away.",
+        },
+        points: {
+          ko: [
+            "붙여 넣기 전에 몇 개를 만들지 먼저 물어보고, 한 번에 10개까지 만들어요.",
+            "할 일을 지우거나 날짜를 옮기면 화면 위에 ‘되돌리기’가 잠시 나타나요.",
+          ],
+          en: [
+            "Aido asks before adding them, up to 10 to-dos at a time.",
+            "Delete a to-do or move its date and Undo appears at the top for a moment.",
+          ],
+        },
+        screens: [
+          {
+            key: "todo-paste",
+            alt: {
+              ko: "여러 줄을 붙여 넣자 ‘할 일 4개로 만들까요?’라고 묻는 확인 창",
+              en: "Dialog asking “Add as 4 to-dos?” after pasting several lines",
+            },
+            caption: {
+              ko: "한 줄에 하나씩 만들어요.",
+              en: "One to-do per line.",
+            },
+          },
+          {
+            key: "todo-undo",
+            alt: {
+              ko: "할 일을 지운 뒤 화면 위에 ‘할 일을 삭제했어요’ 메시지와 되돌리기 버튼이 보이는 화면",
+              en: "To-dos screen showing “Deleted your to-do” with an Undo button",
+            },
+            caption: {
+              ko: "지운 할 일을 바로 되돌려요.",
+              en: "Bring back a deleted to-do.",
+            },
+          },
+        ],
+      },
+    ],
+    plans: {
+      navLabel: { ko: "이용 범위", en: "Availability" },
+      title: {
+        ko: "이번 새 기능은 모두 무료예요",
+        en: "Everything new here is free",
+      },
+      rows: [
+        {
+          label: { ko: "글로 쓴 날짜", en: "Written dates" },
+          free: { ko: "제한 없이", en: "No limit" },
+          premium: { ko: "제한 없이", en: "No limit" },
+        },
+        {
+          label: { ko: "하위 할 일", en: "Subtasks" },
+          free: { ko: "할 일마다 20개", en: "20 per to-do" },
+          premium: { ko: "할 일마다 20개", en: "20 per to-do" },
+        },
+        {
+          label: { ko: "할 일 검색", en: "Search" },
+          free: { ko: "제한 없이", en: "No limit" },
+          premium: { ko: "제한 없이", en: "No limit" },
+        },
+        {
+          label: { ko: "여러 줄 붙여넣기", en: "Paste a list" },
+          free: { ko: "한 번에 10개", en: "10 at a time" },
+          premium: { ko: "한 번에 10개", en: "10 at a time" },
+        },
+      ],
+      note: {
+        ko: "글로 쓴 날짜는 AI를 쓰지 않아 사용 횟수가 줄지 않아요. 말로 할 일 만들기와 AI로 할 일 나누기에는 AI 사용 한도가 있어요.",
+        en: "Written dates don’t use AI, so they never count toward your limit. Speaking to add to-dos and splitting notes with AI do have usage limits.",
+      },
+      screen: {
+        key: "todo-duplicate",
+        alt: {
+          ko: "할 일 메뉴에 수정하기, 날짜 변경, 하나 더 만들기, 삭제하기가 보이는 화면",
+          en: "To-do menu with Edit, Change date, Make another and Delete",
+        },
+        caption: {
+          ko: "비슷한 할 일은 ‘하나 더 만들기’로 만들어요.",
+          en: "Choose Make another for a similar to-do.",
+        },
+      },
+    },
+  },
   {
     version: "1.18.0",
     slug: "1-18-0",
