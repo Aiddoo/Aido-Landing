@@ -14,7 +14,7 @@ Issue에는 사용자가 겪는 문제와 완료 조건을, PR에는 최종 변�
 
 로컬 검사는 저장소 소스와 빌드 산출물을 대상으로 하며 운영 데이터를 수정하지 않습니다. 승인된 변경 범위에서 검사·오류 수정·관련 검사 재실행을 이어서 수행할 수 있습니다. 작업 중에는 변경에 맞는 검사만 실행하고, 머지 전에는 로컬 `pnpm check`로 전체 검사를 한 번 돌립니다. GitHub Actions CI는 자동으로 돌지 않습니다.
 
-타입·코드는 lint/typecheck, 업데이트 문안은 patch-notes:check, 분석 경계는 analytics:check, 렌더링·SEO·폰트는 build 후 seo:check를 사용합니다. 화면 상호작용을 바꾸면 해당 언어·모바일·키보드 동작도 확인합니다.
+화면 상호작용을 바꾸면 해당 언어·모바일·키보드 동작도 확인합니다.
 
 완료 범위는 요청을 따릅니다. 구현 요청은 코드·문서·관련 검증까지, PR 요청은 리뷰 가능한 PR과 로컬 `pnpm check` 결과 기록까지, 머지 요청은 로컬 `pnpm check` 성공 후 main 머지까지 이어갑니다. 머지·외부 게시가 요청되지 않았다면 임의로 수행하지 않습니다. 문구 수정처럼 작은 변경을 위해 모든 운영 문서를 읽을 필요는 없습니다.
 
@@ -24,25 +24,30 @@ Vercel Git 연동을 사용하며 **main 반영(Production)만 빌드합니다.*
 
 머지 전 로컬 `pnpm check`가 성공했는지 확인하고 결과를 PR 본문에 적습니다. 머지가 완료되어도 배포 성공과는 다르므로 배포 상태를 별도로 확인하고 실패나 대기 상태를 그대로 기록합니다. 운영 배포 후 공개 URL에서 핵심 변경과 메타데이터를 확인합니다.
 
-## 검사 명령과 scripts의 범위
+## 검사 명령
 
-Next.js 권장 작업은 공식 CLI `next typegen`, `next build`, `next start`로 수행합니다. 빌드의 TypeScript 검사와 별개로 typecheck는 먼저 typegen을 실행해 새 경로의 PageProps/typedRoutes를 생성합니다. `next lint`를 재구현하지 않고 Biome를 사용합니다. GitHub Actions는 아래 명령의 실행·실패 보고·브라우저 trace 저장을 담당하며 앱 고유 콘텐츠 정책을 대신 제공하지 않습니다.
-
-| 항목 | 도구/유지 이유 |
+| 바꾼 것 | 명령 |
 |---|---|
-| 타입/SSG 빌드 | Next.js 공식 CLI + TypeScript |
-| 분석 경계 | Vitest; 기존 check-analytics.mjs는 삭제 |
-| 상호작용/동의/폰트 차단 | Playwright, 로컬 vendor mock; 실제 운영 태그 요청 없음 |
-| check-patch-notes.mjs | 출시일/서비스 적용일/한영 문안/500자 스토어 제한 등 제품 규칙 |
-| check-seo.mjs | 실제 16개 생성 HTML/사이트맵 날짜/한영 자원/소유확인/OFL 해시 규칙 |
-| generate-images.mjs | 공식 Next custom loader용 정적 Sharp 변형 생성 및 해시/치수 검증 |
-| generate-fonts.py | 선택적인 fontTools 병합/공개 문구 서브셋 재생성, CI/앱 런타임에서 실행하지 않음 |
+| 코드 | `pnpm lint`(oxlint + oxfmt), `pnpm typecheck` |
+| 규칙·문안·이미지·폰트 | `pnpm test` 또는 `pnpm test <파일>` |
+| 렌더링·SEO·메타데이터 | `pnpm build:production && pnpm test:build` |
+| 상호작용·초대·동의·레이아웃 | `pnpm build:production && pnpm test:browser` |
+| 머지 전 전체 | `pnpm check` |
 
-비용을 아끼려고 GitHub Actions CI(`.github/workflows/ci.yml`)는 자동 실행하지 않고 `workflow_dispatch`로만 수동 실행합니다. 로컬 환경이 없을 때만 Actions 탭에서 돌리며 순서는 frozen install → pnpm audit → lint → typecheck → unit tests → 이미지/출시 기록 검사 → production 테스트 설정 빌드 → SEO입니다(Playwright 제외). audit는 개발·간접 의존성도 포함하며 등록된 취약점이 있으면 실패합니다. 브라우저 검사는 Google/Vercel 요청을 mock하며 CI에 사용하는 G-TEST123은 실제 운영 ID가 아닙니다. Vercel 배포 빌드는 플랫폼의 실제 환경변수를 사용합니다.
+- `pnpm check`는 의존성 감사부터 브라우저 검사까지 위 명령을 순서대로 한 번 돌립니다. 3217 포트가 비어 있어야 하고, 처음에는 `pnpm exec playwright install chromium`으로 브라우저를 받습니다.
+- `build:production`은 운영과 같은 조건(분석·색인 켬)에 가짜 측정 ID `G-TEST123`을 넣습니다. 브라우저 검사는 Google·Vercel·초대 API를 모두 흉내 내어 운영에 요청하지 않습니다.
+- 규칙은 도구 설정이 원본입니다. lint는 `.oxlintrc.json`, 서식은 `.oxfmtrc.json`에서 바꿉니다.
 
-`pnpm check`는 위 CI 순서(frozen install 제외)에 Playwright까지 로컬에서 실행하며 production 테스트 환경변수를 내부에서 설정합니다. Playwright는 3217 포트를 쓰므로 비어 있어야 합니다. 새 의존성은 로컬 `pnpm audit`(`pnpm check` 첫 단계)로 등록된 취약점을 확인합니다. Dependabot(`.github/dependabot.yml`)은 매달 Actions와 npm을 각각 한 그룹으로 묶어 `chore(deps)` PR로 올리며, 이 PR도 브랜치를 받아 로컬 `pnpm check`를 통과한 뒤 머지합니다. `pnpm fonts:generate`는 `fonttools[woff]`가 설치된 venv의 python3로 실행합니다(절차는 폰트 안내 참고).
+`scripts/`에는 커밋할 파일을 만드는 도구만 둡니다. 검사는 `tests/`에 둡니다.
 
-로컬 `pnpm test:browser`는 테스트 Production 빌드와 서버를 직접 관리합니다. `pnpm exec playwright install chromium`으로 브라우저를 준비합니다. 설치된 Chrome을 쓰려면 `PLAYWRIGHT_CHANNEL=chrome pnpm test:browser`를 실행합니다. 공급자 회귀에 한해 `PLAYWRIGHT_DEV=1 PLAYWRIGHT_CHANNEL=chrome pnpm test:browser --grep "one initialization|no provider requests|script failure" --workers 1`로 개발 StrictMode 재실행도 확인합니다. 운영 DebugView 확인은 모의 테스트와 구분합니다.
+| 명령 | 만드는 것 |
+|---|---|
+| `pnpm images:generate` | `public/responsive/`의 크기별 WebP와 목록 |
+| `pnpm videos:generate -- <원본 폴더>` | 앱 녹화의 WebM·MP4·포스터(ffmpeg 필요) |
+| `pnpm fonts:usage` / `pnpm fonts:generate` | 페이지별 글자 기록 / 폰트 조각([폰트 안내](../public/fonts/README.md)) |
+| `pnpm indexnow:submit -- <날짜>` | 배포 뒤 네이버에 바뀐 주소 알림([분석 운영](analytics.md)) |
+
+GitHub Actions(`.github/workflows/ci.yml`)는 비용을 아끼려고 자동으로 돌리지 않습니다. 로컬 환경이 없을 때 Actions 탭에서 직접 실행하면 같은 `pnpm check`를 돌립니다.
 
 ## 의존성·보안 업데이트
 
@@ -58,4 +63,4 @@ CI Actions는 공식 저장소에서 확인한 전체 commit SHA로 고정하고
 
 실제 환경 파일·Vercel 로컬 설정·개인키·브라우저 인증 상태·검사 산출물은 `.gitignore`로 제외하고 `.env.example`에는 키 이름과 빈 예시만 둡니다. `NEXT_PUBLIC_*`는 공개 번들/Client Props에 노출될 수 있으므로 인증 토큰을 넣지 않습니다. GA 측정 ID는 공개 태그 식별자입니다. 커밋 전에는 staged 파일과 이력을 redacted secret scanner로 검사하고 보고서는 저장소 밖에 둡니다. ignore 규칙은 이미 추적된 파일이나 과거 커밋을 제거하지 않습니다. 누출이 발견되면 실제 값을 Issue/PR/로그에 붙이지 않고 먼저 폐기·교체합니다.
 
-기존 `components.json`으로 `pnpm dlx shadcn@4.21.4 add <component>`를 실행해 Base UI 컴포넌트를 추가합니다. 생성 도구는 런타임 의존성이 아니며 [공식 CLI](https://ui.shadcn.com/docs/cli)와 원본 Props를 유지합니다. Next.js의 기본 Production bundler는 Turbopack이며 기존 `next build --webpack`도 [공식 CLI](https://nextjs.org/docs/app/api-reference/cli/next)의 지원 옵션입니다. bundler 교체는 별도 렌더링·번들·성능 검증 후 진행합니다.
+새 기본 컴포넌트를 추가하는 방법은 [프론트엔드 아키텍처](frontend-architecture.md#컴포넌트-규칙)에 있습니다. `next build --webpack`은 [공식 CLI](https://nextjs.org/docs/app/api-reference/cli/next)가 지원하는 옵션이며, Turbopack으로 바꾸려면 렌더링·번들·성능을 따로 검증합니다.

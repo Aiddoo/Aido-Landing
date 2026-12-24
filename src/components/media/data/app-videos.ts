@@ -1,9 +1,9 @@
 // pnpm videos:generate로 만든 파일이다. 직접 고치지 않는다.
 export const appVideos = {
-  "weather-clear-night": {
-    webm: "/videos/weather-clear-night-0b0f2df7fa8f.webm",
-    mp4: "/videos/weather-clear-night-8768e010f928.mp4",
-    poster: "/videos/weather-clear-night-f97d2bd8dbbf.webp",
+  'weather-clear-night': {
+    webm: '/videos/weather-clear-night-0b0f2df7fa8f.webm',
+    mp4: '/videos/weather-clear-night-8768e010f928.mp4',
+    poster: '/videos/weather-clear-night-f97d2bd8dbbf.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -12,10 +12,10 @@ export const appVideos = {
       poster: 6874,
     },
   },
-  "weather-mostly-clear": {
-    webm: "/videos/weather-mostly-clear-bc283b1d7837.webm",
-    mp4: "/videos/weather-mostly-clear-39bcf138d631.mp4",
-    poster: "/videos/weather-mostly-clear-61e9b9640b07.webp",
+  'weather-mostly-clear': {
+    webm: '/videos/weather-mostly-clear-bc283b1d7837.webm',
+    mp4: '/videos/weather-mostly-clear-39bcf138d631.mp4',
+    poster: '/videos/weather-mostly-clear-61e9b9640b07.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -24,10 +24,10 @@ export const appVideos = {
       poster: 8470,
     },
   },
-  "weather-partly-cloudy": {
-    webm: "/videos/weather-partly-cloudy-fe00133d9b6a.webm",
-    mp4: "/videos/weather-partly-cloudy-5b9d0a689c1f.mp4",
-    poster: "/videos/weather-partly-cloudy-752206f0601b.webp",
+  'weather-partly-cloudy': {
+    webm: '/videos/weather-partly-cloudy-fe00133d9b6a.webm',
+    mp4: '/videos/weather-partly-cloudy-5b9d0a689c1f.mp4',
+    poster: '/videos/weather-partly-cloudy-752206f0601b.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -36,10 +36,10 @@ export const appVideos = {
       poster: 7712,
     },
   },
-  "weather-mostly-cloudy": {
-    webm: "/videos/weather-mostly-cloudy-6f8dd609ee86.webm",
-    mp4: "/videos/weather-mostly-cloudy-274e7db0b74a.mp4",
-    poster: "/videos/weather-mostly-cloudy-0897e0ad95d4.webp",
+  'weather-mostly-cloudy': {
+    webm: '/videos/weather-mostly-cloudy-6f8dd609ee86.webm',
+    mp4: '/videos/weather-mostly-cloudy-274e7db0b74a.mp4',
+    poster: '/videos/weather-mostly-cloudy-0897e0ad95d4.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -48,10 +48,10 @@ export const appVideos = {
       poster: 8166,
     },
   },
-  "weather-cloudy": {
-    webm: "/videos/weather-cloudy-79d178e4fb97.webm",
-    mp4: "/videos/weather-cloudy-b5853c1d8a4a.mp4",
-    poster: "/videos/weather-cloudy-b7015563dfac.webp",
+  'weather-cloudy': {
+    webm: '/videos/weather-cloudy-79d178e4fb97.webm',
+    mp4: '/videos/weather-cloudy-b5853c1d8a4a.mp4',
+    poster: '/videos/weather-cloudy-b7015563dfac.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -60,10 +60,10 @@ export const appVideos = {
       poster: 6768,
     },
   },
-  "weather-foggy": {
-    webm: "/videos/weather-foggy-cec0b2e77c02.webm",
-    mp4: "/videos/weather-foggy-4a9906e03456.mp4",
-    poster: "/videos/weather-foggy-d885d4d373d2.webp",
+  'weather-foggy': {
+    webm: '/videos/weather-foggy-cec0b2e77c02.webm',
+    mp4: '/videos/weather-foggy-4a9906e03456.mp4',
+    poster: '/videos/weather-foggy-d885d4d373d2.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -72,10 +72,10 @@ export const appVideos = {
       poster: 6272,
     },
   },
-  "weather-hazy": {
-    webm: "/videos/weather-hazy-9592c7ffa7e9.webm",
-    mp4: "/videos/weather-hazy-1992929a4ccf.mp4",
-    poster: "/videos/weather-hazy-1dd54cc3c7ef.webp",
+  'weather-hazy': {
+    webm: '/videos/weather-hazy-9592c7ffa7e9.webm',
+    mp4: '/videos/weather-hazy-1992929a4ccf.mp4',
+    poster: '/videos/weather-hazy-1dd54cc3c7ef.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -84,10 +84,10 @@ export const appVideos = {
       poster: 6502,
     },
   },
-  "weather-windy": {
-    webm: "/videos/weather-windy-ff36a6208374.webm",
-    mp4: "/videos/weather-windy-bc7cba78b01c.mp4",
-    poster: "/videos/weather-windy-fea5ed343759.webp",
+  'weather-windy': {
+    webm: '/videos/weather-windy-ff36a6208374.webm',
+    mp4: '/videos/weather-windy-bc7cba78b01c.mp4',
+    poster: '/videos/weather-windy-fea5ed343759.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -96,10 +96,10 @@ export const appVideos = {
       poster: 8486,
     },
   },
-  "weather-drizzle": {
-    webm: "/videos/weather-drizzle-84af7edd3b7f.webm",
-    mp4: "/videos/weather-drizzle-a96a73fd2138.mp4",
-    poster: "/videos/weather-drizzle-510487fdf22a.webp",
+  'weather-drizzle': {
+    webm: '/videos/weather-drizzle-84af7edd3b7f.webm',
+    mp4: '/videos/weather-drizzle-a96a73fd2138.mp4',
+    poster: '/videos/weather-drizzle-510487fdf22a.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -108,10 +108,10 @@ export const appVideos = {
       poster: 7472,
     },
   },
-  "weather-rain-night": {
-    webm: "/videos/weather-rain-night-e1b7e6075cff.webm",
-    mp4: "/videos/weather-rain-night-829f19c04731.mp4",
-    poster: "/videos/weather-rain-night-efc61184a101.webp",
+  'weather-rain-night': {
+    webm: '/videos/weather-rain-night-e1b7e6075cff.webm',
+    mp4: '/videos/weather-rain-night-829f19c04731.mp4',
+    poster: '/videos/weather-rain-night-efc61184a101.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -120,10 +120,10 @@ export const appVideos = {
       poster: 6270,
     },
   },
-  "weather-heavy-rain": {
-    webm: "/videos/weather-heavy-rain-3269ae921888.webm",
-    mp4: "/videos/weather-heavy-rain-9adebb20c49c.mp4",
-    poster: "/videos/weather-heavy-rain-e44577019dc0.webp",
+  'weather-heavy-rain': {
+    webm: '/videos/weather-heavy-rain-3269ae921888.webm',
+    mp4: '/videos/weather-heavy-rain-9adebb20c49c.mp4',
+    poster: '/videos/weather-heavy-rain-e44577019dc0.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -132,10 +132,10 @@ export const appVideos = {
       poster: 7488,
     },
   },
-  "weather-thunderstorms-night": {
-    webm: "/videos/weather-thunderstorms-night-c5ac8cb3649d.webm",
-    mp4: "/videos/weather-thunderstorms-night-e734f29ab0c0.mp4",
-    poster: "/videos/weather-thunderstorms-night-c836902f93e6.webp",
+  'weather-thunderstorms-night': {
+    webm: '/videos/weather-thunderstorms-night-c5ac8cb3649d.webm',
+    mp4: '/videos/weather-thunderstorms-night-e734f29ab0c0.mp4',
+    poster: '/videos/weather-thunderstorms-night-c836902f93e6.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -144,10 +144,10 @@ export const appVideos = {
       poster: 7230,
     },
   },
-  "weather-sleet": {
-    webm: "/videos/weather-sleet-76e4a9aff332.webm",
-    mp4: "/videos/weather-sleet-63e85e67b219.mp4",
-    poster: "/videos/weather-sleet-f5fa68d11ce2.webp",
+  'weather-sleet': {
+    webm: '/videos/weather-sleet-76e4a9aff332.webm',
+    mp4: '/videos/weather-sleet-63e85e67b219.mp4',
+    poster: '/videos/weather-sleet-f5fa68d11ce2.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -156,10 +156,10 @@ export const appVideos = {
       poster: 7906,
     },
   },
-  "weather-snow": {
-    webm: "/videos/weather-snow-eca2c301be17.webm",
-    mp4: "/videos/weather-snow-207e93b37e65.mp4",
-    poster: "/videos/weather-snow-b902ad821529.webp",
+  'weather-snow': {
+    webm: '/videos/weather-snow-eca2c301be17.webm',
+    mp4: '/videos/weather-snow-207e93b37e65.mp4',
+    poster: '/videos/weather-snow-b902ad821529.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -168,10 +168,10 @@ export const appVideos = {
       poster: 6706,
     },
   },
-  "weather-heavy-snow": {
-    webm: "/videos/weather-heavy-snow-7d9ce2a3a0fb.webm",
-    mp4: "/videos/weather-heavy-snow-cd6f294f5c47.mp4",
-    poster: "/videos/weather-heavy-snow-c69c45bc1458.webp",
+  'weather-heavy-snow': {
+    webm: '/videos/weather-heavy-snow-7d9ce2a3a0fb.webm',
+    mp4: '/videos/weather-heavy-snow-cd6f294f5c47.mp4',
+    poster: '/videos/weather-heavy-snow-c69c45bc1458.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -180,10 +180,10 @@ export const appVideos = {
       poster: 8050,
     },
   },
-  "weather-hail": {
-    webm: "/videos/weather-hail-1c34fd02622f.webm",
-    mp4: "/videos/weather-hail-8f58f379cb3b.mp4",
-    poster: "/videos/weather-hail-4fd258812c4d.webp",
+  'weather-hail': {
+    webm: '/videos/weather-hail-1c34fd02622f.webm',
+    mp4: '/videos/weather-hail-8f58f379cb3b.mp4',
+    poster: '/videos/weather-hail-4fd258812c4d.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -192,10 +192,10 @@ export const appVideos = {
       poster: 6942,
     },
   },
-  "weather-hot": {
-    webm: "/videos/weather-hot-610a3c76ffcf.webm",
-    mp4: "/videos/weather-hot-e2e04dae7685.mp4",
-    poster: "/videos/weather-hot-919ec4d503e7.webp",
+  'weather-hot': {
+    webm: '/videos/weather-hot-610a3c76ffcf.webm',
+    mp4: '/videos/weather-hot-e2e04dae7685.mp4',
+    poster: '/videos/weather-hot-919ec4d503e7.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -204,10 +204,10 @@ export const appVideos = {
       poster: 8084,
     },
   },
-  "weather-frigid": {
-    webm: "/videos/weather-frigid-6ce3c4fce280.webm",
-    mp4: "/videos/weather-frigid-c178d4842e83.mp4",
-    poster: "/videos/weather-frigid-a02af6000a7b.webp",
+  'weather-frigid': {
+    webm: '/videos/weather-frigid-6ce3c4fce280.webm',
+    mp4: '/videos/weather-frigid-c178d4842e83.mp4',
+    poster: '/videos/weather-frigid-a02af6000a7b.webp',
     width: 540,
     height: 368,
     bytes: {
@@ -216,10 +216,10 @@ export const appVideos = {
       poster: 9916,
     },
   },
-  "weather-phone-thunderstorms": {
-    webm: "/videos/weather-phone-thunderstorms-38e6aeeeeff6.webm",
-    mp4: "/videos/weather-phone-thunderstorms-b8698e088c3c.mp4",
-    poster: "/videos/weather-phone-thunderstorms-76580947939d.webp",
+  'weather-phone-thunderstorms': {
+    webm: '/videos/weather-phone-thunderstorms-38e6aeeeeff6.webm',
+    mp4: '/videos/weather-phone-thunderstorms-b8698e088c3c.mp4',
+    poster: '/videos/weather-phone-thunderstorms-76580947939d.webp',
     width: 480,
     height: 978,
     bytes: {
@@ -228,10 +228,10 @@ export const appVideos = {
       poster: 23114,
     },
   },
-  "comments-heart": {
-    webm: "/videos/comments-heart-64d1833556b9.webm",
-    mp4: "/videos/comments-heart-9dbba8b90003.mp4",
-    poster: "/videos/comments-heart-5fc13c088127.webp",
+  'comments-heart': {
+    webm: '/videos/comments-heart-64d1833556b9.webm',
+    mp4: '/videos/comments-heart-9dbba8b90003.mp4',
+    poster: '/videos/comments-heart-5fc13c088127.webp',
     width: 480,
     height: 1044,
     bytes: {
@@ -240,10 +240,10 @@ export const appVideos = {
       poster: 21112,
     },
   },
-  "comments-replies": {
-    webm: "/videos/comments-replies-09bf8ee97e8c.webm",
-    mp4: "/videos/comments-replies-b4a23db571be.mp4",
-    poster: "/videos/comments-replies-cd476fedc525.webp",
+  'comments-replies': {
+    webm: '/videos/comments-replies-09bf8ee97e8c.webm',
+    mp4: '/videos/comments-replies-b4a23db571be.mp4',
+    poster: '/videos/comments-replies-cd476fedc525.webp',
     width: 480,
     height: 1044,
     bytes: {
@@ -252,10 +252,10 @@ export const appVideos = {
       poster: 27468,
     },
   },
-  "comments-reply-keyboard": {
-    webm: "/videos/comments-reply-keyboard-6333a4f3c40f.webm",
-    mp4: "/videos/comments-reply-keyboard-610036a3d0ef.mp4",
-    poster: "/videos/comments-reply-keyboard-0c7d8e20bedd.webp",
+  'comments-reply-keyboard': {
+    webm: '/videos/comments-reply-keyboard-6333a4f3c40f.webm',
+    mp4: '/videos/comments-reply-keyboard-610036a3d0ef.mp4',
+    poster: '/videos/comments-reply-keyboard-0c7d8e20bedd.webp',
     width: 480,
     height: 1044,
     bytes: {
@@ -264,10 +264,10 @@ export const appVideos = {
       poster: 26152,
     },
   },
-  "comments-notification": {
-    webm: "/videos/comments-notification-c6d4e1e4ced1.webm",
-    mp4: "/videos/comments-notification-c3d1d3d2a080.mp4",
-    poster: "/videos/comments-notification-6f63bd65573d.webp",
+  'comments-notification': {
+    webm: '/videos/comments-notification-c6d4e1e4ced1.webm',
+    mp4: '/videos/comments-notification-c3d1d3d2a080.mp4',
+    poster: '/videos/comments-notification-6f63bd65573d.webp',
     width: 480,
     height: 1044,
     bytes: {

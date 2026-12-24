@@ -1,12 +1,6 @@
-import type { GuideScreenKey } from "./guide-screens";
+import type { GuideScreenKey } from './guide-screens';
 
-export const featureGroupIds = [
-  "plan",
-  "memo",
-  "friends",
-  "daily",
-  "me",
-] as const;
+const featureGroupIds = ['plan', 'memo', 'friends', 'daily', 'me'] as const;
 export type FeatureGroupId = (typeof featureGroupIds)[number];
 
 // Keep routes, screenshots and real editorial dates shared by SSG and the sitemap.
@@ -14,110 +8,95 @@ export type FeatureGroupId = (typeof featureGroupIds)[number];
 // screens는 화면에 보이는 순서이고, 문구의 screens 설명(alt·caption)과 같은 순서다.
 export const featureGuides = [
   {
-    slug: "todo-calendar",
-    path: "/features/todo-calendar",
-    group: "plan",
-    updatedAt: "2026-12-23",
-    screens: ["todo-home", "todo-compose", "todo-month", "todo-checklist"],
+    slug: 'todo-calendar',
+    path: '/features/todo-calendar',
+    group: 'plan',
+    updatedAt: '2026-12-25',
+    screens: ['todo-home', 'todo-compose', 'todo-month', 'todo-checklist'],
   },
   {
-    slug: "recurring-todo",
-    path: "/features/recurring-todo",
-    group: "plan",
-    updatedAt: "2026-11-17",
-    screens: ["repeat-edit", "home-widgets"],
+    slug: 'recurring-todo',
+    path: '/features/recurring-todo',
+    group: 'plan',
+    updatedAt: '2026-12-25',
+    screens: ['repeat-edit', 'home-widgets'],
   },
   {
-    slug: "ai-todo",
-    path: "/features/ai-todo",
-    group: "plan",
-    updatedAt: "2026-12-18",
-    screens: [
-      "ai-speak-review",
-      "ai-memo-split",
-      "ai-quota-info",
-      "ai-consent",
-    ],
+    slug: 'ai-todo',
+    path: '/features/ai-todo',
+    group: 'plan',
+    updatedAt: '2026-12-25',
+    screens: ['ai-speak-review', 'ai-memo-split', 'ai-quota-info', 'ai-consent'],
   },
   {
-    slug: "memo",
-    path: "/features/memo",
-    group: "memo",
-    updatedAt: "2026-11-14",
-    screens: ["memo-list", "memo-detail", "memo-split"],
+    slug: 'memo',
+    path: '/features/memo',
+    group: 'memo',
+    updatedAt: '2026-12-25',
+    screens: ['memo-list', 'memo-detail', 'memo-split'],
   },
   {
-    slug: "shared-todo",
-    path: "/features/shared-todo",
-    group: "friends",
-    updatedAt: "2026-12-18",
-    screens: ["friend-feed", "todo-nudge"],
+    slug: 'shared-todo',
+    path: '/features/shared-todo',
+    group: 'friends',
+    updatedAt: '2026-12-25',
+    screens: ['friend-feed', 'todo-nudge'],
   },
   {
-    slug: "nudge",
-    path: "/features/nudge",
-    group: "friends",
-    updatedAt: "2026-11-14",
-    screens: ["nudge-banner", "nudge-send", "nudge-received"],
+    slug: 'nudge',
+    path: '/features/nudge',
+    group: 'friends',
+    updatedAt: '2026-12-25',
+    screens: ['nudge-banner', 'nudge-send', 'nudge-received'],
   },
   {
-    slug: "comments",
-    path: "/features/comments",
-    group: "friends",
-    updatedAt: "2026-11-04",
-    screens: ["comments-thread", "comments-reply", "comments-heart"],
+    slug: 'comments',
+    path: '/features/comments',
+    group: 'friends',
+    updatedAt: '2026-12-25',
+    screens: ['comments-thread', 'comments-reply', 'comments-heart'],
   },
   {
-    slug: "friend-invite",
-    path: "/features/friend-invite",
-    group: "friends",
-    updatedAt: "2026-10-27",
-    screens: ["invite-home", "paw-board", "invite-card"],
+    slug: 'friend-invite',
+    path: '/features/friend-invite',
+    group: 'friends',
+    updatedAt: '2026-12-25',
+    screens: ['invite-home', 'paw-board', 'invite-card'],
   },
   {
-    slug: "reminders",
-    path: "/features/reminders",
-    group: "daily",
-    updatedAt: "2026-12-18",
-    screens: ["reminder-inbox", "reminder-times", "reminder-weather"],
+    slug: 'reminders',
+    path: '/features/reminders',
+    group: 'daily',
+    updatedAt: '2026-12-25',
+    screens: ['reminder-inbox', 'reminder-times', 'reminder-weather'],
   },
   {
-    slug: "weather",
-    path: "/features/weather",
-    group: "daily",
-    updatedAt: "2026-11-04",
-    screens: ["weather-briefing", "weather-next-hour", "weather-forecast"],
+    slug: 'weather',
+    path: '/features/weather',
+    group: 'daily',
+    updatedAt: '2026-12-25',
+    screens: ['weather-briefing', 'weather-next-hour', 'weather-forecast'],
   },
   {
-    slug: "ai-report",
-    path: "/features/ai-report",
-    group: "daily",
-    updatedAt: "2026-11-17",
-    screens: [
-      "report-summary",
-      "report-charts",
-      "report-coach",
-      "suggestion-rows",
-    ],
+    slug: 'ai-report',
+    path: '/features/ai-report',
+    group: 'daily',
+    updatedAt: '2026-12-25',
+    screens: ['report-summary', 'report-charts', 'report-coach', 'suggestion-rows'],
   },
   {
-    slug: "customize",
-    path: "/features/customize",
-    group: "me",
-    updatedAt: "2026-11-14",
-    screens: [
-      "customize-app-icon",
-      "customize-dark",
-      "customize-font",
-      "customize-badge",
-    ],
+    slug: 'customize',
+    path: '/features/customize',
+    group: 'me',
+    updatedAt: '2026-12-25',
+    screens: ['customize-app-icon', 'customize-dark', 'customize-font', 'customize-badge'],
   },
   {
-    slug: "premium",
-    path: "/features/premium",
-    group: "me",
-    updatedAt: "2026-12-18",
-    screens: ["premium-usage", "premium-friend-limit", "premium-mypage"],
+    slug: 'premium',
+    path: '/features/premium',
+    group: 'me',
+    updatedAt: '2026-12-25',
+    screens: ['premium-usage', 'premium-friend-limit', 'premium-mypage'],
   },
 ] as const satisfies ReadonlyArray<{
   slug: string;
@@ -128,7 +107,7 @@ export const featureGuides = [
 }>;
 
 export type FeatureGuide = (typeof featureGuides)[number];
-export type FeatureGuideSlug = FeatureGuide["slug"];
+export type FeatureGuideSlug = FeatureGuide['slug'];
 
 export function getFeatureGuide(slug: FeatureGuideSlug): FeatureGuide;
 export function getFeatureGuide(slug: string): FeatureGuide | undefined;
@@ -137,7 +116,7 @@ export function getFeatureGuide(slug: string) {
 }
 
 export const premiumOnlyGuides: ReadonlySet<FeatureGuideSlug> = new Set([
-  "ai-report",
+  'ai-report',
 ] satisfies FeatureGuideSlug[]);
 
 export function getFeatureGroups() {
@@ -151,4 +130,4 @@ export const featuresHubUpdatedAt: string =
   featureGuides
     .map((guide) => guide.updatedAt)
     .toSorted()
-    .at(-1) ?? "";
+    .at(-1) ?? '';

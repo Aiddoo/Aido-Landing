@@ -1,156 +1,124 @@
-@import "tailwindcss";
-@import "../components/fonts/web-fonts.css";
+@import 'tailwindcss';
+@import '../components/fonts/web-fonts.css';
+@import '../components/sketch/sketch.css';
 
-/* shadcn 규약: next-themes가 <html>에 붙이는 .dark 클래스 아래에서 dark: 변형을 켠다. */
 @custom-variant dark (&:is(.dark *));
 
 /*
- * 아이두 디자인 토큰. 색·회색 단계는 앱(apps/mobile/global.css)과 같은 값이다.
- * 위계: 크림 종이(background) 위에 흰 카드(card), 주황(brand)은 행동·강조에만 쓴다.
+ * 종이 위에 색연필로 그린 다이어리.
+ * 종이(background) 위에 흰 카드(card)를 놓고, 주황(brand)은 행동에만 쓴다.
+ * 다크 모드는 같은 그림을 어두운 종이에 분필로 그린 "밤의 스케치북"이다.
  */
 :root {
   color-scheme: light;
 
   --brand: #ff6b43;
-  --brand-deep: #c2410c;
-  --brand-soft: #ffe9df;
-  --fish: #23a2ff;
-  --fish-deep: #0a6fc2;
-  --bone: #f2b680;
-  --cream: #fff8f2;
-  --paper: #ffffff;
-  --ink: #222222;
-  /* 여백 장식(발자국·생선 뼈·뼈다귀): 바탕에 스며드는 옅은 주황 */
-  --motif: color-mix(in oklab, var(--brand) 26%, var(--cream));
+  --brand-deep: #b8380f;
+  --stamp: #e2481d;
+  --rule: #b7abc9;
+  --highlight: #fff3ed;
 
-  --gray-1: oklch(0.98 0 0);
-  --gray-2: oklch(0.97 0 0);
-  --gray-3: oklch(0.94 0 0);
-  --gray-4: oklch(0.9 0 0);
-  --gray-5: oklch(0.798 0 0);
-  --gray-6: oklch(0.699 0 0);
-  --gray-7: oklch(0.566 0 0);
-  --gray-8: oklch(0.493 0 0);
-  --gray-9: oklch(0.379 0 0);
-  --gray-10: oklch(0.248 0 0);
+  --crayon-yellow: #ffdf85;
+  --crayon-blue: #bfe2ff;
+  --crayon-pink: #ffd0c0;
+  --crayon-purple: #d3c5ff;
+  --crayon-mint: #b5e6cd;
+  --night: #2f2740;
+  --night-foreground: #ffffff;
+  --footer: #ff6b43;
 
-  /* shadcn 의미 토큰 */
-  --background: var(--cream);
-  --foreground: var(--ink);
-  --card: var(--paper);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--ink);
+  --doodle-yellow: #ffdf85;
+  --doodle-orange: #ff9d7d;
+  --doodle-blue: #bfe2ff;
+  --doodle-pink: #ffd0c0;
+  --doodle-purple: #d3c5ff;
+  --doodle-white: #ffffff;
+
+  --background: #fcfbfa;
+  --foreground: #2f2740;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
   --primary: var(--brand);
-  /* 주황 위 흰 글자는 대비가 부족해 잉크색을 쓴다(약 6.6:1). */
-  --primary-foreground: var(--ink);
-  --secondary: var(--gray-2);
-  --secondary-foreground: var(--ink);
-  --muted: var(--gray-3);
-  --muted-foreground: var(--gray-8);
-  --accent: var(--brand-soft);
-  --accent-foreground: var(--brand-deep);
-  --destructive: oklch(0.577 0.215 27);
-  --border: color-mix(in oklab, var(--ink) 10%, transparent);
-  --input: color-mix(in oklab, var(--ink) 16%, transparent);
-  --ring: var(--brand-deep);
-
-  /* 따뜻한 그림자: 회색 대신 주황 기운이 도는 잉크로 띄운다. */
-  --shadow-color: 20 60% 30%;
+  /* 주황 위의 흰 글자는 대비가 부족하다. */
+  --primary-foreground: #2f2740;
+  --secondary: #ede7f8;
+  --secondary-foreground: var(--foreground);
+  --muted: #f3effa;
+  --muted-foreground: #5a516e;
+  --accent: var(--crayon-yellow);
+  --accent-foreground: var(--foreground);
+  --destructive: #b3261e;
+  --border: #e3dcee;
+  --input: #cfc5e0;
+  --ring: #3a63e0;
   --radius: 1rem;
 
   --font-display-stack:
-    "Jua", "Jua Fallback Apple", "Jua Fallback Noto", "Apple SD Gothic Neo",
-    "Malgun Gothic", sans-serif;
-  --font-hand-stack:
-    "Nanum Pen Script", "Nanum Pen Script Fallback Apple",
-    "Nanum Pen Script Fallback Noto", "Apple SD Gothic Neo", sans-serif;
+    'Aido Hand', 'Aido Hand Fallback Apple', 'Aido Hand Fallback Noto', 'Apple SD Gothic Neo',
+    'Malgun Gothic', sans-serif;
   --font-body-stack:
-    "Wanted Sans", "Wanted Sans Fallback Apple", "Wanted Sans Fallback Noto",
-    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
-    system-ui, sans-serif;
+    'Wanted Sans', 'Wanted Sans Fallback Apple', 'Wanted Sans Fallback Noto', -apple-system,
+    BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 }
 
-/* 영어 페이지는 한국어 조각과 나뉜 라틴 조각(글꼴당 1개)만 받고, 대체 글꼴은 Arial 메트릭으로 맞춘다. */
-[lang="en"] {
-  --font-display-stack: "Jua Latin", "Jua Fallback Arial", sans-serif;
-  --font-hand-stack:
-    "Nanum Pen Script Latin", "Nanum Pen Script Fallback Arial", sans-serif;
-  --font-body-stack:
-    "Wanted Sans Latin", "Wanted Sans Fallback Arial", system-ui, sans-serif;
+[lang='en'] {
+  --font-display-stack: 'Aido Hand Latin', 'Aido Hand Fallback Arial', sans-serif;
+  --font-body-stack: 'Wanted Sans Latin', 'Wanted Sans Fallback Arial', system-ui, sans-serif;
 }
 
-/*
- * 다크 모드(next-themes, 기본은 기기 설정). 앱 다크 모드처럼 따뜻한 짙은 회색 바탕에
- * 주황(#ff6b43) 강조를 그대로 쓰고, 크림·종이는 웜 그레이로 바꾼다.
- */
 .dark {
   color-scheme: dark;
 
-  --brand-deep: #ff9b7a;
-  --brand-soft: oklch(0.3 0.06 40);
-  --fish-deep: #7cc6ff;
-  --cream: oklch(0.185 0.006 50);
-  --paper: oklch(0.245 0.008 50);
-  --ink: oklch(0.97 0 0);
-  --motif: oklch(0.33 0.055 45);
+  --brand-deep: #ff9d7d;
+  --stamp: #ff7a52;
+  --rule: #6d6088;
+  --highlight: #3a2a33;
 
-  --gray-1: oklch(0.248 0 0);
-  --gray-2: oklch(0.379 0 0);
-  --gray-3: oklch(0.493 0 0);
-  --gray-4: oklch(0.566 0 0);
-  --gray-5: oklch(0.699 0 0);
-  --gray-6: oklch(0.798 0 0);
-  --gray-7: oklch(0.9 0 0);
-  --gray-8: oklch(0.94 0 0);
-  --gray-9: oklch(0.97 0 0);
-  --gray-10: oklch(0.98 0 0);
+  --crayon-yellow: #54451f;
+  --crayon-blue: #24405e;
+  --crayon-pink: #5b333a;
+  --crayon-purple: #43366f;
+  --crayon-mint: #21493c;
+  --night: #120e1b;
+  --night-foreground: #f3eefb;
+  --footer: #7d2f1a;
 
-  --primary-foreground: #222222;
-  --secondary: oklch(0.3 0.004 50);
-  --muted: oklch(0.3 0.004 50);
-  --muted-foreground: oklch(0.78 0 0);
-  --destructive: oklch(0.704 0.191 22);
-  --border: color-mix(in oklab, var(--ink) 12%, transparent);
-  --input: color-mix(in oklab, var(--ink) 18%, transparent);
-  --shadow-color: 0 0% 0%;
-}
+  --doodle-yellow: #c99a2e;
+  --doodle-orange: #c65f3f;
+  --doodle-blue: #3f6a94;
+  --doodle-pink: #a85a5f;
+  --doodle-purple: #6f5cab;
+  --doodle-white: #4b3f66;
 
-/* 반전 패널(bg-ink 위 text-cream)은 흰 판 대신 한 단계 떠 있는 어두운 판이 된다. */
-.dark [data-surface="inverse"] {
-  --ink: oklch(0.29 0.012 50);
-  --cream: oklch(0.97 0 0);
-}
-
-/* 기기 틀은 실제 기기처럼 어느 모드에서도 어둡고, 화면 바탕은 밝은 앱 화면 그대로다. */
-.dark [data-device] {
-  --ink: #222222;
-  --paper: #ffffff;
-  --gray-8: oklch(0.493 0 0);
-  --gray-9: oklch(0.379 0 0);
+  --background: #1d1828;
+  --foreground: #f3eefb;
+  --card: #282138;
+  --popover: #2f2742;
+  --secondary: #3a3050;
+  --muted: #332a47;
+  --muted-foreground: #beb3d3;
+  --destructive: #ff8f86;
+  --border: #40365a;
+  --input: #5b4f78;
+  --ring: #a9bcff;
 }
 
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-deep: var(--brand-deep);
-  --color-brand-soft: var(--brand-soft);
-  --color-fish: var(--fish);
-  --color-fish-deep: var(--fish-deep);
-  --color-bone: var(--bone);
-  --color-motif: var(--motif);
-  --color-cream: var(--cream);
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-gray-1: var(--gray-1);
-  --color-gray-2: var(--gray-2);
-  --color-gray-3: var(--gray-3);
-  --color-gray-4: var(--gray-4);
-  --color-gray-5: var(--gray-5);
-  --color-gray-6: var(--gray-6);
-  --color-gray-7: var(--gray-7);
-  --color-gray-8: var(--gray-8);
-  --color-gray-9: var(--gray-9);
-  --color-gray-10: var(--gray-10);
+  --color-stamp: var(--stamp);
+  --color-rule: var(--rule);
+  --color-highlight: var(--highlight);
+  --color-crayon-yellow: var(--crayon-yellow);
+  --color-crayon-blue: var(--crayon-blue);
+  --color-crayon-pink: var(--crayon-pink);
+  --color-crayon-purple: var(--crayon-purple);
+  --color-crayon-mint: var(--crayon-mint);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-footer: var(--footer);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -173,107 +141,63 @@
 
   --font-sans: var(--font-body-stack);
   --font-display: var(--font-display-stack);
-  /* shadcn 생성물의 제목(font-heading)도 같은 제목 서체를 쓴다. */
-  --font-heading: var(--font-display-stack);
-  --font-hand: var(--font-hand-stack);
 
-  /* 크기에 따라 다른 둥글기: 칩 < 컨트롤 < 카드 < 패널 */
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.625);
 
-  --shadow-card:
-    0 1px 2px hsl(var(--shadow-color) / 0.06),
-    0 12px 32px -16px hsl(var(--shadow-color) / 0.22);
-  --shadow-lift:
-    0 2px 4px hsl(var(--shadow-color) / 0.06),
-    0 24px 48px -20px hsl(var(--shadow-color) / 0.3);
-  /* 스티커처럼 눌리는 버튼 아랫단 */
-  --shadow-press-brand: 0 3px 0 0 var(--brand-deep);
-  --shadow-press-ink: 0 3px 0 0 color-mix(in oklab, var(--ink) 80%, black);
-  --shadow-press-soft: 0 2px 0 0
-    color-mix(in oklab, var(--ink) 14%, transparent);
+  --shadow-popover: 0 1.5rem 2.5rem -1.25rem rgb(24 16 40 / 0.45);
 }
 
 @theme {
-  /* Wanted Sans는 400·600·700만 제공한다. shadcn 생성물의 font-medium도 있는 굵기(600)로 그린다. */
+  /* Wanted Sans는 400·600·700만 있다. */
   --font-weight-medium: 600;
 
-  /* 타입 스케일: 제목은 Jua(유체 크기), 본문·UI는 Wanted Sans, 손글씨는 메모에만. */
-  --text-display-xl: clamp(2.5rem, 1.55rem + 4.2vw, 4.5rem);
+  --text-display-xl: clamp(2.25rem, 4.9vw, 4.375rem);
   --text-display-xl--line-height: 1.12;
-  --text-display-xl--letter-spacing: -0.01em;
-  --text-display-lg: clamp(2rem, 1.45rem + 2.4vw, 3.25rem);
-  --text-display-lg--line-height: 1.16;
-  --text-display-lg--letter-spacing: -0.01em;
-  --text-display-md: clamp(1.5rem, 1.2rem + 1.3vw, 2.125rem);
-  --text-display-md--line-height: 1.24;
-  --text-title-lg: 1.375rem;
-  --text-title-lg--line-height: 1.4;
-  --text-title-lg--letter-spacing: -0.015em;
-  --text-title: 1.125rem;
-  --text-title--line-height: 1.45;
-  --text-title--letter-spacing: -0.01em;
+  --text-display-lg: clamp(2.125rem, 4.2vw, 3.75rem);
+  --text-display-lg--line-height: 1.14;
+  --text-display-md: clamp(1.75rem, 3vw, 2.625rem);
+  --text-display-md--line-height: 1.18;
+  --text-display-sm: clamp(1.5rem, 2vw, 1.75rem);
+  --text-display-sm--line-height: 1.25;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.4;
   --text-body-lg: 1.125rem;
-  --text-body-lg--line-height: 1.75;
-  --text-body-lg--letter-spacing: -0.01em;
-  --text-body: 1rem;
-  --text-body--line-height: 1.7;
-  --text-body--letter-spacing: -0.01em;
-  --text-caption: 0.875rem;
-  --text-caption--line-height: 1.55;
-  --text-micro: 0.75rem;
-  --text-micro--line-height: 1.4;
-  /* 나눔손글씨 펜은 글자 면이 작아 한 단계 크게 쓴다. */
-  --text-hand: 1.5rem;
-  --text-hand--line-height: 1.2;
-  --text-hand-lg: 2rem;
-  --text-hand-lg--line-height: 1.15;
+  --text-body-lg--line-height: 1.65;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-label: 1rem;
+  --text-label--line-height: 1.5;
+  --text-caption: 0.9375rem;
+  --text-caption--line-height: 1.6;
+  --text-micro: 0.875rem;
+  --text-micro--line-height: 1.5;
 
-  /* 간격 리듬: 4px 단위(Tailwind 기본) + 화면 여백·섹션 간격 */
-  --spacing-gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --spacing-section: clamp(4.5rem, 3rem + 6vw, 8rem);
-  --spacing-section-sm: clamp(3rem, 2.25rem + 3vw, 5rem);
-  --container-page: 72rem;
-  --container-narrow: 52rem;
-  --container-reading: 40rem;
+  --spacing-gutter: clamp(0.75rem, 1.7vw, 1.5rem);
+  --spacing-inset: clamp(1.25rem, 4.4vw, 3.875rem);
+  /* 카드 안쪽 글과 카드 밖 글의 왼쪽 선을 맞춘다. */
+  --spacing-page: clamp(1.25rem, 6.3vw - 0.3rem, 5.375rem);
+  --spacing-section: clamp(3.75rem, 5.8vw, 5.25rem);
+  --container-site: 90rem;
 
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
 
-  --animate-accordion-down: accordion-down 220ms var(--ease-out-soft);
-  --animate-accordion-up: accordion-up 180ms var(--ease-out-soft);
-  --animate-cat-pop: cat-pop 420ms var(--ease-spring);
+  --animate-stamp: stamp 420ms 250ms var(--ease-spring) backwards;
+  --animate-pop: pop 320ms var(--ease-spring);
 
-  /* 고른 고양이가 통통 튀어 들어온다. translate·rotate 속성과 겹치지 않게 scale만 쓴다. */
-  @keyframes cat-pop {
+  @keyframes stamp {
+    from {
+      scale: 2.1;
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop {
     from {
       scale: 0.82;
-    }
-    to {
-      scale: 1;
-    }
-  }
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--accordion-panel-height);
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--accordion-panel-height);
-    }
-    to {
-      height: 0;
     }
   }
 }
@@ -285,41 +209,35 @@
 
   html {
     scroll-behavior: smooth;
-    /* sticky 헤더 높이(h-16, md:h-18). 해시 도착 위치와 Next의 페이지 맨 위 이동 판단이 이 값을 쓴다. */
-    scroll-padding-top: 4rem;
+    /* 화면 위에 붙는 머리글 높이 */
+    scroll-padding-top: 5rem;
   }
 
   html[data-restoring-scroll] {
     scroll-behavior: auto;
   }
 
-  @media (min-width: 48rem) {
-    html {
-      scroll-padding-top: 4.5rem;
-    }
-  }
-
   body {
+    overflow-x: clip;
     word-break: keep-all;
     overflow-wrap: break-word;
-    background-color: var(--background);
-    /* 앱·SNS 이미지처럼 위쪽에 옅은 주황 빛이 도는 크림 바탕 */
-    background-image: radial-gradient(
-      72rem 34rem at 50% -14rem,
-      color-mix(in oklab, var(--brand-soft) 85%, transparent),
-      transparent 70%
-    );
-    background-repeat: no-repeat;
+    background: var(--background) var(--sketch-grid) 0 0 / 480px;
     color: var(--foreground);
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
-    letter-spacing: var(--text-body--letter-spacing);
+    letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  [lang="en"] body {
+  [lang='en'] {
+    --text-display-xl: clamp(2rem, 4.1vw, 3.625rem);
+    --text-display-lg: clamp(2rem, 3.8vw, 3.375rem);
+    --text-display-md: clamp(1.625rem, 2.7vw, 2.375rem);
+  }
+
+  [lang='en'] body {
     word-break: normal;
     letter-spacing: normal;
   }
@@ -327,10 +245,10 @@
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 400;
-    text-wrap: balance;
   }
 
+  h1,
+  h2,
   h3,
   h4,
   h5,
@@ -346,83 +264,34 @@
     text-wrap: pretty;
   }
 
-  :focus-visible {
-    outline: 3px solid var(--ring);
-    outline-offset: 4px;
+  summary {
+    cursor: pointer;
+    list-style: none;
   }
 
-  [id] {
-    scroll-margin-top: 120px;
-  }
-}
-
-@utility scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-  &::-webkit-scrollbar {
+  summary::-webkit-details-marker {
     display: none;
   }
-}
 
-/* 머리글: 스크롤하면 종이 바탕과 그림자가 생긴다. 높이는 그대로라 아래 내용이 밀리지 않는다. */
-.site-header {
-  background-color: color-mix(in oklab, var(--cream) 90%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-@keyframes header-raise {
-  from {
-    background-color: transparent;
-    backdrop-filter: blur(0);
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
   }
-  to {
-    background-color: color-mix(in oklab, var(--paper) 92%, transparent);
-    backdrop-filter: blur(12px);
-    border-color: var(--border);
-    box-shadow: 0 10px 30px -20px hsl(var(--shadow-color) / 0.35);
-  }
-}
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .site-header {
-      animation: header-raise linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 120px;
-    }
+  [tabindex='-1']:focus-visible {
+    outline: none;
   }
-}
-
-/* 초대 영수증의 위·아래 톱니 가장자리. mask라 레이아웃에 영향이 없다. */
-@utility receipt-edge {
-  -webkit-mask:
-    radial-gradient(circle at 11px 0, #0000 9px, #000 9.5px) top / 22px 51%
-    round no-repeat,
-    radial-gradient(circle at 11px 100%, #0000 9px, #000 9.5px) bottom / 22px
-    51% round no-repeat;
-  mask:
-    radial-gradient(circle at 11px 0, #0000 9px, #000 9.5px) top / 22px 51%
-    round no-repeat,
-    radial-gradient(circle at 11px 100%, #0000 9px, #000 9.5px) bottom / 22px
-    51% round no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
-    /* biome-ignore lint/complexity/noImportantStyles: Accessibility preference must override animation utilities. */
     animation: none !important;
-    /* biome-ignore lint/complexity/noImportantStyles: Accessibility preference must override transition utilities. */
     transition: none !important;
-  }
-}
-
-@layer base {
-  [tabindex="-1"]:focus-visible {
-    outline: none;
   }
 }

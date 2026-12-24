@@ -1,41 +1,29 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig, devices } from '@playwright/test';
 
-const port = process.env.PLAYWRIGHT_PORT ?? "3217";
+const PORT = 3217;
 
+/** `pnpm build:production` 결과를 띄워 검사한다. */
 export default defineConfig({
-  testDir: "./tests/browser",
+  testDir: './tests/browser',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : 4,
-  reporter: "list",
-  use: { baseURL: `http://localhost:${port}`, trace: "retain-on-failure" },
-  projects: [
-    {
-      name: "chromium",
-      use: {
-        ...devices["Desktop Chrome"],
-        ...(process.env.PLAYWRIGHT_CHANNEL
-          ? { channel: process.env.PLAYWRIGHT_CHANNEL }
-          : {}),
-      },
-    },
-  ],
+  reporter: 'list',
+  use: {
+    ...devices['Desktop Chrome'],
+    baseURL: `http://localhost:${PORT}`,
+    trace: 'retain-on-failure',
+  },
   webServer: {
-    command:
-      process.env.PLAYWRIGHT_DEV === "1"
-        ? `pnpm dev --port ${port}`
-        : process.env.PLAYWRIGHT_SKIP_BUILD === "1"
-          ? `pnpm start --port ${port}`
-          : `pnpm build && pnpm start --port ${port}`,
-    url: `http://localhost:${port}/ko`,
+    command: `pnpm start --port ${PORT}`,
+    url: `http://localhost:${PORT}/ko`,
     reuseExistingServer: false,
-    timeout: 120_000,
     env: {
-      VERCEL_ENV: "production",
-      VERCEL: "1",
-      ANALYTICS_PROVIDERS: "ga4,vercel",
-      NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-TEST123",
+      VERCEL_ENV: 'production',
+      VERCEL: '1',
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: 'G-TEST123',
+      NODE_OPTIONS: '--import ./tests/browser/support/mock-invite-api.ts',
     },
   },
 });

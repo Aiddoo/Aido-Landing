@@ -2,27 +2,27 @@
 
 ## 연결 대상
 
-- 정규 웹사이트: https://aido.kr (ko/en 16개 공개 페이지).
-- Search Console: `sc-domain:aido.kr`. `https://aido.kr/sitemap.xml`은 2026-10-04 확인 당시 성공적으로 읽혔고 14개 URL이 발견됐다. 이는 당시 관측값이며 현재 정규 페이지 수 16개와 구분한다.
+- 정규 웹사이트: https://aido.kr (ko/en 공개 페이지 50개).
+- Search Console: `sc-domain:aido.kr`. `https://aido.kr/sitemap.xml`은 2026-10-04 확인 당시 성공적으로 읽혔고 14개 URL이 발견됐다. 이는 당시 관측값이며 현재 정규 페이지 수와 구분한다.
 - GA4: 기존 Aido/Firebase 속성 `519461006` / 계정 `380211368` 안의 웹 스트림 **Aido Landing (aido.kr)** (`16039012294`). 모바일 iOS/Android 스트림과 구분해서 분석한다.
 - 웹 측정 ID: `G-H6J12TDN8E`. 인증 비밀이 아닌 공개 Google 태그 식별자다. Vercel **Production**의 `NEXT_PUBLIC_GA_MEASUREMENT_ID`에만 설정한다.
 - 배포는 Vercel Git 연동으로 진행한다. 로컬·Preview 빌드는 분석 공급자를 렌더링하지 않는다. 프리뷰의 noindex/robots 차단은 유지한다.
 
 ## 이벤트 계약
 
-이벤트 이름·파라미터는 `features/analytics/schemas/analytics.schema.ts`의 `analyticsEventSchema`(Zod `discriminatedUnion`) 한 곳에만 정의하고 타입은 `z.infer`로 유도한다. 보낼 때는 `track(event)` 하나만 쓰며 같은 이름·파라미터가 GA4와 Vercel에 함께 간다. 스키마에 없는 이름·키·값은 버린다.
+이벤트 이름·파라미터는 `features/analytics/domains/analytics.model.ts`의 `analyticsEventSchema`(Zod `discriminatedUnion`) 한 곳에만 정의하고 타입은 `z.infer`로 유도한다. 보낼 때는 `track(event)` 하나만 쓰며 같은 이름·파라미터가 GA4와 Vercel에 함께 간다. 스키마에 없는 이름·키·값은 버린다.
 
 | 이벤트 | 의미 | 파라미터 |
 |---|---|---|
 | `page_view` | 초기 방문과 실제 페이지 이동(코드가 직접 전송) | `page_location`, `page_path`, `page_type`, `site_locale`, `feature_slug` |
 | `download_click` | App Store/Google Play 버튼 클릭 | `store`: `app_store`/`google_play`, `cta_placement`: `hero`/`download`/`invite` |
-| `select_content` | 기능 사용법 카드 선택 | `content_type`: `feature_guide`, `item_id`, `cta_placement`: `home_guides`/`related_guides`/`features_hub` |
+| `select_content` | 기능 사용법 링크 선택 | `content_type`: `feature_guide`, `item_id`, `cta_placement`: `home_guides`/`related_guides`/`features_hub` |
 | `language_switch` | 다른 언어로 전환(같은 언어는 버림) | `target_locale` |
 | `invite_code_copy` | 초대 코드 복사 버튼 | `copy_result`: `copied`/`manual`(코드 값은 보내지 않음) |
 
-GA4에는 이벤트 파라미터에 현재 페이지 파라미터를 더해 보낸다. Server Component 링크는 `analyticsAttributes(event)`로 `data-analytics`에 이벤트 JSON을 싣고, 문서 클릭 리스너가 스키마로 다시 검증해 `track()`을 부른다. 클라이언트 코드는 `track()`을 직접 부른다(예: 초대 코드 복사).
+GA4에는 이벤트 파라미터에 현재 페이지 파라미터를 더해 보낸다. Server Component 링크는 `AnalyticsPolicy.toAttributes(event)`로 `data-analytics`에 이벤트 JSON을 싣고, 문서 클릭 리스너가 스키마로 다시 검증해 `track()`을 부른다. 클라이언트 코드는 `track()`을 직접 부른다(예: 초대 코드 복사).
 
-페이지 종류는 `home`, `features`, `compare`, `feature_guide`, `patch_notes`, `terms`, `privacy`, `account_deletion`, `invite`이다. 초대 링크 `/i/{코드}`와 실제 경로 `/{locale}/invite/{코드}`는 코드와 UTM을 포함한 모든 쿼리를 버리고 `/{locale}/invite`로만 집계한다(`getPublicPath`). 주소에 언어가 있으면 그 언어, 없으면(`/`, `/i/{코드}`) 화면 언어로 집계한다. `feature_slug`는 현재 보고 있는 사용법이며, `select_content.item_id`는 이동할 사용법이다. 사용법 화면의 하단 CTA는 `cta_placement=download`이고 `page_type=feature_guide`로 홈 하단과 구분한다.
+페이지 종류는 `home`, `features`, `compare`, `feature_guide`, `patch_notes`, `terms`, `privacy`, `account_deletion`, `invite`이다. 업데이트 소개(`/patch-notes/1-19-0`)는 `patch_notes`로 센다. 초대 링크 `/i/{코드}`와 실제 경로 `/{locale}/invite/{코드}`는 코드와 UTM을 포함한 모든 쿼리를 버리고 `/{locale}/invite`로만 집계한다(`getPublicPath`). 주소에 언어가 있으면 그 언어, 없으면(`/`, `/i/{코드}`) 화면 언어로 집계한다. `feature_slug`는 현재 보고 있는 사용법이며, `select_content.item_id`는 이동할 사용법이다. 사용법 화면의 하단 CTA는 `cta_placement=download`이고 `page_type=feature_guide`로 홈 하단과 구분한다.
 
 `download_click`은 웹사이트의 주요 이벤트로 등록하며 주요 이벤트 수는 세션당 1회 집계한다. 원시 이벤트 수는 모든 클릭을 포함한다. 기본 금액은 지정하지 않는다. **실제 설치·가입·구매가 아니다.** 실제 설치는 기존 앱의 `first_open`, 가입·구매는 앱에서 확인한다. iOS/Android 스토어 경계를 넘는 동일 사용자 연결이나 광고 설치 귀속은 이 구현에서 보장하지 않는다. URL 쿼리나 사용자 ID로 임의 연결하지 않는다.
 
@@ -63,7 +63,7 @@ Google AI Overviews/AI Mode의 노출·클릭은 Search Console의 웹 검색 �
 
 ## 공급자와 키 관리
 
-환경변수는 `features/analytics/config/analytics-config.server.ts` 한 곳에서 읽고 Zod로 검증합니다. 공용 스키마는 공식 `zod/mini`의 strictObject/discriminatedUnion과 z.infer를 사용합니다. Production에서 잘못된 ID/공급자/SDK 설정은 빌드를 실패시킵니다. ID가 비어 있으면 GA만 제외합니다(이때 동의 카드·쿠키 설정도 없음). Preview와 로컬은 설정을 전달하지 않습니다.
+환경변수는 `features/analytics/apis/analytics-config.server.ts` 한 곳에서 읽고 Zod로 검증합니다. 공용 스키마는 공식 `zod/mini`의 strictObject/discriminatedUnion과 z.infer를 사용합니다. Production에서 잘못된 ID/공급자/SDK 설정은 빌드를 실패시킵니다. ID가 비어 있으면 GA만 제외합니다(이때 동의 카드·쿠키 설정도 없음). Preview와 로컬은 설정을 전달하지 않습니다.
 
 | 키 | 범위/기본값 | 역할 |
 |---|---|---|
@@ -77,16 +77,17 @@ Google AI Overviews/AI Mode의 노출·클릭은 Search Console의 웹 검색 �
 
 | 파일 | 역할 |
 |---|---|
-| `schemas/analytics.schema.ts` | 이벤트·페이지·동의 레코드·설정 Zod 스키마와 타입 |
-| `runtime/analytics-tracker.ts` | `track()`, `trackPageView()`, GA 시작·동의 갱신, Vercel 주입 |
-| `runtime/google-consent.ts` | Consent Mode 기본값과 동의 → `analytics_storage` 변환(순수) |
-| `runtime/create-consent-store.ts` | localStorage 동의 저장·만료·DNT/GPC 우선 |
-| `utils/sanitize-analytics-page.ts` | 공개 경로 정규화, referrer origin, Vercel `beforeSend` |
-| `browser/*` | gtag 대기열·쿠키 삭제, storage/DNT/GPC, 클릭 위임, 쿠키 설정 열기 이벤트 |
+| `domains/analytics.model.ts` | 이벤트·페이지·설정 스키마와 `AnalyticsPolicy`(공개 경로 정규화, referrer origin, `data-analytics` 변환) |
+| `domains/consent.model.ts` | 동의 기록 스키마와 `ConsentPolicy`(유효 기간, Consent Mode 값) |
+| `apis/analytics-tracker.ts` | `track()`, `trackPageView()`, GA 시작·동의 갱신, Vercel 주입 |
+| `apis/google-tag.ts` | gtag 대기열과 쿠키 삭제 |
+| `apis/consent-store.ts` | localStorage 동의 저장·만료·DNT/GPC 우선 |
+| `apis/vercel-before-send.ts` | Vercel로 나가는 URL 정리 |
+| `apis/analytics-config.server.ts` | 서버 전용 환경변수 읽기 |
 | `hooks/use-analytics-runtime.ts` | 라우트 변경마다 페이지뷰, 동의 구독, 클릭 리스너 |
 | `components/*` | `AnalyticsProvider`(gtag.js 로드), 동의 카드, 쿠키 설정 버튼 |
 
-새 이벤트는 스키마에 한 항목을 더하고 `track()`이나 `analyticsAttributes()`로 보냅니다. 새 공급자는 `analytics-tracker.ts`의 `track`/`trackPageView`에 전송을 더하고 설정 스키마·서버 등록에 추가합니다.
+새 이벤트는 스키마에 한 항목을 더하고 `track()`이나 `AnalyticsPolicy.toAttributes()`로 보냅니다. 새 공급자는 `analytics-tracker.ts`의 `track`/`trackPageView`에 전송을 더하고 설정 스키마·서버 등록에 추가합니다.
 
 ## 동의를 거절한 방문자를 어떻게 분석하나
 
@@ -96,10 +97,10 @@ Google AI Overviews/AI Mode의 노출·클릭은 Search Console의 웹 검색 �
 
 ## 검증
 
-분석 코드 변경은 Vitest 계약 검사인 `pnpm analytics:check`(이벤트 스키마, 동의 전이·DNT/GPC, 경로 정규화·Vercel beforeSend)와 lint/typecheck로 확인한다. 라우팅·HTML·메타데이터까지 바꿨다면 빌드 후 `pnpm seo:check`를 사용한다. 전체 CI·배포 절차는 [기여 안내](contributing.md)에 있다.
+분석 코드 변경은 `pnpm test src/features/analytics`(이벤트 스키마, 동의 전이·DNT/GPC, 경로 정규화·Vercel beforeSend)와 lint/typecheck로 확인한다. 전체 검사·배포 절차는 [기여 안내](contributing.md)에 있다.
 
 `pnpm test:browser`는 로컬 테스트 ID와 모의 Google/Vercel 스크립트만 사용하며 운영 수집 요청을 보내지 않습니다. 브라우저에서는 dataLayer 첫 명령이 denied 기본값인지, 저장된 수락의 update가 config보다 앞서는지, 거부·DNT/GPC 뒤 update가 없는지, `/i/{코드}`의 GA·Vercel URL에 코드가 없는지, 이동마다 페이지뷰 1개와 클릭 이벤트가 두 공급자에 가는지 확인한다. GA4 DebugView로 처음 `page_view` 1개, 기능 카드 `select_content` 후 페이지뷰 1개, 언어 전환·스토어 클릭과 파라미터를 확인한다. 검증 방문에는 `?analytics_debug=1`을 붙일 수 있고 이 파라미터는 전송 URL에서 제거된다. DebugView 검증도 테스트 트래픽이므로 운영 보고서에서 감안한다.
 
-Search Console 색인 요청은 크롤링 대기열 등록이며 색인 완료를 의미하지 않는다. 새 사용법 URL 6개는 사이트맵과 내부 링크로 연결돼 있고, 개별 요청 결과는 배포 기록에 남긴다. 이미 canonical 대체 페이지인 주소·정상 리디렉션·폐기 URL은 무조건 오류로 취급하거나 홈으로 리디렉트하지 않는다.
+Search Console 색인 요청은 크롤링 대기열 등록이며 색인 완료를 의미하지 않는다. 이미 canonical 대체 페이지인 주소·정상 리디렉션·폐기 URL은 무조건 오류로 취급하거나 홈으로 리디렉트하지 않는다.
 
 공식 근거: [GA4 pageviews](https://developers.google.com/analytics/devguides/collection/ga4/views), [SPA 측정](https://developers.google.com/analytics/devguides/collection/ga4/single-page-applications), [Consent Mode](https://developers.google.com/tag-platform/security/guides/consent), [Google AI 검색](https://developers.google.com/search/docs/appearance/ai-features), [Vercel 데이터 정리](https://vercel.com/docs/analytics/redacting-sensitive-data).

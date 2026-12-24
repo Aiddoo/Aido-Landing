@@ -1,32 +1,30 @@
-"use client";
-import { X } from "lucide-react";
-import Link from "next/link";
-import { type ComponentProps, useId } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { HStack } from "@/components/ui/layout";
-import type { Locale } from "@/i18n/config";
-import type { MessageCatalog } from "@/i18n/messages";
-import { localizedPath } from "@/lib/public-routes";
-import type { ConsentChoice } from "../schemas/analytics.schema";
+'use client';
 
-type AnalyticsConsentCardProps = Omit<
-  ComponentProps<typeof Card>,
-  "children" | "title"
+import { X } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useId, useRef } from 'react';
+
+import { SketchCard, type SketchCardProps } from '@/components/sketch/sketch-card';
+import { Button } from '@/components/ui/button';
+import { HStack, VStack } from '@/components/ui/layout';
+import type { Locale } from '@/i18n/config';
+import type { MessageCatalog } from '@/i18n/messages';
+import { localizedPath } from '@/lib/public-routes';
+import { cn } from '@/lib/utils';
+
+import type { ConsentChoice } from '../domains/consent.model';
+
+export type AnalyticsConsentCardProps = Omit<
+  SketchCardProps,
+  'children' | 'tone' | 'render' | 'ref' | 'onKeyDown'
 > & {
   locale: Locale;
-  labels: MessageCatalog["analyticsConsent"];
+  labels: MessageCatalog['analyticsConsent'];
   privacyOptOut: boolean;
   storageError: boolean;
   onChoose: (choice: ConsentChoice) => void;
-  onClose?: () => void;
+  /** 설정으로 직접 연 카드에만 준다. 첫 방문 카드는 고르기 전까지 닫지 않는다. */
+  onClose: (() => void) | undefined;
 };
 
 export function AnalyticsConsentCard({
@@ -36,73 +34,80 @@ export function AnalyticsConsentCard({
   storageError,
   onChoose,
   onClose,
+  className,
   ...props
 }: AnalyticsConsentCardProps) {
   const titleId = useId();
   const descriptionId = useId();
-  const status = storageError
-    ? labels.storageError
-    : privacyOptOut
-      ? labels.privacySignal
-      : "";
+  const card = useRef<HTMLDivElement>(null);
+  const isClosable = onClose !== undefined;
+
+  useEffect(() => {
+    if (isClosable) card.current?.focus();
+  }, [isClosable]);
+
   return (
-    <Card
+    <SketchCard
+      ref={card}
       role="region"
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
       tabIndex={-1}
-      size="sm"
-      variant="elevated"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') onClose?.();
+      }}
+      className={cn('bg-popover p-4 shadow-popover', className)}
       {...props}
     >
-      <CardHeader>
-        <CardTitle id={titleId} className="font-sans text-caption font-bold">
+      <VStack gap={2}>
+        <h2 id={titleId} className="font-sans text-label font-bold">
           {labels.title}
-        </CardTitle>
-        <CardDescription id={descriptionId} className="text-micro">
-          {labels.description}{" "}
+        </h2>
+        <p id={descriptionId} className="pr-8 text-micro text-muted-foreground">
+          {labels.description}{' '}
           <Link
-            href={localizedPath(locale, "/privacy")}
+            href={localizedPath(locale, '/privacy')}
+            prefetch={false}
             className="font-semibold text-brand-deep underline underline-offset-2"
           >
             {labels.privacy}
           </Link>
-        </CardDescription>
-        {onClose && (
-          <CardAction>
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              aria-label={labels.close}
-              onClick={onClose}
-            >
-              <X aria-hidden="true" />
-            </Button>
-          </CardAction>
-        )}
-      </CardHeader>
-      <CardContent>
-        <p role="status" className="text-micro text-gray-8 empty:hidden">
-          {status}
         </p>
-        <HStack gap={2} className="mt-1">
+        <p role="status" className="text-micro text-muted-foreground empty:hidden">
+          {storageError && labels.storageError}
+          {!storageError && privacyOptOut && labels.privacySignal}
+        </p>
+        <HStack gap={2}>
           <Button
             variant="outline"
-            className="h-10 flex-1"
-            onClick={() => onChoose("rejected")}
+            size="sm"
+            className="flex-1"
+            onClick={() => onChoose('rejected')}
           >
             {labels.reject}
           </Button>
           <Button
             variant="outline"
-            className="h-10 flex-1"
+            size="sm"
+            className="flex-1"
             disabled={privacyOptOut}
-            onClick={() => onChoose("accepted")}
+            onClick={() => onChoose('accepted')}
           >
             {labels.accept}
           </Button>
         </HStack>
-      </CardContent>
-    </Card>
+      </VStack>
+      {isClosable && (
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={labels.close}
+          onClick={onClose}
+          className="absolute top-1.5 right-1.5 z-3"
+        >
+          <X aria-hidden="true" />
+        </Button>
+      )}
+    </SketchCard>
   );
 }

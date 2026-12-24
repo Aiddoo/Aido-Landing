@@ -1,95 +1,55 @@
-"use client";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { StoreButtons } from "@/components/marketing/store-buttons";
-import type { MessageCatalog } from "@/i18n/messages";
-import { usableInviteCode } from "../models/invite-preview";
-import {
-  getInvitePreviewQueryOptions,
-  inviteQueryKeys,
-} from "../queries/invite-queries";
-import type { InviteCode } from "../schemas/invite.schema";
-import {
-  APP_STORE_INVITE_URL,
-  buildPlayStoreInviteUrl,
-} from "../utils/invite-store-links";
-import { InviteQueryBoundary } from "./invite-query-boundary";
+'use client';
 
-type Content = MessageCatalog["storeButtons"];
+import { useSuspenseQuery } from '@tanstack/react-query';
 
-// 두 스토어 모두 초대 전용 페이지로 보내고, Google Play 링크에는 Install Referrer로 초대 코드를 싣는다. 쓸 수 없는 코드는 싣지 않는다.
-export function InviteStoreLinks({
-  content,
-  code,
-}: {
-  content: Content;
+import { StoreButtons } from '@/components/marketing/store-buttons';
+import type { MessageCatalog } from '@/i18n/messages';
+
+import { APP_STORE_INVITE_URL, type InviteCode, InvitePolicy } from '../domains/invite.model';
+import { getInvitePreviewQueryOptions, inviteQueryKeys } from '../queries/invite-queries';
+import { InviteQueryBoundary } from './invite-query-boundary';
+
+export interface InviteStoreLinksProps {
+  content: MessageCatalog['storeButtons'];
   code: InviteCode | null;
-}) {
-  if (code == null) return <InviteStoreLinks.Error content={content} />;
+}
+
+/**
+ * 두 스토어의 초대 전용 페이지로 보낸다. Google Play 링크는 Install Referrer로 초대 코드를 실어
+ * 앱이 가입 화면을 채우고, 쓸 수 없는 코드는 싣지 않는다.
+ */
+export function InviteStoreLinks({ content, code }: InviteStoreLinksProps) {
+  if (code === null) return <InviteStoreButtons content={content} code={null} />;
   return (
     <InviteQueryBoundary
       queryKey={inviteQueryKeys.preview(code)}
-      pendingFallback={
-        <InviteStoreLinks.Loading content={content} code={code} />
-      }
-      rejectedFallback={() => <InviteStoreLinks.Error content={content} />}
+      pendingFallback={<InviteStoreButtons content={content} code={code} />}
+      rejectedFallback={() => <InviteStoreButtons content={content} code={null} />}
     >
       <InviteStoreLinks.Contents content={content} code={code} />
     </InviteQueryBoundary>
   );
 }
 
-function InviteStoreLinksContents({
+InviteStoreLinks.Contents = function Contents({
   content,
   code,
 }: {
-  content: Content;
+  content: InviteStoreLinksProps['content'];
   code: InviteCode;
 }) {
-  const { data: preview } = useSuspenseQuery(
-    getInvitePreviewQueryOptions(code),
-  );
-  return (
-    <InviteStoreButtons
-      content={content}
-      code={usableInviteCode(code, preview)}
-    />
-  );
-}
+  const { data: preview } = useSuspenseQuery(getInvitePreviewQueryOptions(code));
+  return <InviteStoreButtons content={content} code={InvitePolicy.shareableCode(preview, code)} />;
+};
 
-// 미리보기를 기다리는 동안에도 주소의 코드를 referrer로 싣는다.
-function InviteStoreLinksLoading({
-  content,
-  code,
-}: {
-  content: Content;
-  code: InviteCode;
-}) {
-  return <InviteStoreButtons content={content} code={code} />;
-}
-
-// 코드를 확인하지 못했으므로 referrer를 싣지 않는다.
-function InviteStoreLinksError({ content }: { content: Content }) {
-  return <InviteStoreButtons content={content} code={null} />;
-}
-
-InviteStoreLinks.Contents = InviteStoreLinksContents;
-InviteStoreLinks.Loading = InviteStoreLinksLoading;
-InviteStoreLinks.Error = InviteStoreLinksError;
-
-function InviteStoreButtons({
-  content,
-  code,
-}: {
-  content: Content;
-  code: InviteCode | null;
-}) {
+function InviteStoreButtons({ content, code }: InviteStoreLinksProps) {
   return (
     <StoreButtons
       content={content}
       placement="invite"
-      className="max-w-none min-[400px]:grid-cols-1"
+      justify="center"
       appStoreUrl={APP_STORE_INVITE_URL}
-      playStoreUrl={buildPlayStoreInviteUrl(code)}
+      playStoreUrl={InvitePolicy.playStoreUrl(code)}
     />
   );
 }

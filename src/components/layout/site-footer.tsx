@@ -1,140 +1,108 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { BrandLogo } from "@/components/marketing/brand-logo";
-import { BrandMotif } from "@/components/marketing/brand-motif";
-import { SocialLinks } from "@/components/marketing/social-links";
-import { StoreButtons } from "@/components/marketing/store-buttons";
-import {
-  Grid,
-  HStack,
-  ReadableContent,
-  Stack,
-  VStack,
-} from "@/components/ui/layout";
-import { AnalyticsSettingsButton } from "@/features/analytics/components/analytics-settings-button";
-import { getAnalyticsConfig } from "@/features/analytics/config/analytics-config.server";
-import type { Locale } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
-import { localizedPath } from "@/lib/public-routes";
+import Link from 'next/link';
+import type { ComponentProps, ReactNode } from 'react';
 
-const linkClass =
-  "inline-flex min-h-11 items-center gap-1 text-caption font-medium text-gray-9 transition-colors hover:text-brand-deep";
+import { Grid, HStack, ReadableContent, VStack } from '@/components/ui/layout';
+import { getAnalyticsConfig } from '@/features/analytics/apis/analytics-config.server';
+import { AnalyticsSettingsButton } from '@/features/analytics/components/analytics-settings-button';
+import type { Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
+import { localizedPath } from '@/lib/public-routes';
+import { INSTAGRAM_URL, LINK_HUB_URL, YOUTUBE_URL } from '@/lib/seo';
 
-export function SiteFooter({ locale }: { locale: Locale }) {
-  const messages = getMessages(locale);
-  const { footer, nav } = messages;
-  const hasCookieConsent = getAnalyticsConfig().providers.some(
-    (provider) => provider.id === "ga4",
-  );
+const linkClass = 'inline-flex min-h-10 items-center text-label underline-offset-4 hover:underline';
+
+export interface SiteFooterProps {
+  locale: Locale;
+  /** 링크 위에 놓는 내려받기 안내. 초대 화면은 코드가 담긴 자기 스토어 버튼이 있어 비운다. */
+  children?: ReactNode;
+}
+
+export function SiteFooter({ locale, children }: SiteFooterProps) {
+  const { analyticsConsent, footer, nav } = getMessages(locale);
+  const hasCookieConsent = getAnalyticsConfig().providers.some((provider) => provider.id === 'ga4');
   return (
     <footer
       lang={locale}
       data-slot="site-footer"
-      className="mt-section-sm rounded-t-4xl bg-paper pt-14 pb-10 shadow-[0_-1px_0_var(--border)]"
+      className="torn-top mt-[calc(var(--spacing-section)+1.75rem)] bg-footer crayon-texture"
     >
-      <ReadableContent render={<VStack gap={12} />}>
-        <Stack direction="column-to-row" gap={10} justify="between">
-          <VStack gap={4} className="max-w-xs">
-            <BrandLogo locale={locale} />
-            <p className="font-hand text-hand text-gray-8">{footer.tagline}</p>
-            <HStack gap={2} aria-hidden="true" className="text-bone">
-              <BrandMotif motif="paw" className="size-4" />
-              <BrandMotif motif="paw" className="size-4 translate-y-1" />
-              <BrandMotif motif="paw" className="size-4" />
-            </HStack>
-          </VStack>
-          <Grid
-            gap={8}
-            className="flex-1 grid-cols-2 md:max-w-2xl md:grid-cols-3"
-          >
-            <FooterColumn title={footer.serviceTitle}>
+      <ReadableContent render={<VStack gap={10} />} className="pt-12 pb-9 sm:pt-15">
+        {children}
+        <Grid className="relative grid-cols-2 gap-8 pt-8 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:rounded-full before:bg-current before:opacity-70 md:grid-cols-3">
+          <FooterNav aria-label={footer.serviceTitle}>
+            <li>
+              <Link href={localizedPath(locale, '/features')} className={linkClass}>
+                {nav.features}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath(locale, '/features/friend-invite')} className={linkClass}>
+                {nav.invite}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath(locale, '/compare')} className={linkClass}>
+                {nav.compare}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath(locale, '/patch-notes')} className={linkClass}>
+                {nav.patchNotes}
+              </Link>
+            </li>
+          </FooterNav>
+          <FooterNav aria-label={footer.policyTitle}>
+            <li>
+              <Link href={localizedPath(locale, '/terms')} className={linkClass}>
+                {footer.termsLabel}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath(locale, '/privacy')} className={linkClass}>
+                {footer.privacyLabel}
+              </Link>
+            </li>
+            <li>
+              <Link href={localizedPath(locale, '/account-deletion')} className={linkClass}>
+                {footer.accountDeletionLabel}
+              </Link>
+            </li>
+            {hasCookieConsent && (
               <li>
-                <Link
-                  href={localizedPath(locale, "/features")}
-                  className={linkClass}
+                <AnalyticsSettingsButton
+                  variant="link"
+                  size="inline"
+                  className="min-h-10 font-normal"
                 >
-                  {nav.features}
-                </Link>
+                  {analyticsConsent.settings}
+                </AnalyticsSettingsButton>
               </li>
-              <li>
-                <Link
-                  href={localizedPath(locale, "/compare")}
-                  className={linkClass}
-                >
-                  {nav.compare}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={localizedPath(locale, "/features/friend-invite")}
-                  className={linkClass}
-                >
-                  {nav.invite}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={localizedPath(locale, "/patch-notes")}
-                  className={linkClass}
-                >
-                  {nav.patchNotes}
-                </Link>
-              </li>
-            </FooterColumn>
-            <FooterColumn title={footer.policyTitle}>
-              <li>
-                <Link
-                  href={localizedPath(locale, "/terms")}
-                  className={linkClass}
-                >
-                  {footer.termsLabel}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={localizedPath(locale, "/privacy")}
-                  className={linkClass}
-                >
-                  {footer.privacyLabel}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={localizedPath(locale, "/account-deletion")}
-                  className={linkClass}
-                >
-                  {footer.accountDeletionLabel}
-                </Link>
-              </li>
-              {hasCookieConsent && (
-                <li>
-                  <AnalyticsSettingsButton
-                    variant="link"
-                    className={`${linkClass} h-auto rounded-none px-0 font-medium no-underline`}
-                  >
-                    {messages.analyticsConsent.settings}
-                  </AnalyticsSettingsButton>
-                </li>
-              )}
-              <li>
-                <a href={`mailto:${footer.inquiryValue}`} className={linkClass}>
-                  {footer.inquiryLabel}
-                </a>
-              </li>
-            </FooterColumn>
-            <VStack render={<nav aria-label={footer.linkHubTitle} />} gap={2}>
-              <p className="text-caption font-bold text-ink">
-                {footer.linkHubTitle}
-              </p>
-              <SocialLinks locale={locale} />
-            </VStack>
-          </Grid>
-        </Stack>
-        <StoreButtons content={messages.storeButtons} placement="download" />
-        <VStack
-          gap={3}
-          className="border-t pt-8 text-micro text-muted-foreground"
-        >
+            )}
+            <li>
+              <a href={`mailto:${footer.inquiryValue}`} className={linkClass}>
+                {footer.inquiryLabel}
+              </a>
+            </li>
+          </FooterNav>
+          <FooterNav aria-label={footer.linkHubTitle}>
+            <li>
+              <ExternalLink href={YOUTUBE_URL} newTabLabel={footer.externalLinkLabel}>
+                {footer.youtubeLabel}
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={INSTAGRAM_URL} newTabLabel={footer.externalLinkLabel}>
+                {footer.instagramLabel}
+              </ExternalLink>
+            </li>
+            <li>
+              <ExternalLink href={LINK_HUB_URL} newTabLabel={footer.externalLinkLabel}>
+                {footer.linkHubLabel}
+              </ExternalLink>
+            </li>
+          </FooterNav>
+        </Grid>
+        <VStack gap={2} className="text-micro">
           <HStack
             render={<address aria-label={footer.businessLabel} />}
             wrap="wrap"
@@ -156,13 +124,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               {footer.hostingLabel} {footer.hostingValue}
             </span>
             <span>
-              {footer.inquiryLabel}{" "}
-              <a
-                href={`mailto:${footer.inquiryValue}`}
-                className="underline underline-offset-2 hover:text-brand-deep"
-              >
-                {footer.inquiryValue}
-              </a>
+              {footer.inquiryLabel} {footer.inquiryValue}
             </span>
           </HStack>
           <p>{footer.copyright}</p>
@@ -172,17 +134,26 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   );
 }
 
-function FooterColumn({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+function FooterNav({ children, ...props }: ComponentProps<'nav'> & { 'aria-label': string }) {
   return (
-    <VStack render={<nav aria-label={title} />} gap={2}>
-      <p className="text-caption font-bold text-ink">{title}</p>
-      <VStack render={<ul />}>{children}</VStack>
-    </VStack>
+    <nav {...props}>
+      <p aria-hidden="true" className="mb-1 font-bold">
+        {props['aria-label']}
+      </p>
+      <ul>{children}</ul>
+    </nav>
+  );
+}
+
+function ExternalLink({
+  newTabLabel,
+  children,
+  ...props
+}: ComponentProps<'a'> & { newTabLabel: string }) {
+  return (
+    <a target="_blank" rel="noopener noreferrer" className={linkClass} {...props}>
+      {children}
+      <span className="sr-only">({newTabLabel})</span>
+    </a>
   );
 }

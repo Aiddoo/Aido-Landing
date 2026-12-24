@@ -1,17 +1,16 @@
-import type { Metadata } from "next";
-import { InvitePage } from "@/features/invite/pages/invite-page";
-import { buildInviteMetadata } from "@/features/invite/utils/invite-metadata";
-import { resolveLocale } from "@/i18n/resolve-locale";
+import type { Metadata } from 'next';
 
-type Props = PageProps<"/[locale]/invite">;
+import { buildInviteMetadata } from '@/features/invite/pages/invite-metadata';
+import { InvitePage } from '@/features/invite/pages/invite-page';
+import { resolveLocale } from '@/i18n/resolve-locale';
 
-// 코드 없는 초대 주소. proxy는 형식이 틀린 /i/{코드}도 이 정적 페이지로 rewrite한다.
-// 조회할 코드가 없으므로 서버 HTML이 바로 "잘못된 링크" 상태다.
+type Props = PageProps<'/[locale]/invite'>;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildInviteMetadata(resolveLocale((await params).locale));
 }
 
+/** 코드가 없거나 형식이 틀린 초대 링크. proxy가 잘못된 `/i/{코드}`를 이곳으로 보낸다. */
 export default async function Page({ params }: Props) {
-  const locale = resolveLocale((await params).locale);
-  return <InvitePage locale={locale} code={null} />;
+  return <InvitePage locale={resolveLocale((await params).locale)} code={null} />;
 }

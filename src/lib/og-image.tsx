@@ -1,181 +1,209 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
-import { ImageResponse } from "next/og";
-import sharp from "sharp";
-import type { Locale } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 
-// 카카오톡·X가 2:1로 잘라도 글자가 남도록 위아래 여백(56px)을 둔다. 크롤러 호환 때문에 PNG로 낸다.
+import { ImageResponse } from 'next/og';
+import type { CSSProperties } from 'react';
+import sharp from 'sharp';
+
+import type { Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
+
+import { balanceLines, type CharacterWidths, measureText } from './balance-lines';
+import { brandNames } from './seo';
+
 export const ogImageSize = { width: 1200, height: 630 };
-export const ogImageContentType = "image/png";
+export const ogImageContentType = 'image/png';
+
+const asset = (path: string) => join(process.cwd(), path);
+const toDataUri = (type: string, data: Buffer) => `data:${type};base64,${data.toString('base64')}`;
 
 // ImageResponse는 woff2를 읽지 못한다(docs/rendering-seo.md).
-const fontDir = join(process.cwd(), "assets/og-fonts");
-const [jua, wantedSans, logo] = await Promise.all([
-  readFile(join(fontDir, "Jua-Regular.woff")),
-  readFile(join(fontDir, "WantedSans-SemiBold.woff")),
-  readFile(join(process.cwd(), "public/logo.png"), "base64"),
+const [aidoHand, wantedSans, logo, back, front, phone] = await Promise.all([
+  readFile(asset('assets/og/AidoHand-Bold.woff')),
+  readFile(asset('assets/og/WantedSans-SemiBold.woff')),
+  readFile(asset('public/logo.png')).then((data) => toDataUri('image/png', data)),
+  readFile(asset('assets/og/back.png')).then((data) => toDataUri('image/png', data)),
+  readFile(asset('assets/og/front.png')).then((data) => toDataUri('image/png', data)),
+  readFile(asset('assets/og/phone.svg')).then((data) => toDataUri('image/svg+xml', data)),
 ]);
 
-const colors = {
-  cream: "#fff8f2",
-  brand: "#ff6b43",
-  brandDeep: "#c2410c",
-  brandSoft: "#ffe9df",
-  ink: "#222222",
-  gray: "#5b5149",
-};
+// globals.css의 라이트 모드 색
+const ink = '#2f2740';
+const muted = '#5a516e';
+const skies = {
+  blue: '#bfe2ff',
+  yellow: '#ffdf85',
+  pink: '#ffd0c0',
+  purple: '#d3c5ff',
+  mint: '#d9f3e5',
+} as const;
 
-const plain = (text: string) => text.replaceAll(" ", " ");
+const CARD_WIDTH = 528;
+const MAX_TITLE_SIZE = 76;
+const WRAPPED_TITLE_SIZE = 50;
+const DESCRIPTION_SIZE = 25;
+const displayWidths: CharacterWidths = { hangul: 0.8, other: 0.5 };
+const bodyWidths: CharacterWidths = { hangul: 0.88, other: 0.51 };
+const PHONE = { width: 272, height: 580, inset: 7 };
 
+export interface OgImageContent {
+  locale: Locale;
+  sky?: keyof typeof skies;
+  /** `\n`은 줄바꿈이다. */
+  title: string;
+  description: string;
+  /** public 아래의 앱 화면 */
+  screenSrc: string;
+  /** 기본 그림을 이 폭에 맞춰 키우고, 비율이 다르면 위아래를 똑같이 잘라 낸다. */
+  size?: { width: number; height: number };
+}
+
+/**
+ * 카카오톡·X는 2:1로, Instagram과 일부 메신저는 가운데 정사각형으로 자른다.
+ * 어디서나 읽히도록 글은 가운데 630px 카드에만 쓰고 바깥에는 그림만 둔다.
+ */
 export async function renderOgImage({
   locale,
-  kicker,
+  sky = 'blue',
   title,
   description,
   screenSrc,
-}: {
-  locale: Locale;
-  kicker: string;
-  title: string;
-  description: string;
-  /** 제목의 \n은 줄바꿈이다. */
-  screenSrc: string;
-}) {
-  const messages = getMessages(locale);
-  // resvg가 WebP를 그리지 못해 PNG로 바꿔 넣는다.
-  const screen = await sharp(join(process.cwd(), "public", screenSrc))
-    .resize({ width: 552 })
-    .png()
-    .toBuffer();
-  const titleSize = plain(title).length > 24 ? 52 : 62;
+  size = ogImageSize,
+}: OgImageContent) {
+  const { meta } = getMessages(locale);
+  const heading = layoutTitle(title);
+  const layer = { position: 'absolute', left: 0, top: 0, ...ogImageSize } as const;
   return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        position: "relative",
-        overflow: "hidden",
-        background: colors.cream,
-        fontFamily: "Wanted Sans",
-        color: colors.ink,
-      }}
-    >
+    <div style={{ display: 'flex', width: '100%', height: '100%', overflow: 'hidden' }}>
       <div
         style={{
-          position: "absolute",
-          right: -140,
-          top: -120,
-          width: 680,
-          height: 680,
-          borderRadius: 9999,
-          background: colors.brandSoft,
-        }}
-      />
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          width: 700,
-          padding: "56px 0 56px 72px",
+          ...layer,
+          left: (size.width - ogImageSize.width) / 2,
+          top: (size.height - ogImageSize.height) / 2,
+          transform: `scale(${size.width / ogImageSize.width})`,
+          display: 'flex',
+          background: skies[sky],
+          color: ink,
+          fontFamily: 'Wanted Sans',
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          {/* biome-ignore lint/performance/noImgElement: ImageResponse(Satori)는 next/image가 아닌 img만 그린다. */}
-          <img
-            src={`data:image/png;base64,${logo}`}
-            width={56}
-            height={56}
-            alt=""
-            style={{ borderRadius: 14 }}
-          />
-          <span style={{ fontFamily: "Jua", fontSize: 34 }}>
-            {locale === "ko" ? "아이두" : "Aido"}
-          </span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-          <span
-            style={{
-              fontFamily: "Jua",
-              fontSize: 30,
-              color: colors.brandDeep,
-            }}
-          >
-            {plain(kicker)}
-          </span>
-          <span
-            style={{
-              fontFamily: "Jua",
-              fontSize: titleSize,
-              lineHeight: 1.2,
-              wordBreak: "keep-all",
-              whiteSpace: "pre-line",
-            }}
-          >
-            {plain(title)}
-          </span>
-          <span
-            style={{
-              fontSize: 25,
-              lineHeight: 1.5,
-              color: colors.gray,
-              wordBreak: "keep-all",
-              lineClamp: 2,
-            }}
-          >
-            {plain(description)}
-          </span>
-        </div>
-        <div style={{ display: "flex" }}>
-          <span
-            style={{
-              display: "flex",
-              padding: "10px 22px",
-              borderRadius: 9999,
-              background: colors.ink,
-              color: colors.cream,
-              fontSize: 22,
-            }}
-          >
-            {plain(messages.meta.ogBadge)}
-          </span>
-        </div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          right: 96,
-          top: 64,
-          display: "flex",
-          padding: 12,
-          borderRadius: 52,
-          background: colors.ink,
-          transform: "rotate(4deg)",
-          boxShadow: "0 24px 60px rgba(120, 60, 30, 0.25)",
-        }}
-      >
-        {/* biome-ignore lint/performance/noImgElement: ImageResponse(Satori)는 next/image가 아닌 img만 그린다. */}
-        <img
-          src={`data:image/png;base64,${screen.toString("base64")}`}
-          width={276}
-          height={600}
-          alt=""
+        <img src={back} alt="" style={layer} />
+        <Phone screen={await readScreen(screenSrc)} />
+        <img src={front} alt="" style={layer} />
+        <div
           style={{
-            borderRadius: 42,
-            objectFit: "cover",
-            objectPosition: "top",
+            ...layer,
+            left: 336,
+            top: 88,
+            width: CARD_WIDTH,
+            height: 456,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 18,
+            textAlign: 'center',
           }}
-        />
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <img src={logo} width={56} height={56} alt="" style={{ borderRadius: 15 }} />
+            <span style={{ fontFamily: 'Aido Hand', fontSize: 36 }}>{brandNames[locale]}</span>
+          </div>
+          <Lines
+            lines={heading.lines}
+            style={{ fontFamily: 'Aido Hand', fontSize: heading.fontSize, lineHeight: 1.16 }}
+          />
+          <Lines
+            lines={balanceLines(description, CARD_WIDTH / DESCRIPTION_SIZE, bodyWidths)}
+            style={{ fontSize: DESCRIPTION_SIZE, lineHeight: 1.45, color: muted }}
+          />
+          <span style={{ fontSize: 22 }}>{plain(meta.ogBadge)}</span>
+        </div>
       </div>
     </div>,
     {
-      ...ogImageSize,
+      ...size,
       fonts: [
-        { name: "Jua", data: jua, style: "normal", weight: 400 },
-        { name: "Wanted Sans", data: wantedSans, style: "normal", weight: 600 },
+        { name: 'Aido Hand', data: aidoHand, style: 'normal', weight: 700 },
+        { name: 'Wanted Sans', data: wantedSans, style: 'normal', weight: 600 },
       ],
     },
   );
+}
+
+function Lines({ lines, style }: { lines: string[]; style: CSSProperties }) {
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', ...style }}>
+      {lines.map((line) => (
+        <span key={line} style={{ whiteSpace: 'nowrap' }}>
+          {plain(line)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Phone({ screen }: { screen: string }) {
+  const { width, height, inset } = PHONE;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 62,
+        top: 148,
+        width,
+        height,
+        display: 'flex',
+        transform: 'rotate(-6deg)',
+      }}
+    >
+      <img
+        src={screen}
+        alt=""
+        width={width - inset * 2}
+        height={height - inset * 2}
+        style={{ position: 'absolute', left: inset, top: inset, borderRadius: 40 }}
+      />
+      <img
+        src={phone}
+        alt=""
+        width={width}
+        height={height}
+        style={{ position: 'absolute', left: 0, top: 0 }}
+      />
+    </div>
+  );
+}
+
+/** resvg가 WebP를 그리지 못해 PNG로 바꾼다. */
+async function readScreen(src: string) {
+  const png = await sharp(asset(join('public', src)))
+    .resize({
+      width: PHONE.width - PHONE.inset * 2,
+      height: PHONE.height - PHONE.inset * 2,
+      position: 'top',
+    })
+    .png()
+    .toBuffer();
+  return toDataUri('image/png', png);
+}
+
+/** satori는 줄바꿈 없는 공백을 낱말 사이 간격으로 그리지 않는다. */
+function plain(text: string) {
+  return text.replaceAll('\u00a0', ' ');
+}
+
+/** 한 줄에 들어가면 카드 폭까지 키우고, 길면 두세 줄로 나눈다. */
+function layoutTitle(title: string) {
+  const lines = title.split('\n');
+  const widest = Math.max(...lines.map((line) => measureText(line, displayWidths)));
+  const oneLineSize = Math.floor(CARD_WIDTH / widest);
+  if (oneLineSize >= WRAPPED_TITLE_SIZE)
+    return { lines, fontSize: Math.min(MAX_TITLE_SIZE, oneLineSize) };
+  return {
+    lines: lines.flatMap((line) =>
+      balanceLines(line, CARD_WIDTH / WRAPPED_TITLE_SIZE, displayWidths),
+    ),
+    fontSize: WRAPPED_TITLE_SIZE,
+  };
 }

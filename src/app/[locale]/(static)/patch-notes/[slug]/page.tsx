@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import {
-  getReleaseHighlight,
-  releaseHighlights,
-} from "@/features/updates/data/release-highlights";
-import { ReleaseHighlightsPage } from "@/features/updates/pages/release-highlights-page";
-import { resolveLocale } from "@/i18n/resolve-locale";
-import { buildPageMetadata } from "@/lib/seo";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
-type Props = PageProps<"/[locale]/patch-notes/[slug]">;
+import { getReleaseHighlight, releaseHighlights } from '@/features/updates/data/release-highlights';
+import { ReleaseHighlightsPage } from '@/features/updates/pages/release-highlights-page';
+import { resolveLocale } from '@/i18n/resolve-locale';
+import { buildPageMetadata } from '@/lib/seo';
+
+type Props = PageProps<'/[locale]/patch-notes/[slug]'>;
 
 export const dynamicParams = false;
 

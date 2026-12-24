@@ -1,22 +1,23 @@
-"use client";
+'use client';
 
-import { noop } from "es-toolkit";
-import { Pause, Play } from "lucide-react";
-import { type ComponentProps, useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { noop } from 'es-toolkit';
+import { Pause, Play } from 'lucide-react';
+import { type ComponentProps, useEffect, useRef, useState } from 'react';
+
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
 export type AutoplayVideoProps = Omit<
-  ComponentProps<"video">,
-  | "src"
-  | "poster"
-  | "children"
-  | "autoPlay"
-  | "muted"
-  | "loop"
-  | "playsInline"
-  | "preload"
-  | "controls"
+  ComponentProps<'video'>,
+  | 'src'
+  | 'poster'
+  | 'children'
+  | 'autoPlay'
+  | 'muted'
+  | 'loop'
+  | 'playsInline'
+  | 'preload'
+  | 'controls'
 > & {
   webm: string;
   mp4: string;
@@ -47,7 +48,7 @@ export function AutoplayVideo({
     if (!video) {
       return;
     }
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
     const sync = () => {
       if (visible && !reducedMotion.matches && !pausedByUserRef.current) {
@@ -61,13 +62,13 @@ export function AutoplayVideo({
         visible = entries.some((entry) => entry.isIntersecting);
         sync();
       },
-      { rootMargin: "160px 0px" },
+      { rootMargin: '160px 0px' },
     );
     observer.observe(video);
-    reducedMotion.addEventListener("change", sync);
+    reducedMotion.addEventListener('change', sync);
     return () => {
       observer.disconnect();
-      reducedMotion.removeEventListener("change", sync);
+      reducedMotion.removeEventListener('change', sync);
       video.pause();
     };
   }, []);
@@ -98,7 +99,7 @@ export function AutoplayVideo({
         preload="none"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
-        className={cn("absolute inset-0 size-full object-cover", className)}
+        className={cn('absolute inset-0 size-full object-cover', className)}
         {...props}
       >
         <source src={webm} type="video/webm" />
@@ -106,10 +107,10 @@ export function AutoplayVideo({
       </video>
       <Button
         variant="ghost"
-        size="icon-sm"
+        size="icon"
         aria-label={paused ? labels.play : labels.pause}
         onClick={toggle}
-        className="absolute right-2 bottom-2 z-1 rounded-full bg-ink/55 text-cream backdrop-blur-sm hover:bg-ink/75 hover:text-cream dark:hover:bg-ink/75"
+        className="absolute right-1.5 bottom-1.5 z-1 rounded-full bg-black/45 text-white hover:bg-black/65"
       >
         {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
       </Button>

@@ -1,0 +1,61 @@
+import { NextRequest } from 'next/server';
+import { describe, expect, it } from 'vitest';
+
+import { proxy } from './proxy';
+
+function request(path: string, headers: Record<string, string> = { 'accept-language': 'ko-KR' }) {
+  return proxy(new NextRequest(`https://aido.kr${path}`, { headers }));
+}
+
+function rewriteTarget(path: string, headers?: Record<string, string>) {
+  const target = request(path, headers).headers.get('x-middleware-rewrite');
+  if (target === null) return null;
+  const { pathname, search } = new URL(target);
+  return pathname + search;
+}
+
+describe('초대 링크', () => {
+  it.each(['/i/BCD234', '/i/bcd-234', '/i/BCD234/'])(
+    '%s는 정규화한 코드 페이지로 보낸다',
+    (path) => {
+      expect(rewriteTarget(path)).toBe('/ko/invite/BCD234');
+    },
+  );
+
+  it.each(['/i/AEIOU2', '/i/BCD2%', '/i/BCD2345'])(
+    '형식이 틀린 %s는 정적 초대 페이지로 보낸다',
+    (path) => {
+      expect(rewriteTarget(path)).toBe('/ko/invite');
+    },
+  );
+
+  it('주소에 붙은 쿼리는 버리고, 응답을 공유 캐시에 남기지 않는다', () => {
+    // When
+    const response = request('/i/BCD234?next=https://example.com');
+
+    // Then
+    expect(response.headers.get('x-middleware-rewrite')).toBe('https://aido.kr/ko/invite/BCD234');
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+  });
+});
+
+describe('언어 고르기', () => {
+  it('쿠키, 브라우저 언어, 한국어 순으로 고른다', () => {
+    expect(rewriteTarget('/', { cookie: 'NEXT_LOCALE=en', 'accept-language': 'ko' })).toBe('/en');
+    expect(rewriteTarget('/privacy', { 'accept-language': 'en-US,en;q=0.9' })).toBe('/en/privacy');
+    expect(rewriteTarget('/', { 'accept-language': 'fr-FR' })).toBe('/ko');
+  });
+
+  it('언어가 있는 주소는 그대로 두고 그 언어를 기억한다', () => {
+    // When
+    const response = request('/en/features');
+
+    // Then
+    expect(response.headers.get('x-middleware-rewrite')).toBeNull();
+    expect(response.cookies.get('NEXT_LOCALE')?.value).toBe('en');
+  });
+
+  it('이미 같은 언어를 기억하면 쿠키를 다시 쓰지 않는다', () => {
+    expect(request('/', { cookie: 'NEXT_LOCALE=ko' }).cookies.get('NEXT_LOCALE')).toBeUndefined();
+  });
+});

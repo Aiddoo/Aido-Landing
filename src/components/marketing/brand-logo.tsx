@@ -1,31 +1,28 @@
-import Image from "next/image";
-import { HStack, type HStackProps } from "@/components/ui/layout";
-import type { Locale } from "@/i18n/config";
-import { cn } from "@/lib/utils";
+import Image from 'next/image';
 
-export type BrandLogoProps = Omit<HStackProps, "children"> & {
+import { HStack, type HStackProps } from '@/components/ui/layout';
+import type { Locale } from '@/i18n/config';
+import { brandNames } from '@/lib/seo';
+import { cn } from '@/lib/utils';
+
+export type BrandLogoProps = Omit<HStackProps, 'children'> & {
   locale: Locale;
 };
 
-/** 앱 아이콘 고양이와 서비스 이름. 한국어는 아이두, 영어는 Aido를 앞에 둔다. */
+/** 앱 아이콘 고양이와 서비스 이름 */
 export function BrandLogo({ locale, className, ...props }: BrandLogoProps) {
   return (
-    <HStack
-      align="center"
-      gap={2}
-      className={cn("shrink-0", className)}
-      {...props}
-    >
+    <HStack align="center" gap={2} className={cn('shrink-0', className)} {...props}>
       <Image
         src="/logo-small.webp"
         alt=""
-        width={36}
-        height={36}
-        sizes="36px"
-        className="size-9 rounded-[30%] shadow-press-soft"
+        width={40}
+        height={40}
+        sizes="40px"
+        className="size-9 rounded-md sm:size-10"
       />
-      <span className="font-display text-[1.375rem] leading-none text-ink">
-        {locale === "ko" ? "아이두" : "Aido"}
+      <span className="font-display text-[1.375rem] leading-none font-bold sm:text-[1.5625rem]">
+        {brandNames[locale]}
       </span>
     </HStack>
   );

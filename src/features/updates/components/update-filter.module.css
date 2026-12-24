@@ -1,0 +1,9 @@
+/* 고른 종류가 없는 업데이트를 숨긴다. 체크된 라디오만 보므로 JavaScript 없이 동작한다. */
+.changelog:has(input[value='features']:checked)
+  [data-filterable]:not([data-category='features'], :has([data-category='features'])),
+.changelog:has(input[value='improvements']:checked)
+  [data-filterable]:not([data-category='improvements'], :has([data-category='improvements'])),
+.changelog:has(input[value='bugFixes']:checked)
+  [data-filterable]:not([data-category='bugFixes'], :has([data-category='bugFixes'])) {
+  display: none;
+}
