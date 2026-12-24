@@ -1,15 +1,11 @@
-import {
-  type ComponentProps,
-  cloneElement,
-  createElement,
-  type ReactElement,
-} from "react";
-import { cn } from "@/lib/utils";
+import { type ComponentProps, cloneElement, createElement, type ReactElement } from 'react';
+
+import { cn } from '@/lib/utils';
 
 /** 시맨틱 태그로 바꿀 요소. 예: render={<section />}, render={<a href="/ko" />} */
-export type LayoutRenderElement = ReactElement<ComponentProps<"div">>;
+export type LayoutRenderElement = ReactElement<ComponentProps<'div'>>;
 
-export type LayoutElementProps = ComponentProps<"div"> & {
+export type LayoutElementProps = ComponentProps<'div'> & {
   render?: LayoutRenderElement | undefined;
 };
 
@@ -20,14 +16,14 @@ export type LayoutElementProps = ComponentProps<"div"> & {
 export function renderLayoutElement(
   slot: string,
   render: LayoutRenderElement | undefined,
-  props: ComponentProps<"div">,
+  props: ComponentProps<'div'>,
 ) {
   // 쓰는 쪽이 data-slot으로 역할 이름을 주면 그 이름을 남긴다.
-  const ownProps: ComponentProps<"div"> & { "data-slot"?: string } = {
-    "data-slot": slot,
+  const ownProps: ComponentProps<'div'> & { 'data-slot'?: string } = {
+    'data-slot': slot,
     ...props,
   };
-  if (render == null) return createElement("div", ownProps);
+  if (render == null) return createElement('div', ownProps);
   const renderProps = render.props;
   return cloneElement(render, {
     ...ownProps,

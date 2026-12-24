@@ -1,0 +1,94 @@
+import { expect, type Page } from '@playwright/test';
+
+import { test } from './support/visitor';
+
+/** Core Web Vitals의 '좋음' 기준 */
+const GOOD_CLS = 0.1;
+
+async function observeLayoutShift(page: Page) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => {
+    let value = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries())
+        if (Reflect.get(entry, 'hadRecentInput') === false)
+          value += Number(Reflect.get(entry, 'value'));
+      Reflect.set(window, '__cls', value);
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  return () => page.evaluate(() => Number(Reflect.get(window, '__cls') ?? 0));
+}
+
+test('폰트를 못 받아도 글이 보이고 자리가 밀리지 않는다', async ({ page }) => {
+  const readLayoutShift = await observeLayoutShift(page);
+  await page.route('**/*.woff2', (route) => route.abort());
+  await page.goto('/ko');
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('[data-device=iphone] img').first()).toBeVisible();
+  expect(await readLayoutShift()).toBeLessThanOrEqual(GOOD_CLS);
+});
+
+test('폰트가 늦게 와도 자리가 밀리지 않고, 다시 방문해도 같다', async ({ page }) => {
+  const readLayoutShift = await observeLayoutShift(page);
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2_500));
+    await route.continue();
+  });
+  await page.goto('/ko', { waitUntil: 'domcontentloaded' });
+  const readHeading = async () => {
+    const box = await page.locator('h1').boundingBox();
+    return { x: box?.x, y: box?.y, height: box?.height };
+  };
+  const heading = await readHeading();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await readHeading()).toEqual(heading);
+  expect(await readLayoutShift()).toBeLessThanOrEqual(GOOD_CLS);
+
+  await page.unroute('**/*.woff2');
+  await page.reload();
+  await expect(page.locator('h1')).toBeVisible();
+  expect(await readLayoutShift()).toBeLessThanOrEqual(GOOD_CLS);
+});
+
+test('메뉴 코드를 못 받으면 기본 메뉴로 대신한다', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/ko');
+  await page.waitForLoadState('networkidle');
+  await page.route('**/_next/static/chunks/**', (route) => route.abort());
+  await page.getByRole('button', { name: '메뉴 열기' }).click();
+  const fallback = page.locator('[data-slot=mobile-menu-enhanced] details');
+  await expect(fallback.getByRole('navigation')).toBeVisible();
+  await fallback.locator('summary').click();
+  await expect(fallback.getByRole('navigation')).toBeHidden();
+});
+
+test.describe('자바스크립트가 꺼져 있을 때', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test('메뉴와 FAQ가 열린다', async ({ page }) => {
+    await page.goto('/ko');
+    await page.locator('[data-slot=mobile-menu-static] summary').click();
+    await expect(page.locator('[data-slot=mobile-menu-static] nav')).toBeVisible();
+    await page.locator('[data-slot=mobile-menu-static] summary').click();
+    const question = page.locator('[data-slot=faq-item]').first();
+    await question.locator('summary').click();
+    await expect(question.locator('p')).toBeVisible();
+  });
+
+  test('패치노트를 종류별로 고르고 지난 달을 펼친다', async ({ page }) => {
+    await page.goto('/ko/patch-notes');
+    await page.getByRole('radio', { name: '수정' }).check();
+    await expect(page.locator('[data-category=features]:visible')).toHaveCount(0);
+    await page.getByRole('radio', { name: '전체' }).check();
+    const month = page.locator('[data-slot=archive-month]').nth(1);
+    await month.locator('summary').first().click();
+    await expect(month.locator('[data-update-id]').first()).toBeVisible();
+  });
+
+  test('약관을 읽고 같은 문서의 다른 언어로 간다', async ({ page }) => {
+    await page.goto('/ko/privacy');
+    await expect(page.locator('main table').first()).toBeVisible();
+    await page.getByRole('link', { name: 'English', exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/privacy$/);
+  });
+});

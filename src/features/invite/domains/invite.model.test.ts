@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  APP_STORE_INVITE_URL,
+  INVITE_CODE_ALPHABET,
+  inviteCodeSchema,
+  InvitePolicy,
+  type InvitePreview,
+} from './invite.model';
+
+const code = inviteCodeSchema.parse('BCD234');
+
+describe('초대 코드 읽기', () => {
+  it('서버와 같은 27자 알파벳만 쓴다', () => {
+    expect(INVITE_CODE_ALPHABET).toHaveLength(27);
+    // 헷갈리는 0·1·I·L·O·U·Y와 모음 A·E는 없다.
+    expect(INVITE_CODE_ALPHABET).not.toMatch(/[01ILOUYAE]/);
+  });
+
+  it.each(['BCD234', ' bcd-234 ', 'bcd%2D234', 'BCD%20234'])('%s를 BCD234로 읽는다', (segment) => {
+    expect(InvitePolicy.parseCode(segment)).toBe('BCD234');
+  });
+
+  it.each(['', 'BCD23', 'BCD2345', 'BCDEF0', 'AEIOU2', 'BCD2%', '../../x', '<script>'])(
+    '형식이 틀린 "%s"는 읽지 않는다',
+    (segment) => {
+      expect(InvitePolicy.parseCode(segment)).toBeNull();
+    },
+  );
+
+  it('/i/{코드} 주소에서만 읽는다', () => {
+    expect(InvitePolicy.parseCodeFromPathname('/i/bcd-234')).toBe('BCD234');
+    expect(InvitePolicy.parseCodeFromPathname('/i/BCD234/')).toBe('BCD234');
+    expect(InvitePolicy.parseCodeFromPathname('/ko/invite')).toBeNull();
+    expect(InvitePolicy.parseCodeFromPathname('/i/BCD/234')).toBeNull();
+  });
+});
+
+describe('스토어 링크', () => {
+  it('Google Play Install Referrer에 앱이 읽는 키로 코드를 싣는다', () => {
+    // When
+    const url = new URL(InvitePolicy.playStoreUrl(code));
+
+    // Then
+    expect(url.searchParams.get('id')).toBe('com.aido.mobile');
+    expect(url.searchParams.get('listing')).toBe('invite');
+    expect(url.searchParams.get('referrer')).toBe('inviteCode=BCD234&utm_source=aido_landing');
+    expect(url.search).toContain('referrer=inviteCode%3DBCD234%26utm_source%3Daido_landing');
+  });
+
+  it('코드가 없어도 초대 등록정보로 보내고 referrer는 싣지 않는다', () => {
+    // When
+    const url = new URL(InvitePolicy.playStoreUrl(null));
+
+    // Then
+    expect(url.searchParams.get('listing')).toBe('invite');
+    expect(url.searchParams.has('referrer')).toBe(false);
+  });
+
+  it('App Store는 초대용 제품 페이지로 보낸다', () => {
+    expect(new URL(APP_STORE_INVITE_URL).searchParams.get('ppid')).toBe(
+      'b02e9aa2-0e10-4fce-ba70-3bcf38b1a27d',
+    );
+  });
+});
+
+describe('보여도 되는 코드', () => {
+  const ready: InvitePreview = { status: 'ready', inviter: { name: '마루', profileImage: null } };
+
+  it('조회에 성공했거나 조회만 실패했으면 그대로 쓴다', () => {
+    expect(InvitePolicy.shareableCode(ready, code)).toBe('BCD234');
+    expect(InvitePolicy.shareableCode({ status: 'failed', failure: 'unknown' }, code)).toBe(
+      'BCD234',
+    );
+  });
+
+  it.each(['notFound', 'changed', 'unavailable'] as const)('%s 링크의 코드는 숨긴다', (failure) => {
+    expect(InvitePolicy.shareableCode({ status: 'failed', failure }, code)).toBeNull();
+  });
+});
+
+describe('초대한 친구', () => {
+  it('아는 고양이 키만 그림으로 바꾼다', () => {
+    expect(InvitePolicy.inviterCat({ name: null, profileImage: 'siamese' })).toBe(
+      '/app-assets/cat-siamese.webp',
+    );
+    expect(InvitePolicy.inviterCat(null)).toBe('/app-assets/cat-default.webp');
+  });
+
+  it.each(['https://example.org/avatar', '__proto__', 'constructor', 'toString'])(
+    '허용하지 않은 프로필 값 %s는 버리고 기본 고양이를 쓴다',
+    (profileImage) => {
+      // When
+      const inviter = InvitePolicy.toPublicInviter({ name: '마루', profileImage });
+
+      // Then
+      expect(inviter).toEqual({ name: '마루', profileImage: null });
+      expect(InvitePolicy.inviterCat(inviter)).toBe('/app-assets/cat-default.webp');
+    },
+  );
+
+  it('이름이 없으면 이름 없는 문장을 쓰고, 이름의 특수 문자는 그대로 보여 준다', () => {
+    const fill = (name: string | null) =>
+      InvitePolicy.fillInviterName({ name, profileImage: null }, '{name}님이 초대했어요', '친구');
+    expect(fill(null)).toBe('친구');
+    expect(fill('마루')).toBe('마루님이 초대했어요');
+    expect(fill('$&')).toBe('$&님이 초대했어요');
+  });
+});

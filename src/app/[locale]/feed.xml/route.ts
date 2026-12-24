@@ -1,81 +1,85 @@
-import { featureGuides } from "@/features/feature-guides/data/feature-guides";
-import { updateNotes } from "@/features/updates/data/patch-notes";
-import { locales } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
-import { resolveLocale } from "@/i18n/resolve-locale";
-import { SITE_URL } from "@/lib/seo";
+import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import { patchNotesUpdatedAt, updateNotes } from '@/features/updates/data/patch-notes';
+import { UpdatePolicy } from '@/features/updates/domains/update.model';
+import { languageTags, type Locale, locales } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
+import { resolveLocale } from '@/i18n/resolve-locale';
+import { localizedPath } from '@/lib/public-routes';
+import { SITE_URL } from '@/lib/seo';
 
 export const dynamicParams = false;
+
+const MAX_ITEMS = 40;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-const escapeXml = (text: string) =>
-  text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll(" ", " ");
-
-// 날짜만 있는 콘텐츠라 한국 시간 자정으로 둔다.
-const toRssDate = (date: string) =>
-  new Date(`${date}T00:00:00+09:00`).toUTCString();
-
-export async function GET(
-  _request: Request,
-  { params }: RouteContext<"/[locale]/feed.xml">,
-) {
+export async function GET(_request: Request, { params }: RouteContext<'/[locale]/feed.xml'>) {
   const locale = resolveLocale((await params).locale);
-  const messages = getMessages(locale);
-  const items = [
-    ...updateNotes.map((note) => ({
-      title:
-        note.kind === "app"
-          ? `${messages.patchNotes.appUpdate} ${note.version}`
-          : messages.patchNotes.serviceUpdate,
-      description: note.summary[locale],
-      link: `${SITE_URL}/${locale}/patch-notes#${note.id}`,
-      date: note.date,
-    })),
-    ...featureGuides.map((guide) => {
-      const text = messages.featureGuides.guides[guide.slug];
-      return {
-        title: text.title,
-        description: text.cardDescription,
-        link: `${SITE_URL}/${locale}${guide.path}`,
-        date: guide.updatedAt,
-      };
-    }),
-  ]
-    .toSorted((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 40);
-  const feedUrl = `${SITE_URL}/${locale}/feed.xml`;
+  const { meta } = getMessages(locale);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-<title>${escapeXml(messages.meta.title)}</title>
+<title>${escapeXml(meta.title)}</title>
 <link>${SITE_URL}/${locale}</link>
-<description>${escapeXml(messages.meta.description)}</description>
-<language>${locale === "ko" ? "ko-KR" : "en-US"}</language>
-<lastBuildDate>${toRssDate(items[0]?.date ?? "2026-01-01")}</lastBuildDate>
-<atom:link href="${feedUrl}" rel="self" type="application/rss+xml"/>
-${items
-  .map(
-    (item) => `<item>
-<title>${escapeXml(item.title)}</title>
-<link>${item.link}</link>
-<guid isPermaLink="true">${item.link}</guid>
-<description>${escapeXml(item.description)}</description>
-<pubDate>${toRssDate(item.date)}</pubDate>
-</item>`,
-  )
-  .join("\n")}
+<description>${escapeXml(meta.description)}</description>
+<language>${languageTags[locale]}</language>
+<lastBuildDate>${toRssDate(patchNotesUpdatedAt)}</lastBuildDate>
+<atom:link href="${SITE_URL}/${locale}/feed.xml" rel="self" type="application/rss+xml"/>
+${feedItems(locale).map(toItemXml).join('\n')}
 </channel>
 </rss>
 `;
   return new Response(xml, {
-    headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
+    headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
   });
+}
+
+type FeedItem = { title: string; description: string; link: string; date: string };
+
+function feedItems(locale: Locale): FeedItem[] {
+  const { featureGuides: guideMessages, patchNotes } = getMessages(locale);
+  const updates = updateNotes.map((note) => ({
+    title:
+      note.kind === 'app'
+        ? `${note.version}: ${UpdatePolicy.headline(note, locale).title}`
+        : patchNotes.serviceUpdate,
+    description: note.summary[locale],
+    link: `${SITE_URL}${localizedPath(locale, '/patch-notes')}#${note.id}`,
+    date: note.date,
+  }));
+  const guides = featureGuides.map(({ slug, path, updatedAt }) => ({
+    title: guideMessages.guides[slug].title,
+    description: guideMessages.guides[slug].cardDescription,
+    link: `${SITE_URL}${localizedPath(locale, path)}`,
+    date: updatedAt,
+  }));
+  return [...updates, ...guides]
+    .toSorted((a, b) => b.date.localeCompare(a.date))
+    .slice(0, MAX_ITEMS);
+}
+
+function toItemXml({ title, description, link, date }: FeedItem) {
+  return `<item>
+<title>${escapeXml(title)}</title>
+<link>${link}</link>
+<guid isPermaLink="true">${link}</guid>
+<description>${escapeXml(description)}</description>
+<pubDate>${toRssDate(date)}</pubDate>
+</item>`;
+}
+
+function escapeXml(text: string) {
+  return text
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('\u00a0', ' ');
+}
+
+/** 날짜만 있는 콘텐츠라 한국 시간 자정으로 둔다. */
+function toRssDate(date: string) {
+  return new Date(`${date}T00:00:00+09:00`).toUTCString();
 }

@@ -1,141 +1,96 @@
-import { ChevronRight } from "lucide-react";
-import Link from "next/link";
-import { useId } from "react";
-import { BrandMotif } from "@/components/marketing/brand-motif";
-import { ListRow, VStack } from "@/components/ui/layout";
-import type { Locale } from "@/i18n/config";
-import type { MessageCatalog } from "@/i18n/messages";
-import {
-  localizedHomeAnchor,
-  localizedPath,
-  type PublicPath,
-} from "@/lib/public-routes";
+import { noop } from 'es-toolkit';
+import Link from 'next/link';
+import { type ComponentProps, useId } from 'react';
+
+import { buttonVariants } from '@/components/ui/button-variants';
+import { Grid, VStack } from '@/components/ui/layout';
+import type { Locale } from '@/i18n/config';
+import type { MessageCatalog } from '@/i18n/messages';
+import { DOWNLOAD_ID, localizedPath, type PublicPath } from '@/lib/public-routes';
+
+type LocalizedPath = ReturnType<typeof localizedPath>;
 
 export interface MobileMenuGuideLink {
   slug: string;
-  href: ReturnType<typeof localizedPath>;
+  href: LocalizedPath;
   label: string;
 }
 
 export interface MobileMenuLinksProps {
   locale: Locale;
-  labels: MessageCatalog["nav"];
+  labels: MessageCatalog['nav'];
   guides: readonly MobileMenuGuideLink[];
   path: PublicPath;
   onNavigate?: () => void;
 }
-
-export const menuTriggerClass =
-  "size-11 rounded-full border border-border bg-paper text-ink hover:bg-brand-soft aria-expanded:bg-brand-soft [&_svg:not([class*='size-'])]:size-5";
-
-const rowClass =
-  "min-h-12 rounded-lg px-3 font-semibold text-ink transition-colors hover:bg-brand-soft hover:text-brand-deep aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-deep";
 
 export function MobileMenuLinks({
   locale,
   labels,
   guides,
   path,
-  onNavigate,
+  onNavigate = noop,
 }: MobileMenuLinksProps) {
   const guidesId = useId();
-  const moreId = useId();
-  const navigate = onNavigate ? { onClick: onNavigate } : {};
-  const current = (href: string) =>
-    href === localizedPath(locale, path) ? "page" : undefined;
+  const linkTo = (href: LocalizedPath) => ({
+    href,
+    'aria-current': href === localizedPath(locale, path) ? ('page' as const) : undefined,
+    onClick: onNavigate,
+  });
   return (
     <VStack render={<nav aria-label={labels.label} />} gap={6}>
+      <ul>
+        <li className="sketch-rule">
+          <PageLink {...linkTo(localizedPath(locale, '/features'))}>{labels.features}</PageLink>
+        </li>
+        <li className="sketch-rule">
+          <PageLink {...linkTo(localizedPath(locale, '/features/friend-invite'))}>
+            {labels.invite}
+          </PageLink>
+        </li>
+        <li className="sketch-rule">
+          <PageLink {...linkTo(localizedPath(locale, '/compare'))}>{labels.compare}</PageLink>
+        </li>
+        <li className="sketch-rule">
+          <PageLink {...linkTo(localizedPath(locale, '/patch-notes'))}>
+            {labels.patchNotes}
+          </PageLink>
+        </li>
+      </ul>
       <VStack gap={1}>
-        <p
-          id={guidesId}
-          className="px-3 text-micro font-semibold text-muted-foreground"
-        >
+        <p id={guidesId} className="text-micro font-semibold text-muted-foreground">
           {labels.guidesTitle}
         </p>
-        <VStack render={<ul aria-labelledby={guidesId} />}>
+        <Grid render={<ul aria-labelledby={guidesId} />} className="grid-cols-2 gap-x-4">
           {guides.map((guide) => (
             <li key={guide.slug}>
-              <ListRow
-                render={
-                  <Link
-                    href={guide.href}
-                    aria-current={current(guide.href)}
-                    {...navigate}
-                  />
-                }
-                className={rowClass}
-                left={<BrandMotif motif="paw" className="size-4 text-brand" />}
-                contents={guide.label}
-              />
+              <Link
+                {...linkTo(guide.href)}
+                className="flex min-h-11 items-center text-label font-semibold underline-offset-4 hover:underline aria-[current=page]:text-brand-deep"
+              >
+                {guide.label}
+              </Link>
             </li>
           ))}
-        </VStack>
+        </Grid>
       </VStack>
-      <VStack gap={1}>
-        <p
-          id={moreId}
-          className="px-3 text-micro font-semibold text-muted-foreground"
-        >
-          {labels.moreTitle}
-        </p>
-        <VStack render={<ul aria-labelledby={moreId} />}>
-          <li>
-            <ListRow
-              render={
-                <Link
-                  href={localizedPath(locale, "/features")}
-                  aria-current={current(localizedPath(locale, "/features"))}
-                  {...navigate}
-                />
-              }
-              className={rowClass}
-              contents={labels.features}
-              right={<ChevronRight className="size-4" aria-hidden="true" />}
-            />
-          </li>
-          <li>
-            <ListRow
-              render={
-                <Link
-                  href={localizedPath(locale, "/compare")}
-                  aria-current={current(localizedPath(locale, "/compare"))}
-                  {...navigate}
-                />
-              }
-              className={rowClass}
-              contents={labels.compare}
-              right={<ChevronRight className="size-4" aria-hidden="true" />}
-            />
-          </li>
-          <li>
-            <ListRow
-              render={
-                <Link
-                  href={localizedPath(locale, "/patch-notes")}
-                  aria-current={current(localizedPath(locale, "/patch-notes"))}
-                  {...navigate}
-                />
-              }
-              className={rowClass}
-              contents={labels.patchNotes}
-              right={<ChevronRight className="size-4" aria-hidden="true" />}
-            />
-          </li>
-          <li>
-            <ListRow
-              render={
-                <Link
-                  href={localizedHomeAnchor(locale, "download")}
-                  {...navigate}
-                />
-              }
-              className={rowClass}
-              contents={labels.download}
-              right={<ChevronRight className="size-4" aria-hidden="true" />}
-            />
-          </li>
-        </VStack>
-      </VStack>
+      <a href={`#${DOWNLOAD_ID}`} onClick={onNavigate} className={buttonVariants()}>
+        {labels.download}
+      </a>
     </VStack>
+  );
+}
+
+type PageLinkProps = Pick<ComponentProps<'a'>, 'aria-current' | 'children'> & {
+  href: LocalizedPath;
+  onClick: () => void;
+};
+
+function PageLink(props: PageLinkProps) {
+  return (
+    <Link
+      className="flex min-h-14 items-center font-display text-[1.4375rem] leading-tight font-bold hover:text-brand-deep aria-[current=page]:text-brand-deep"
+      {...props}
+    />
   );
 }

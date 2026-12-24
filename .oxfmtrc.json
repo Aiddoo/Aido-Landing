@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "singleQuote": true,
+  "proseWrap": "preserve",
+  "sortImports": true,
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./src/app/globals.css",
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": [
+    "**/*.md",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "public/**",
+    "src/components/fonts/web-fonts.css",
+    "src/components/media/data/art-images.ts",
+    "src/components/media/data/screen-images.ts",
+    "src/lib/cn-tables.ts"
+  ]
+}

@@ -1,9 +1,9 @@
-export const campaignKeys = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_content",
-  "utm_term",
+const campaignKeys = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_content',
+  'utm_term',
 ] as const;
 export function sanitizeCampaign(search: URLSearchParams) {
   const result = new URLSearchParams();

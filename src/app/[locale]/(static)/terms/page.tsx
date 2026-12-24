@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
-import { LegalPage } from "@/features/legal/pages/legal-page";
-import { getMessages } from "@/i18n/messages";
-import { resolveLocale } from "@/i18n/resolve-locale";
-import { buildPageMetadata } from "@/lib/seo";
+import type { Metadata } from 'next';
 
-type Props = PageProps<"/[locale]/terms">;
+import { LegalPage } from '@/features/legal/pages/legal-page';
+import { getMessages } from '@/i18n/messages';
+import { resolveLocale } from '@/i18n/resolve-locale';
+import { buildPageMetadata } from '@/lib/seo';
+
+type Props = PageProps<'/[locale]/terms'>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = resolveLocale((await params).locale);
-  const messages = getMessages(locale);
-
-  return buildPageMetadata({
-    locale,
-    title: messages.legal.termsTitle,
-    description: messages.legal.termsDescription,
-    path: "/terms",
-  });
+  const { title, description } = getMessages(locale).legal.documents.terms;
+  return buildPageMetadata({ locale, title, description, path: '/terms' });
 }
 
 export default async function Page({ params }: Props) {

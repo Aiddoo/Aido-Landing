@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
-import { ComparePage } from "@/features/compare/pages/compare-page";
-import { getMessages } from "@/i18n/messages";
-import { resolveLocale } from "@/i18n/resolve-locale";
-import { buildPageMetadata } from "@/lib/seo";
+import type { Metadata } from 'next';
 
-type Props = PageProps<"/[locale]/compare">;
+import { ComparePage } from '@/features/compare/pages/compare-page';
+import { getMessages } from '@/i18n/messages';
+import { resolveLocale } from '@/i18n/resolve-locale';
+import { buildPageMetadata } from '@/lib/seo';
+
+type Props = PageProps<'/[locale]/compare'>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = resolveLocale((await params).locale);
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     locale,
     title: compare.metaTitle,
     description: compare.description,
-    path: "/compare",
+    path: '/compare',
     ownImage: true,
   });
 }

@@ -1,15 +1,13 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import {
-  featureGuides,
-  getFeatureGuide,
-} from "@/features/feature-guides/data/feature-guides";
-import { FeatureGuidePage } from "@/features/feature-guides/pages/feature-guide-page";
-import { getMessages } from "@/i18n/messages";
-import { resolveLocale } from "@/i18n/resolve-locale";
-import { buildPageMetadata } from "@/lib/seo";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 
-type Props = PageProps<"/[locale]/features/[slug]">;
+import { featureGuides, getFeatureGuide } from '@/features/feature-guides/data/feature-guides';
+import { FeatureGuidePage } from '@/features/feature-guides/pages/feature-guide-page';
+import { getMessages } from '@/i18n/messages';
+import { resolveLocale } from '@/i18n/resolve-locale';
+import { buildPageMetadata } from '@/lib/seo';
+
+type Props = PageProps<'/[locale]/features/[slug]'>;
 
 export const dynamicParams = false;
 

@@ -1,126 +1,106 @@
-import Link from "next/link";
-import { BrandLogo } from "@/components/marketing/brand-logo";
-import { LanguageSwitcher } from "@/components/navigation/language-switcher";
-import { MobileMenu } from "@/components/navigation/mobile-menu";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { HStack, ReadableContent } from "@/components/ui/layout";
-import { featureGuides } from "@/features/feature-guides/data/feature-guides";
-import type { Locale } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
-import {
-  localizedHomeAnchor,
-  localizedPath,
-  type PublicPath,
-} from "@/lib/public-routes";
+import Link from 'next/link';
 
-const navLinkClass =
-  "inline-flex h-11 items-center rounded-full px-3.5 whitespace-nowrap text-caption font-semibold text-gray-9 transition-colors hover:bg-brand-soft hover:text-brand-deep aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-deep";
+import { BrandLogo } from '@/components/marketing/brand-logo';
+import { LanguageSwitcher } from '@/components/navigation/language-switcher';
+import { MobileMenu } from '@/components/navigation/mobile-menu';
+import { SkipLink } from '@/components/navigation/skip-link';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
+import { buttonVariants } from '@/components/ui/button-variants';
+import { HStack, ReadableContent } from '@/components/ui/layout';
+import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import type { Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
+import { DOWNLOAD_ID, localizedPath, type PublicPath } from '@/lib/public-routes';
+import { cn } from '@/lib/utils';
 
-export function SiteHeader({
-  locale,
-  path = "",
-}: {
+export interface SiteHeaderProps {
   locale: Locale;
-  path?: PublicPath;
-}) {
-  const messages = getMessages(locale);
-  const { nav } = messages;
+  path: PublicPath;
+}
+
+export function SiteHeader({ locale, path }: SiteHeaderProps) {
+  const {
+    accessibility,
+    featureGuides: guideMessages,
+    languageSwitcher,
+    nav,
+    theme,
+  } = getMessages(locale);
   const guides = featureGuides.map((guide) => ({
     slug: guide.slug,
     href: localizedPath(locale, guide.path),
-    label: messages.featureGuides.guides[guide.slug].title,
+    label: guideMessages.guides[guide.slug].label,
   }));
-  const current = (target: PublicPath): "page" | undefined =>
-    path === target ? "page" : undefined;
   return (
     <>
-      <a
-        href="#content"
-        className="fixed top-2 left-2 z-60 -translate-y-24 rounded-full bg-ink px-5 py-3 font-semibold text-cream focus:translate-y-0"
-      >
-        {messages.accessibility.skip}
-      </a>
-      <header
-        data-slot="site-header"
-        className="site-header sticky top-0 z-40 h-16 border-b border-transparent md:h-18"
-      >
+      <SkipLink>{accessibility.skip}</SkipLink>
+      <header data-slot="site-header" className="sketch-rule sticky top-0 z-40 bg-card">
         <ReadableContent
           render={<HStack align="center" justify="between" gap={3} />}
-          className="h-full"
+          gutter="card"
+          className="h-16 lg:grid lg:h-18 lg:grid-cols-[1fr_auto_1fr]"
         >
           <Link
-            href={localizedPath(locale, "")}
+            href={localizedPath(locale, '')}
             data-slot="site-brand"
-            className="-ml-1 rounded-xl p-1"
+            className="justify-self-start"
           >
             <BrandLogo locale={locale} />
           </Link>
-          <HStack
-            render={<nav aria-label={nav.label} />}
-            align="center"
-            gap={1}
-            className="hidden lg:flex"
-          >
-            <Link
-              href={localizedPath(locale, "/features")}
-              aria-current={current("/features")}
-              className={navLinkClass}
-            >
+          <HStack render={<nav aria-label={nav.label} />} className="hidden lg:flex">
+            <NavLink locale={locale} path={path} target="/features">
               {nav.features}
-            </Link>
-            <Link
-              href={localizedPath(locale, "/features/friend-invite")}
-              aria-current={current("/features/friend-invite")}
-              className={navLinkClass}
-            >
+            </NavLink>
+            <NavLink locale={locale} path={path} target="/features/friend-invite">
               {nav.invite}
-            </Link>
-            <Link
-              href={localizedPath(locale, "/compare")}
-              aria-current={current("/compare")}
-              className={navLinkClass}
-            >
+            </NavLink>
+            <NavLink locale={locale} path={path} target="/compare">
               {nav.compare}
-            </Link>
-            <Link
-              href={localizedPath(locale, "/patch-notes")}
-              aria-current={current("/patch-notes")}
-              className={navLinkClass}
-            >
+            </NavLink>
+            <NavLink locale={locale} path={path} target="/patch-notes">
               {nav.patchNotes}
-            </Link>
+            </NavLink>
           </HStack>
           <HStack
             align="center"
-            gap={2}
             data-slot="site-header-actions"
-            className="shrink-0"
+            className="shrink-0 gap-1 justify-self-end sm:gap-2"
           >
-            <LanguageSwitcher
-              locale={locale}
-              labels={messages.languageSwitcher}
-              path={path}
-            />
-            <ThemeToggle
-              labels={messages.theme}
-              className="hidden lg:inline-flex"
-            />
-            <Link
-              href={localizedHomeAnchor(locale, "download")}
-              className="hidden h-11 items-center rounded-full bg-primary px-5 text-caption font-semibold text-primary-foreground shadow-press-brand transition-transform hover:-translate-y-px active:translate-y-0.5 active:shadow-none sm:inline-flex"
+            <LanguageSwitcher locale={locale} labels={languageSwitcher} path={path} />
+            <ThemeToggle labels={theme} className="hidden lg:inline-flex" />
+            <a
+              href={`#${DOWNLOAD_ID}`}
+              className={cn(buttonVariants({ size: 'sm' }), 'hidden sm:inline-flex')}
             >
               {nav.download}
-            </Link>
+            </a>
             <MobileMenu
               locale={locale}
               labels={nav}
               guides={guides}
               path={path}
-              themeLabels={messages.theme}
+              themeLabels={theme}
             />
           </HStack>
         </ReadableContent>
       </header>
     </>
+  );
+}
+
+interface NavLinkProps extends SiteHeaderProps {
+  target: PublicPath;
+  children: string;
+}
+
+function NavLink({ locale, path, target, children }: NavLinkProps) {
+  return (
+    <Link
+      href={localizedPath(locale, target)}
+      aria-current={path === target ? 'page' : undefined}
+      className="relative inline-flex min-h-12 items-center px-4 text-label font-semibold whitespace-nowrap text-muted-foreground after:absolute after:inset-x-3 after:bottom-0 after:hidden after:h-2.5 after:sketch-squiggle hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:after:block"
+    >
+      {children}
+    </Link>
   );
 }

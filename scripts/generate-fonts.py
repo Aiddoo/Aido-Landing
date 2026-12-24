@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 
 from fontTools import subset
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 root = Path(__file__).resolve().parents[1]
@@ -135,13 +136,62 @@ def save_font(font, name):
     return filename
 
 
-def subset_font(source, codepoints, name, hinting):
-    font = TTFont(sources / source, recalcTimestamp=False)
+def respace(font, family_name):
+    """Gaegu draws small syllables on one fixed, wide advance. Fit each advance to its outline and
+    enlarge the letters to match the x-height of the body font."""
+    units = font["head"].unitsPerEm
+    glyphs, table, metrics, cmap = (
+        font.getGlyphSet(), font["glyf"], font["hmtx"], font.getBestCmap())
+    side = int(units * 0.034)
+    tight = {**{codepoint: 40 for codepoint in (0x2018, 0x2019, 0x201C, 0x201D, 0x2026)}, 0xB7: 60}
+    for codepoint, glyph_name in cmap.items():
+        hangul = 0xAC00 <= codepoint <= 0xD7A3 or 0x3131 <= codepoint <= 0x318E
+        if not hangul and codepoint not in tight:
+            continue
+        pen = BoundsPen(glyphs)
+        glyphs[glyph_name].draw(pen)
+        if not pen.bounds:
+            continue
+        left, _, right, _ = pen.bounds
+        bearing = side if hangul else tight[codepoint]
+        advance = round(right - left + 2 * bearing)
+        padding = max(0, int(units * 0.36) - advance) // 2 if hangul else 0
+        shift = round(bearing + padding - left)
+        glyph = table[glyph_name]
+        if glyph.isComposite():
+            for component in glyph.components:
+                component.x += shift
+        else:
+            glyph.coordinates.translate((shift, 0))
+        glyph.recalcBounds(table)
+        metrics[glyph_name] = (advance + padding * 2, glyph.xMin)
+    metrics[cmap[32]] = (int(units * 0.27), 0)
+    font["head"].unitsPerEm = round(units / 1.13)
+    ascent, descent = int(units * 0.86), int(units * 0.22)
+    header, windows = font["hhea"], font["OS/2"]
+    header.ascent, header.descent, header.lineGap = ascent, -descent, 0
+    windows.sTypoAscender, windows.sTypoDescender, windows.sTypoLineGap = ascent, -descent, 0
+    windows.usWinAscent, windows.usWinDescent = ascent, descent
+    for record in font["name"].names:
+        if record.nameID in (1, 3, 4, 16):
+            record.string = family_name
+        elif record.nameID == 6:
+            record.string = family_name.replace(" ", "")
+    return font
+
+
+def load_face(family, face):
+    font = TTFont(sources / face["source"], recalcTimestamp=False)
+    return respace(font, family["family"]) if face.get("respace") else font
+
+
+def subset_font(family, face, codepoints, name):
+    font = load_face(family, face)
     font.recalcTimestamp = False
     options = subset.Options()
     options.recalc_timestamp = False
-    # 큰 크기로만 쓰는 제목·손글씨는 힌팅을 빼 용량을 줄인다(윤곽선은 그대로).
-    options.hinting = hinting
+    # 큰 크기로만 쓰는 제목은 힌팅을 빼 용량을 줄인다(윤곽선은 그대로).
+    options.hinting = family["hinting"]
     operation = subset.Subsetter(options=options)
     operation.populate(unicodes=codepoints)
     operation.subset(font)
@@ -187,9 +237,9 @@ preloads = {}
 manifest = {"text": "".join(map(chr, sorted(characters))), "faces": {}}
 
 
-def declare(family_name, family, weight, name, codepoints, entry, source, locale):
-    filename = subset_font(source, codepoints, f"{family['slug']}-{weight}-{name}",
-                           family["hinting"])
+def declare(family_name, family, face, name, codepoints, entry, locale):
+    weight = face["weight"]
+    filename = subset_font(family, face, codepoints, f"{family['slug']}-{weight}-{name}")
     if family["preload"].get(locale) == name:
         preloads[locale] = filename
     entry["slices"][filename] = "".join(map(chr, sorted(codepoints)))
@@ -209,7 +259,7 @@ def manifest_entry(name, covered):
 for family in inputs["families"]:
     for face in family["faces"]:
         weight = face["weight"]
-        source = TTFont(sources / face["source"])
+        source = load_face(family, face)
         available = characters & set(source.getBestCmap())
 
         # 한국어: /ko가 그리는 글자(라틴 포함)를 한 조각으로, 그 뒤 페이지 묶음 순서로 나눈다.
@@ -223,24 +273,20 @@ for family in inputs["families"]:
                 members |= {32}
             members = (members & available) - assigned
             if members:
-                declare(family["family"], family, weight, group["name"], members, entry,
-                        face["source"], "ko")
+                declare(family["family"], family, face, group["name"], members, entry, "ko")
                 assigned |= members
             if group["name"] == "home":
                 # 목록 번호(::marker)처럼 글자 노드가 아닌 문자도 있어 나머지 ASCII는 작은 조각으로 둔다.
                 ascii_ = (set(range(32, 127)) & available) - assigned
-                declare(family["family"], family, weight, "ascii", ascii_, entry,
-                        face["source"], "ko")
+                declare(family["family"], family, face, "ascii", ascii_, entry, "ko")
                 assigned |= ascii_
         if available - assigned:
-            declare(family["family"], family, weight, "rest", available - assigned, entry,
-                    face["source"], "ko")
+            declare(family["family"], family, face, "rest", available - assigned, entry, "ko")
 
         # 영어: ASCII와 영어 페이지가 그리는 글자만 담은 "<글꼴> Latin" 한 조각.
         latin = (set(range(32, 127)) | rendered(family, weight, "/en*")) & available
         latin_entry = manifest_entry(f"{family['family']} Latin {weight}", latin)
-        declare(f"{family['family']} Latin", family, weight, "latin", latin, latin_entry,
-                face["source"], "en")
+        declare(f"{family['family']} Latin", family, face, "latin", latin, latin_entry, "en")
         for fallback in KOREAN_FALLBACKS:
             locals_ = ", ".join(f'local("{local}")' for local in fallback["locals"][weight])
             faces.append(
@@ -259,8 +305,19 @@ for family in inputs["families"]:
     "See public/fonts/README.md. */\n" + "\n".join(faces) + "\n")
 (root / "src/components/fonts/font-assets.ts").write_text(
     "// Generated by scripts/generate-fonts.py. Edit font-subset-inputs.json instead.\n"
-    f'export const koreanDisplayFont = "/fonts/{preloads["ko"]}";\n'
-    f'export const englishDisplayFont = "/fonts/{preloads["en"]}";\n')
+    f"export const koreanDisplayFont = '/fonts/{preloads['ko']}';\n"
+    f"export const englishDisplayFont = '/fonts/{preloads['en']}';\n")
 (data / "font-subset-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+# ImageResponse(next/og) reads neither WOFF2 nor every GSUB lookup.
+for family in inputs["families"]:
+    for face in family["faces"]:
+        if "ogFile" in face:
+            font = load_face(family, face)
+            if "GSUB" in font:
+                del font["GSUB"]
+            font.flavor = "woff"
+            font.save(root / "assets/og" / face["ogFile"])
+
 files = sum(len(entry["slices"]) for entry in manifest["faces"].values())
 print(f"web-fonts.css: {len(faces)} faces; {files} files; preload {preloads}")

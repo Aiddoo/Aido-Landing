@@ -1,20 +1,30 @@
-import type { Metadata } from "next";
-import type { Locale } from "@/i18n/config";
+import type { Metadata } from 'next';
 
-export const SITE_URL = "https://aido.kr";
-export const SITE_NAME = "Aido";
-export const HOME_CONTENT_UPDATED_AT = "2026-12-23";
+import type { Locale, Localized } from '@/i18n/config';
+
+export const SITE_URL = 'https://aido.kr';
+export const SITE_NAME = 'Aido';
+export const brandNames: Localized<string> = { ko: '아이두', en: 'Aido' };
+export const HOME_CONTENT_UPDATED_AT = '2026-12-25';
 
 export const APP_STORE_URL =
-  "https://apps.apple.com/kr/app/%EC%95%84%EC%9D%B4%EB%91%90-ai-%ED%88%AC%EB%91%90-%ED%94%8C%EB%9E%98%EB%84%88/id6757722325";
-export const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.aido.mobile";
-export const INSTAGRAM_URL = "https://www.instagram.com/aiddoo_official/";
-export const YOUTUBE_URL = "https://www.youtube.com/@aidoapp";
+  'https://apps.apple.com/kr/app/%EC%95%84%EC%9D%B4%EB%91%90-ai-%ED%88%AC%EB%91%90-%ED%94%8C%EB%9E%98%EB%84%88/id6757722325';
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.aido.mobile';
+export const INSTAGRAM_URL = 'https://www.instagram.com/aiddoo_official/';
+export const YOUTUBE_URL = 'https://www.youtube.com/@aidoapp';
 /** 공식 링크 모음(moyeo). 푸터 링크와 JSON-LD sameAs가 함께 쓴다. */
-export const LINK_HUB_URL = "https://moyeo.io/@aido.app";
+export const LINK_HUB_URL = 'https://moyeo.io/@aido.app';
 /** 아이두 API 서버. 초대 미리보기처럼 공개된 읽기 전용 엔드포인트만 브라우저에서 호출한다. */
-export const API_URL = "https://api.aido.kr";
+export const API_URL = 'https://api.aido.kr';
+
+/** 메타데이터와 사이트맵이 함께 쓰는 hreflang */
+export function languageAlternates(path: string) {
+  return {
+    ko: `${SITE_URL}/ko${path}`,
+    en: `${SITE_URL}/en${path}`,
+    'x-default': `${SITE_URL}/ko${path}`,
+  };
+}
 
 type SocialMetadataInput = {
   locale: Locale;
@@ -35,13 +45,13 @@ export function buildSocialMetadata({
   description,
   path,
   ownImage = false,
-}: SocialMetadataInput): Pick<Metadata, "openGraph" | "twitter"> {
+}: SocialMetadataInput): Pick<Metadata, 'openGraph' | 'twitter'> {
   const image = {
     url: `/${locale}/opengraph-image`,
     width: 1200,
     height: 630,
     alt: title,
-    type: "image/png",
+    type: 'image/png',
   };
   return {
     openGraph: {
@@ -49,13 +59,13 @@ export function buildSocialMetadata({
       description,
       url: `${SITE_URL}/${locale}${path}`,
       siteName: SITE_NAME,
-      locale: locale === "ko" ? "ko_KR" : "en_US",
-      type: "website",
-      alternateLocale: locale === "ko" ? "en_US" : "ko_KR",
+      locale: locale === 'ko' ? 'ko_KR' : 'en_US',
+      type: 'website',
+      alternateLocale: locale === 'ko' ? 'en_US' : 'ko_KR',
       ...(ownImage ? {} : { images: [image] }),
     },
     twitter: {
-      card: "summary_large_image",
+      card: 'summary_large_image',
       title,
       description,
       ...(ownImage ? {} : { images: [image] }),
@@ -63,18 +73,18 @@ export function buildSocialMetadata({
   };
 }
 
-export const APP_STORE_ID = "6757722325";
-export const ANDROID_APP_ID = "com.aido.mobile";
-export const IS_PREVIEW = process.env.VERCEL_ENV === "preview";
-export const SEARCH_ROBOTS: Metadata["robots"] = {
+export const APP_STORE_ID = '6757722325';
+export const ANDROID_APP_ID = 'com.aido.mobile';
+export const IS_PREVIEW = process.env.VERCEL_ENV === 'preview';
+export const SEARCH_ROBOTS: Metadata['robots'] = {
   index: !IS_PREVIEW,
   follow: true,
   googleBot: {
     index: !IS_PREVIEW,
     follow: true,
-    "max-image-preview": "large",
-    "max-snippet": -1,
-    "max-video-preview": -1,
+    'max-image-preview': 'large',
+    'max-snippet': -1,
+    'max-video-preview': -1,
   },
 };
 
@@ -95,12 +105,8 @@ export function buildPageMetadata({
     description,
     alternates: {
       canonical: `${SITE_URL}/${locale}${path}`,
-      languages: {
-        ko: `${SITE_URL}/ko${path}`,
-        en: `${SITE_URL}/en${path}`,
-        "x-default": `${SITE_URL}/ko${path}`,
-      },
-      types: { "application/rss+xml": `${SITE_URL}/${locale}/feed.xml` },
+      languages: languageAlternates(path),
+      types: { 'application/rss+xml': `${SITE_URL}/${locale}/feed.xml` },
     },
     robots: SEARCH_ROBOTS,
     ...buildSocialMetadata({

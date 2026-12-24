@@ -1,88 +1,89 @@
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { match } from "ts-pattern";
-import { MarketingLayout } from "@/components/layout/marketing-layout";
-import { PageHeader } from "@/components/layout/page-header";
-import { BreadcrumbData } from "@/components/seo/breadcrumb-data";
-import { ReadableContent, VStack } from "@/components/ui/layout";
-import { LegalMarkdown } from "@/features/legal/components/legal-markdown";
-import {
-  type LegalDocumentKey,
-  readLegalDocument,
-} from "@/features/legal/data/legal-docs.server";
-import type { Locale } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
-import { localizedPath, type PublicPath } from "@/lib/public-routes";
+import Link from 'next/link';
 
-export async function LegalPage({
-  locale,
-  document,
-}: {
+import { MarketingLayout } from '@/components/layout/marketing-layout';
+import { PageHero } from '@/components/layout/page-hero';
+import { CatScene } from '@/components/marketing/cat-scene';
+import { Doodle } from '@/components/sketch/doodle';
+import { SketchCard } from '@/components/sketch/sketch-card';
+import { Tape } from '@/components/sketch/tape';
+import { buttonVariants } from '@/components/ui/button-variants';
+import { ReadableContent, VStack } from '@/components/ui/layout';
+import type { Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
+import { localizedPath } from '@/lib/public-routes';
+
+import { readLegalDocument } from '../apis/read-legal-document.server';
+import { LegalMarkdown } from '../components/legal-markdown';
+import { type LegalDocumentId, legalDocuments } from '../data/legal-documents';
+import { LegalDocumentPolicy } from '../domains/legal-document.model';
+
+export interface LegalPageProps {
   locale: Locale;
-  document: "privacy" | "terms" | "account-deletion";
-}) {
+  document: LegalDocumentId;
+}
+
+export async function LegalPage({ locale, document }: LegalPageProps) {
   const { legal } = getMessages(locale);
-  const content = match(document)
-    .returnType<{
-      title: string;
-      description: string;
-      key: LegalDocumentKey;
-      relatedPath: PublicPath;
-      relatedLabel: string;
-    }>()
-    .with("privacy", () => ({
-      title: legal.privacyTitle,
-      description: legal.privacyDescription,
-      key: "privacy-policy",
-      relatedPath: "/terms",
-      relatedLabel: legal.viewTermsLabel,
-    }))
-    .with("terms", () => ({
-      title: legal.termsTitle,
-      description: legal.termsDescription,
-      key: "terms-of-service",
-      relatedPath: "/privacy",
-      relatedLabel: legal.viewPrivacyLabel,
-    }))
-    .with("account-deletion", () => ({
-      title: legal.accountDeletionTitle,
-      description: legal.accountDeletionDescription,
-      key: "account-deletion",
-      relatedPath: "/privacy",
-      relatedLabel: legal.viewPrivacyLabel,
-    }))
-    .exhaustive();
-  const markdown = await readLegalDocument(content.key, locale);
+  const { path, related } = legalDocuments[document];
+  const { title, description } = legal.documents[document];
+  const { preface, sections } = LegalDocumentPolicy.parse(
+    await readLegalDocument(document, locale),
+  );
   return (
-    <>
-      <BreadcrumbData
+    <MarketingLayout locale={locale} path={path}>
+      <PageHero
         locale={locale}
-        path={`/${document}`}
-        title={content.title}
-      />
-      <MarketingLayout locale={locale} path={`/${document}`}>
-        <ReadableContent
-          size="narrow"
-          render={<VStack gap={10} />}
-          className="pt-8 md:pt-14"
+        path={path}
+        title={title}
+        description={description}
+        sceneTone="mint"
+        scene={
+          <CatScene pose="note">
+            <Doodle name="cloud" className="absolute top-8 left-[6%] w-40" />
+            <Doodle name="pencil" fill="yellow" className="absolute top-10 right-[9%] w-22" />
+          </CatScene>
+        }
+      >
+        <Link
+          href={localizedPath(locale, legalDocuments[related].path)}
+          className={buttonVariants({ variant: 'outline', size: 'sm' })}
         >
-          <PageHeader
-            locale={locale}
-            title={content.title}
-            description={content.description}
-            breadcrumbs={[{ label: legal.badge }]}
-          >
-            <Link
-              href={localizedPath(locale, content.relatedPath)}
-              className="inline-flex h-11 items-center gap-1.5 rounded-full bg-card px-4 text-caption font-semibold text-ink shadow-press-soft transition-colors hover:text-brand-deep"
-            >
-              {content.relatedLabel}
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </PageHeader>
-          <LegalMarkdown markdown={markdown} />
-        </ReadableContent>
-      </MarketingLayout>
-    </>
+          {legal.documents[related].linkLabel}
+        </Link>
+      </PageHero>
+      <ReadableContent className="grid items-start gap-x-[clamp(2rem,5vw,4.5rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,51.75rem)]">
+        <nav
+          aria-label={legal.contentsLabel}
+          className="sticky top-24 hidden max-h-[calc(100dvh-7rem)] overflow-y-auto lg:block"
+        >
+          <ol className="text-caption">
+            {sections.map((section) => (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  className="flex min-h-9 items-center py-1 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                >
+                  {section.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <VStack gap={10} className="min-w-0">
+          <SketchCard className="px-6 py-7 sm:px-8">
+            <Tape />
+            <LegalMarkdown label={title}>{preface}</LegalMarkdown>
+          </SketchCard>
+          {sections.map((section) => (
+            <section key={section.id} aria-labelledby={section.id}>
+              <h2 id={section.id} className="mb-3 font-sans text-title">
+                {section.title}
+              </h2>
+              <LegalMarkdown label={section.title}>{section.body}</LegalMarkdown>
+            </section>
+          ))}
+        </VStack>
+      </ReadableContent>
+    </MarketingLayout>
   );
 }

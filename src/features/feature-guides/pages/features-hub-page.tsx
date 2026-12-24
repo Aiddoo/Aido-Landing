@@ -1,260 +1,220 @@
-import { ArrowRight, Scale } from "lucide-react";
-import Link from "next/link";
-import { MarketingLayout } from "@/components/layout/marketing-layout";
-import { PageHeader } from "@/components/layout/page-header";
-import { BrandMotif } from "@/components/marketing/brand-motif";
-import { DownloadCard } from "@/components/marketing/download-card";
-import { FaqList } from "@/components/marketing/faq-list";
-import { DeviceScreen } from "@/components/media/device-screen";
-import { BreadcrumbData } from "@/components/seo/breadcrumb-data";
-import { StructuredData } from "@/components/seo/structured-data";
-import {
-  Box,
-  Centered,
-  Grid,
-  HStack,
-  ReadableContent,
-  VStack,
-} from "@/components/ui/layout";
-import { FeatureGuideList } from "@/features/feature-guides/components/feature-guide-list";
+import { Bell, type LucideIcon, Mic, Users } from 'lucide-react';
+import Link from 'next/link';
+
+import { MarketingLayout } from '@/components/layout/marketing-layout';
+import { PageHero } from '@/components/layout/page-hero';
+import { Section } from '@/components/layout/section';
+import { UpdatedAt } from '@/components/layout/updated-at';
+import { CatScene } from '@/components/marketing/cat-scene';
+import { FaqSection } from '@/components/marketing/faq-section';
+import { ScreenPeek } from '@/components/media/screen-peek';
+import { StructuredData } from '@/components/seo/structured-data';
+import { WebPageData } from '@/components/seo/web-page-data';
+import { Doodle } from '@/components/sketch/doodle';
+import { SketchCard } from '@/components/sketch/sketch-card';
+import { Badge } from '@/components/ui/badge';
+import { buttonVariants } from '@/components/ui/button-variants';
+import { Grid, ReadableContent, VStack } from '@/components/ui/layout';
+import type { Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
+import { localizedPath } from '@/lib/public-routes';
+import { SITE_URL } from '@/lib/seo';
+import { cn } from '@/lib/utils';
+
+import { groupTones } from '../components/group-tones';
+import { GuideIcon } from '../components/guide-icon';
+import { GuideLink } from '../components/guide-link';
+import { GuideScreen } from '../components/guide-screen';
+import { ServiceTabs } from '../components/service-tabs';
 import {
   type FeatureGroupId,
   featureGuides,
   featuresHubUpdatedAt,
   getFeatureGroups,
-} from "@/features/feature-guides/data/feature-guides";
-import {
-  type GuideScreenKey,
-  getGuideScreen,
-} from "@/features/feature-guides/data/guide-screens";
-import { ServiceFeatureList } from "@/features/services/components/service-feature-list";
-import { ServiceJumpNav } from "@/features/services/components/service-jump-nav";
-import type { Locale } from "@/i18n/config";
-import { getMessages } from "@/i18n/messages";
-import { formatContentDate } from "@/lib/format-content-date";
-import { localizedPath } from "@/lib/public-routes";
-import { SITE_URL } from "@/lib/seo";
+  getFeatureGuide,
+  premiumOnlyGuides,
+} from '../data/feature-guides';
 
-const groupLeadScreens: Record<FeatureGroupId, GuideScreenKey> = {
-  plan: "todo-home",
-  memo: "memo-list",
-  friends: "nudge-banner",
-  daily: "reminder-inbox",
-  me: "customize-app-icon",
-};
+/** 묶음을 대표하는 가이드. 그 가이드의 첫 화면을 카드에 보여 준다. */
+const groupLeads = {
+  plan: 'todo-calendar',
+  memo: 'memo',
+  friends: 'nudge',
+  daily: 'reminders',
+  me: 'customize',
+} as const satisfies Record<FeatureGroupId, string>;
 
-const pillClass =
-  "inline-flex h-11 items-center rounded-full bg-card px-4 text-caption font-semibold text-gray-9 shadow-press-soft transition-colors hover:bg-brand-soft hover:text-brand-deep";
+/** 요약 문구(featureHub.summary)와 같은 순서 */
+const summaryIcons: LucideIcon[] = [Mic, Users, Bell];
 
 export function FeaturesHubPage({ locale }: { locale: Locale }) {
-  const messages = getMessages(locale);
-  const hub = messages.featureHub;
-  const guides = messages.featureGuides;
-  const groups = getFeatureGroups();
+  const { featureHub: hub, featureGuides: labels, services } = getMessages(locale);
   return (
-    <>
-      <BreadcrumbData locale={locale} path="/features" title={hub.title} />
+    <MarketingLayout locale={locale} path="/features">
+      <WebPageData
+        locale={locale}
+        path="/features"
+        type="CollectionPage"
+        name={hub.title}
+        description={hub.description}
+        dateModified={featuresHubUpdatedAt}
+      />
       <StructuredData
         data={{
-          "@context": "https://schema.org",
-          "@type": "ItemList",
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
           name: hub.title,
           itemListElement: featureGuides.map((guide, index) => ({
-            "@type": "ListItem",
+            '@type': 'ListItem',
             position: index + 1,
-            name: guides.guides[guide.slug].title,
-            url: `${SITE_URL}/${locale}${guide.path}`,
+            name: labels.guides[guide.slug].title,
+            url: `${SITE_URL}${localizedPath(locale, guide.path)}`,
           })),
         }}
       />
-      <MarketingLayout locale={locale} path="/features">
-        <ReadableContent render={<VStack gap={8} />} className="pt-8 md:pt-14">
-          <PageHeader
-            locale={locale}
-            kicker={hub.kicker}
-            title={hub.title}
-            description={hub.description}
-          >
-            <p className="text-caption text-gray-8">
-              {guides.updatedLabel}{" "}
-              <time dateTime={featuresHubUpdatedAt}>
-                {formatContentDate(featuresHubUpdatedAt, locale)}
-              </time>
-            </p>
-          </PageHeader>
-          <HStack
-            render={<nav aria-label={hub.groupsLabel} />}
-            wrap="wrap"
-            gap={2}
-          >
-            {groups.map(({ id }) => (
-              <a key={id} href={`#group-${id}`} className={pillClass}>
-                {hub.groups[id].title}
-              </a>
-            ))}
-            <a href="#screens" className={pillClass}>
-              {hub.screensTitle}
-            </a>
-          </HStack>
-        </ReadableContent>
-
-        <ReadableContent
-          render={<section aria-labelledby="summary-title" />}
-          className="mt-section-sm"
-        >
-          <VStack
-            gap={6}
-            className="relative overflow-hidden rounded-3xl bg-brand-soft p-6 sm:p-10"
-          >
-            <BrandMotif
-              motif="paw"
-              className="absolute -top-2 right-4 size-20 rotate-12 text-brand/10 sm:right-10"
+      <PageHero
+        locale={locale}
+        path="/features"
+        title={hub.title}
+        currentLabel={labels.breadcrumbLabel}
+        description={hub.description}
+        sceneTone="blue"
+        scene={
+          <CatScene pose="note">
+            <Doodle name="sun" fill="yellow" className="absolute top-7 right-[7%] w-24 lg:w-29" />
+            <Doodle name="cloud" className="absolute top-12 left-[6%] w-40 lg:w-49" />
+            <Doodle name="bird" className="absolute top-14 left-[47%] w-11" />
+            <Doodle
+              name="fish"
+              fill="orange"
+              className="absolute right-[6%] bottom-11 w-27 -rotate-6"
             />
-            <h2 id="summary-title" className="text-display-md text-ink">
-              {hub.summaryTitle}
-            </h2>
-            <Grid render={<ol />} columns={3} gap={4}>
-              {hub.summary.map((item, index) => (
-                <VStack
-                  key={item.title}
-                  render={<li />}
-                  gap={3}
-                  className="rounded-xl bg-card p-5 shadow-card"
-                >
-                  <Centered className="size-10 rounded-full bg-brand font-display text-title text-primary-foreground shadow-press-brand">
-                    {index + 1}
-                  </Centered>
-                  <h3 className="text-title text-ink">{item.title}</h3>
-                  <p className="text-gray-9">{item.body}</p>
-                </VStack>
-              ))}
-            </Grid>
-          </VStack>
-        </ReadableContent>
+          </CatScene>
+        }
+      >
+        <UpdatedAt locale={locale} label={labels.updatedLabel} date={featuresHubUpdatedAt} />
+      </PageHero>
 
-        <ReadableContent render={<VStack gap={20} />} className="mt-section">
-          {groups.map((group, index) => {
-            const text = hub.groups[group.id];
-            const lead = getGuideScreen(locale, groupLeadScreens[group.id]);
+      <Section title={hub.summaryTitle}>
+        <Grid render={<ul />} columns={3} className="gap-x-10 gap-y-8">
+          {hub.summary.map((item, index) => {
+            const Icon = summaryIcons[index];
             return (
-              <Box
-                key={group.id}
-                render={
-                  <section
-                    id={`group-${group.id}`}
-                    aria-labelledby={`group-${group.id}-title`}
-                  />
-                }
-                className="grid scroll-mt-24 gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12"
-              >
-                <VStack gap={3} className="lg:sticky lg:top-24 lg:self-start">
-                  <HStack align="center" gap={2} className="text-brand-deep">
-                    <span className="font-display text-title-lg tabular-nums">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <BrandMotif motif="paw" className="size-4" />
-                  </HStack>
-                  <p className="font-hand text-hand-lg text-brand-deep">
-                    {text.hand}
-                  </p>
-                  <h2
-                    id={`group-${group.id}-title`}
-                    className="-mt-1 text-display-md text-ink"
-                  >
-                    {text.title}
-                  </h2>
-                  <p className="text-gray-9">{text.body}</p>
-                  <Box className="mt-4 hidden w-44 lg:block">
-                    <DeviceScreen
-                      device={lead.device}
-                      src={lead.src}
-                      width={lead.width}
-                      height={lead.height}
-                      alt=""
-                      sizes="176px"
-                    />
-                  </Box>
-                </VStack>
-                <FeatureGuideList
-                  locale={locale}
-                  guides={group.guides}
-                  placement="features_hub"
-                  columns={2}
-                  className="content-start"
-                />
-              </Box>
+              <VStack key={item.title} render={<li />} gap={2}>
+                {Icon && <Icon aria-hidden="true" className="mb-1 size-7" />}
+                <h3 className="text-title">{item.title}</h3>
+                <p className="text-muted-foreground">{item.body}</p>
+              </VStack>
             );
           })}
-        </ReadableContent>
+        </Grid>
+      </Section>
 
-        <ReadableContent
-          render={<section id="screens" aria-labelledby="screens-title" />}
-          className="mt-section scroll-mt-24"
-        >
-          <VStack gap={5} className="mb-12">
-            <h2 id="screens-title" className="text-display-md text-ink">
-              {hub.screensTitle}
-            </h2>
-            <p className="max-w-reading text-body-lg text-gray-9">
-              {hub.screensDescription}
-            </p>
-            <p className="text-caption text-gray-8">
-              {messages.services.screenshotNote}
-            </p>
-            <ServiceJumpNav locale={locale} />
-          </VStack>
-          <ServiceFeatureList locale={locale} />
-        </ReadableContent>
+      <ReadableContent gutter="card" className="grid gap-8">
+        {getFeatureGroups().map((group, index) => (
+          <FeatureGroupCard
+            key={group.id}
+            locale={locale}
+            group={group}
+            screenFirst={index % 2 === 0}
+          />
+        ))}
+      </ReadableContent>
 
-        <ReadableContent
+      <Section title={hub.screensTitle} description={hub.screensDescription}>
+        <ServiceTabs locale={locale} />
+        <p className="text-caption text-muted-foreground">{services.screenshotNote}</p>
+      </Section>
+
+      <ReadableContent gutter="card">
+        <SketchCard
+          tone="night"
           render={<section aria-labelledby="compare-title" />}
-          className="mt-section"
+          className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 px-inset py-[clamp(2rem,4vw,3.125rem)]"
         >
-          <HStack
-            data-surface="inverse"
-            wrap="wrap"
-            align="center"
-            justify="between"
-            gap={6}
-            className="rounded-3xl bg-ink p-6 text-cream sm:p-10"
+          <VStack gap={2} className="max-w-2xl">
+            <h2 id="compare-title" className="text-display-md">
+              {hub.compareTitle}
+            </h2>
+            <p className="opacity-85">{hub.compareBody}</p>
+          </VStack>
+          <Link
+            href={localizedPath(locale, '/compare')}
+            className={buttonVariants({ variant: 'accent' })}
           >
-            <VStack gap={3} className="max-w-reading">
-              <HStack align="center" gap={3}>
-                <Scale
-                  aria-hidden="true"
-                  className="size-10 rounded-lg bg-brand p-2 text-ink"
-                />
-                <h2 id="compare-title" className="text-display-md">
-                  {hub.compareTitle}
-                </h2>
-              </HStack>
-              <p className="text-body-lg opacity-85">{hub.compareBody}</p>
-            </VStack>
-            <Link
-              href={localizedPath(locale, "/compare")}
-              className="inline-flex h-14 items-center gap-2 rounded-full bg-primary px-7 font-semibold text-primary-foreground shadow-press-brand transition-transform hover:-translate-y-px active:translate-y-0.5 active:shadow-none"
-            >
-              {hub.compareLink}
-              <ArrowRight aria-hidden="true" className="size-5" />
-            </Link>
-          </HStack>
-        </ReadableContent>
+            {hub.compareLink}
+          </Link>
+        </SketchCard>
+      </ReadableContent>
 
-        <ReadableContent
-          render={<section aria-labelledby="faq-title" />}
-          size="narrow"
-          className="mt-section"
-        >
-          <h2 id="faq-title" className="mb-8 text-display-md text-ink">
-            {guides.faqTitle}
-          </h2>
-          <FaqList items={hub.faq} />
-        </ReadableContent>
+      <FaqSection locale={locale} title={labels.faqTitle} items={hub.faq} />
+    </MarketingLayout>
+  );
+}
 
-        <ReadableContent className="mt-section-sm">
-          <DownloadCard locale={locale} />
-        </ReadableContent>
-      </MarketingLayout>
-    </>
+interface FeatureGroupCardProps {
+  locale: Locale;
+  group: ReturnType<typeof getFeatureGroups>[number];
+  /** 넓은 화면에서 앱 화면을 왼쪽에 둔다. */
+  screenFirst: boolean;
+}
+
+function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps) {
+  const { featureHub: hub, featureGuides: labels } = getMessages(locale);
+  const text = hub.groups[group.id];
+  const lead = getFeatureGuide(groupLeads[group.id]);
+  const titleId = `group-${group.id}-title`;
+  return (
+    <SketchCard
+      id={`group-${group.id}`}
+      tone={groupTones[group.id]}
+      render={<section aria-labelledby={titleId} />}
+      className={cn(
+        'grid gap-x-10 px-inset',
+        screenFirst ? 'md:grid-cols-[18rem_minmax(0,1fr)]' : 'md:grid-cols-[minmax(0,1fr)_18rem]',
+      )}
+    >
+      <VStack className="py-[clamp(1.75rem,3.2vw,2.75rem)]">
+        <p className="font-display text-display-sm font-bold">{text.hand}</p>
+        <h2 id={titleId} className="mt-1 text-display-md">
+          {text.title}
+        </h2>
+        <p className="mt-2 max-w-2xl">{text.body}</p>
+        <Grid render={<ul />} className="mt-5 gap-x-7 gap-y-1.5 lg:grid-cols-2">
+          {group.guides.map((guide) => (
+            <li key={guide.slug}>
+              <GuideLink
+                locale={locale}
+                guide={guide}
+                placement="features_hub"
+                className="group flex min-h-19 items-start gap-3.5 py-2.5"
+              >
+                <GuideIcon slug={guide.slug} className="mt-0.5 size-5.5 shrink-0" />
+                <span className="min-w-0">
+                  <span className="flex flex-wrap items-center gap-2 text-body-lg leading-snug font-bold underline-offset-4 group-hover:underline">
+                    {labels.guides[guide.slug].label}
+                    {premiumOnlyGuides.has(guide.slug) && (
+                      <Badge className="bg-foreground text-background">{hub.premiumBadge}</Badge>
+                    )}
+                  </span>
+                  <span className="mt-0.5 block text-caption">
+                    {labels.guides[guide.slug].cardDescription}
+                  </span>
+                </span>
+              </GuideLink>
+            </li>
+          ))}
+        </Grid>
+      </VStack>
+      <ScreenPeek className={cn('h-80 self-end md:h-105', screenFirst && 'md:order-first')}>
+        <GuideScreen
+          locale={locale}
+          screen={lead.screens[0]}
+          alt={labels.guides[lead.slug].screens[0].alt}
+          sizes="262px"
+          className={cn('w-64', screenFirst ? '-rotate-2' : 'rotate-2')}
+        />
+      </ScreenPeek>
+    </SketchCard>
   );
 }

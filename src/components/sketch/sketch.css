@@ -1,0 +1,141 @@
+/* 손그림 선·종이·색연필 결. 색이 있는 선은 라이트·다크 SVG 한 쌍을 변수로 바꾸고, 한 색 선은 mask로 칠한다. */
+:root {
+  --sketch-frame: url('./assets/frame.svg');
+  --sketch-button: url('./assets/button.svg');
+  --sketch-phone: url('./assets/phone.svg');
+  --sketch-spiral: url('./assets/spiral.svg');
+  --sketch-grid: url('./assets/grid.svg');
+}
+
+.dark {
+  --sketch-frame: url('./assets/frame-dark.svg');
+  --sketch-button: url('./assets/button-dark.svg');
+  --sketch-phone: url('./assets/phone-dark.svg');
+  --sketch-spiral: url('./assets/spiral-dark.svg');
+  --sketch-grid: url('./assets/grid-dark.svg');
+}
+
+@utility sketch-frame {
+  --sketch-frame-width: 2.75rem;
+  position: relative;
+  border-radius: calc(var(--sketch-frame-width) * 0.58);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border: 1px solid transparent;
+    border-image: var(--sketch-frame) 48 / var(--sketch-frame-width) / 5px stretch;
+  }
+}
+
+@utility sketch-frame-sm {
+  --sketch-frame-width: 1.875rem;
+}
+
+@utility sketch-button {
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  border-image: var(--sketch-button) 23 / 1.25rem / 3px stretch;
+}
+
+@utility sketch-phone {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    border: 1px solid transparent;
+    border-image: var(--sketch-phone) 100 / var(--sketch-phone-width, 24cqw) / 3px stretch;
+  }
+}
+
+@utility sketch-rule {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 8px;
+    pointer-events: none;
+    background-color: var(--rule);
+    mask: url('./assets/line.svg') 0 50% / 1600px 8px repeat-x;
+  }
+
+  &:nth-child(even)::after {
+    mask-position-x: -420px;
+  }
+}
+
+@utility sketch-underline {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.25rem;
+    height: 8px;
+    pointer-events: none;
+    background-color: currentColor;
+    opacity: 0.55;
+    mask: url('./assets/line.svg') 0 50% / 1100px 8px repeat-x;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+@utility sketch-squiggle {
+  mask: url('./assets/squiggle.svg') 0 0 / 100% 100% no-repeat;
+  background-color: var(--brand);
+}
+
+@utility sketch-loop {
+  mask: url('./assets/loop.svg') 0 0 / 100% 100% no-repeat;
+  background-color: var(--stamp);
+}
+
+@utility sketch-ring {
+  mask: url('./assets/ring.svg') 0 0 / 100% 100% no-repeat;
+  background-color: currentColor;
+}
+
+@utility sketch-spiral {
+  background: var(--sketch-spiral) 0 0 / 60px 176px no-repeat space;
+}
+
+@utility crayon-texture {
+  background-image: url('./assets/crayon.svg');
+  background-size: 700px;
+}
+
+/* 바로 위 바탕과 만나는 경계를 색연필로 칠한 듯 거칠게 뜯는다. 바탕색은 부모 것을 물려받는다. */
+@utility torn-top {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(100% - 2px);
+    height: 30px;
+    pointer-events: none;
+    background-color: inherit;
+    mask: url('./assets/torn-edge.svg') 50% 0 / 1440px 30px repeat-x;
+  }
+}
+
+/* 오려 붙인 스티커처럼 그림 둘레에 흰 여백을 남긴다. */
+@utility cutout {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff)
+    drop-shadow(0 -3px 0 #fff) drop-shadow(0 8px 8px rgb(24 16 40 / 0.28));
+}
