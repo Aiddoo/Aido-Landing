@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { once } from 'es-toolkit';
 import { ImageResponse } from 'next/og';
 import type { CSSProperties } from 'react';
 import sharp from 'sharp';
@@ -17,15 +18,20 @@ export const ogImageContentType = 'image/png';
 const asset = (path: string) => join(process.cwd(), path);
 const toDataUri = (type: string, data: Buffer) => `data:${type};base64,${data.toString('base64')}`;
 
-// ImageResponse는 woff2를 읽지 못한다(docs/rendering-seo.md).
-const [aidoHand, wantedSans, logo, back, front, phone] = await Promise.all([
-  readFile(asset('assets/og/AidoHand-Bold.woff')),
-  readFile(asset('assets/og/WantedSans-SemiBold.woff')),
-  readFile(asset('public/logo.png')).then((data) => toDataUri('image/png', data)),
-  readFile(asset('assets/og/back.png')).then((data) => toDataUri('image/png', data)),
-  readFile(asset('assets/og/front.png')).then((data) => toDataUri('image/png', data)),
-  readFile(asset('assets/og/phone.svg')).then((data) => toDataUri('image/svg+xml', data)),
-]);
+/**
+ * 초대 코드 화면도 metadata를 만들며 이 모듈을 불러오지만, 배포된 서버 함수에는 assets가 없다.
+ * 그래서 그릴 때 읽는다. ImageResponse는 woff2를 읽지 못한다(docs/rendering-seo.md).
+ */
+const readAssets = once(() =>
+  Promise.all([
+    readFile(asset('assets/og/AidoHand-Bold.woff')),
+    readFile(asset('assets/og/WantedSans-SemiBold.woff')),
+    readFile(asset('public/logo.png')).then((data) => toDataUri('image/png', data)),
+    readFile(asset('assets/og/back.png')).then((data) => toDataUri('image/png', data)),
+    readFile(asset('assets/og/front.png')).then((data) => toDataUri('image/png', data)),
+    readFile(asset('assets/og/phone.svg')).then((data) => toDataUri('image/svg+xml', data)),
+  ]),
+);
 
 // globals.css의 라이트 모드 색
 const ink = '#2f2740';
@@ -70,6 +76,7 @@ export async function renderOgImage({
   screenSrc,
   size = ogImageSize,
 }: OgImageContent) {
+  const [aidoHand, wantedSans, logo, back, front, phone] = await readAssets();
   const { meta } = getMessages(locale);
   const heading = layoutTitle(title);
   const layer = { position: 'absolute', left: 0, top: 0, ...ogImageSize } as const;
@@ -88,7 +95,7 @@ export async function renderOgImage({
         }}
       >
         <img src={back} alt="" style={layer} />
-        <Phone screen={await readScreen(screenSrc)} />
+        <Phone frame={phone} screen={await readScreen(screenSrc)} />
         <img src={front} alt="" style={layer} />
         <div
           style={{
@@ -143,7 +150,7 @@ function Lines({ lines, style }: { lines: string[]; style: CSSProperties }) {
   );
 }
 
-function Phone({ screen }: { screen: string }) {
+function Phone({ frame, screen }: { frame: string; screen: string }) {
   const { width, height, inset } = PHONE;
   return (
     <div
@@ -165,7 +172,7 @@ function Phone({ screen }: { screen: string }) {
         style={{ position: 'absolute', left: inset, top: inset, borderRadius: 40 }}
       />
       <img
-        src={phone}
+        src={frame}
         alt=""
         width={width}
         height={height}
