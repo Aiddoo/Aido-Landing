@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
 
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
-import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { locales } from '@/i18n/config';
 import { localizedPath } from '@/lib/public-routes';
 import {
@@ -66,17 +65,22 @@ describe('검색 엔진과 AI가 읽는 파일', () => {
       }
   });
 
-  it.each(locales)('llms.txt와 %s 피드가 모든 가이드를 담는다', async (locale) => {
-    const [llms, feed] = await Promise.all([
-      readBuild('server/app/llms.txt.body'),
-      readBuild(`server/app/${locale}/feed.xml.body`),
-    ]);
-    expect(feed).toMatch(/^<\?xml[^>]*\?>\s*<rss version="2\.0"/);
-    for (const { path } of [...featureGuides, releaseHighlights[0]])
-      expect(llms).toContain(`(${SITE_URL}${localizedPath(locale, path)})`);
-    for (const { path } of featureGuides)
-      expect(feed).toContain(`<link>${SITE_URL}${localizedPath(locale, path)}</link>`);
-  });
+  it.each(locales)(
+    'llms.txt는 %s 공개 페이지로, 피드는 각 기능 가이드로 이어진다',
+    async (locale) => {
+      const [llms, feed] = await Promise.all([
+        readBuild('server/app/llms.txt.body'),
+        readBuild(`server/app/${locale}/feed.xml.body`),
+      ]);
+      expect(feed).toMatch(/^<\?xml[^>]*\?>\s*<rss version="2\.0"/);
+      for (const path of indexedPaths) {
+        expect(llms).toContain(`(${SITE_URL}${localizedPath(locale, path)})`);
+      }
+      for (const { path } of featureGuides) {
+        expect(feed).toContain(`<link>${SITE_URL}${localizedPath(locale, path)}</link>`);
+      }
+    },
+  );
 
   it('사이트 소유 확인 파일을 지우지 않는다', async () => {
     const files = (await readdir('public')).filter((file) => /^(google|naver).*\.html$/.test(file));

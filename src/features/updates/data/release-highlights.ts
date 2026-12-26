@@ -10,7 +10,7 @@ export const releaseHighlights = [
     version: '1.19.0',
     slug: '1-19-0',
     path: '/patch-notes/1-19-0',
-    updatedAt: '2026-12-23',
+    updatedAt: '2026-12-26',
     title: {
       ko: '글로 쓰면 날짜가 채워지고, 검색으로 바로 찾아요',
       en: 'Type a date in the title, find any to-do with search',
@@ -253,7 +253,7 @@ export const releaseHighlights = [
     version: '1.18.0',
     slug: '1-18-0',
     path: '/patch-notes/1-18-0',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     title: {
       ko: '먼저 할 일에 깃발을 달고, 알림을 받을 때를 골라요',
       en: 'Flag what matters and choose when to get a reminder',
@@ -397,7 +397,7 @@ export const releaseHighlights = [
     version: '1.17.0',
     slug: '1-17-0',
     path: '/patch-notes/1-17-0',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     title: {
       ko: '캘린더 일정, 아이두로 쉽게 옮겨 보세요',
       en: 'Move your calendar events to Aido, the easy way',
@@ -650,7 +650,7 @@ export const releaseHighlights = [
     version: '1.16.0',
     slug: '1-16-0',
     path: '/patch-notes/1-16-0',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     title: {
       ko: '이유를 보여 주는 AI 제안, 차트로 보는 AI 리포트',
       en: 'AI suggestions that show why, AI reports in charts',
@@ -885,7 +885,7 @@ export const releaseHighlights = [
     version: '1.15.0',
     slug: '1-15-0',
     path: '/patch-notes/1-15-0',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     title: {
       ko: '말로 할 일 만들기와 회의 녹음 요약',
       en: 'Speak to add and AI meeting summaries',

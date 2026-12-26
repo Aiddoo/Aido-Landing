@@ -7,7 +7,7 @@ import {
 } from '../domains/update.model.ts';
 
 /** 이미 공개한 문안을 고친 날. 새 버전을 더할 때는 바꾸지 않는다. */
-export const PATCH_NOTES_EDITED_AT = '2026-12-25';
+export const PATCH_NOTES_EDITED_AT = '2026-12-26';
 
 /** 두 스토어에 공개되면 submittedOn을 실제 출시일로 바꾸고 releaseNotes로 옮긴다. */
 export const reviewSubmissions: ReviewSubmission[] = [];

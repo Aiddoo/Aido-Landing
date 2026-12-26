@@ -60,12 +60,13 @@ VERCEL_ENV=production VERCEL=1 NEXT_PUBLIC_GA_MEASUREMENT_ID=G-TEST123 \
 pnpm fonts:usage
 # 2. Generate slices and the WOFF files for next/og, then check.
 python3 -m venv /tmp/aido-font-tools
-/tmp/aido-font-tools/bin/pip install 'fonttools[woff]==4.66.1'
+/tmp/aido-font-tools/bin/pip install 'fonttools[woff]==4.69.1'
 rm public/fonts/*.woff2
 /tmp/aido-font-tools/bin/python scripts/generate-fonts.py
 pnpm test tests/assets/fonts.test.ts
 ```
 
+Use the pinned version to keep the embedded license and attribution records in each subset.
 When only text changes, step 2 alone keeps every glyph available (new characters fall into
 `rest`); re-run step 1 when a page's copy changes noticeably, so that page does not download
 `rest`. The generator refuses files over 300KiB and hash collisions. Python/fontTools and

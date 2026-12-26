@@ -45,13 +45,14 @@ import { cn } from '@/lib/utils';
 
 import { ReleaseScreen } from '../components/release-screen';
 import { releaseNotes } from '../data/patch-notes';
-import type { ReleaseHighlight } from '../data/release-highlights';
+import { type ReleaseHighlight, releaseHighlights } from '../data/release-highlights';
 import { releaseScreenFiles } from '../data/release-screens';
-import type {
-  HighlightComparison,
-  HighlightIcon,
-  HighlightScreen,
-  HighlightSection,
+import {
+  type HighlightComparison,
+  type HighlightIcon,
+  type HighlightScreen,
+  type HighlightSection,
+  ReleaseHighlightPolicy,
 } from '../domains/release-highlight.model';
 
 const PLANS_ID = 'plans';
@@ -67,9 +68,14 @@ export interface ReleaseHighlightsPageProps {
 
 /** 큰 앱 업데이트를 실제 화면과 함께 소개한다. 전체 변경 목록은 패치노트가 맡는다. */
 export function ReleaseHighlightsPage({ locale, highlight }: ReleaseHighlightsPageProps) {
-  const labels = getMessages(locale).releaseHighlights;
+  const { releaseHighlights: labels, patchNotes } = getMessages(locale);
   const release = releaseNotes.find((item) => item.version === highlight.version);
-  if (!release) throw new Error(`${highlight.version} is not released`);
+  if (!release) {
+    throw new Error(`${highlight.version} is not released`);
+  }
+
+  const { older, newer } = ReleaseHighlightPolicy.neighbors(releaseHighlights, highlight.version);
+
   return (
     <MarketingLayout locale={locale} path={highlight.path}>
       <WebPageData
@@ -102,7 +108,10 @@ export function ReleaseHighlightsPage({ locale, highlight }: ReleaseHighlightsPa
           </Centered>
         }
       >
-        <UpdatedAt locale={locale} label={labels.releasedLabel} date={release.date} />
+        <HStack wrap="wrap" className="gap-x-5 gap-y-1">
+          <UpdatedAt locale={locale} label={labels.releasedLabel} date={release.date} />
+          <UpdatedAt locale={locale} label={patchNotes.updatedLabel} date={highlight.updatedAt} />
+        </HStack>
       </PageHero>
       <VStack className="gap-8">
         <Contents locale={locale} highlight={highlight} />
@@ -118,7 +127,17 @@ export function ReleaseHighlightsPage({ locale, highlight }: ReleaseHighlightsPa
       </VStack>
       <PlansSection locale={locale} highlight={highlight} />
       <SplitSection title={labels.allNotesTitle}>
-        <VStack align="start" gap={3}>
+        <VStack render={<nav aria-label={labels.allNotesTitle} />} align="start" gap={3}>
+          {older && (
+            <TextLink locale={locale} path={older.path}>
+              {labels.older} · {older.version} · {older.title[locale]}
+            </TextLink>
+          )}
+          {newer && (
+            <TextLink locale={locale} path={newer.path}>
+              {labels.newer} · {newer.version} · {newer.title[locale]}
+            </TextLink>
+          )}
           <p className="text-muted-foreground">{labels.allNotesDescription}</p>
           <TextLink locale={locale} path="/patch-notes">
             {labels.allNotesLink}

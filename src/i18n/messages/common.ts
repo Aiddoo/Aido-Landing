@@ -93,9 +93,9 @@ export type CommonMessages = {
 export const commonMessages: Localized<CommonMessages> = {
   ko: {
     meta: {
-      title: '아이두 | 친구와 함께 쓰는 AI 할\u00a0일 관리 앱',
+      title: '아이두(Aido) | 친구와 함께 쓰는 AI 할\u00a0일 관리 앱',
       description:
-        '아이두는 말이나 메모로 투두 리스트를 만드는 할\u00a0일 관리 앱이에요. AI가 날짜와 시간, 반복 주기를 채워요. 원하는 할\u00a0일만 친구와 공유하고 서로 콕 찔러 응원해\u00a0보세요.',
+        '아이두는 말이나 메모를 할\u00a0일로 정리하는 AI 플래너예요. 주간·월간 캘린더에서 일정을 확인하고 원하는 일만 친구와 공유하세요. App\u00a0Store와 Google\u00a0Play에서 무료로 받아 보세요.',
       openGraphTitle: '아이두 | 혼자 하면 미루고, 같이 하면 끝내요',
       openGraphDescription:
         '말하면 AI가 할\u00a0일로 정리하고, 친구가 콕 찔러 응원해요. 친구를 초대하면 발자국이\u00a0찍혀요.',
@@ -184,9 +184,9 @@ export const commonMessages: Localized<CommonMessages> = {
   },
   en: {
     meta: {
-      title: 'Aido | AI To-Do List App for Friends',
+      title: 'Aido | AI To-Do List App with Calendar and Task Sharing',
       description:
-        'Turn speech and notes into tasks with Aido. AI adds dates, times and repeat schedules. Share selected to-dos with friends and cheer each other on with nudges.',
+        'Aido turns speech and notes into tasks. Plan your week on a calendar and share selected tasks with friends. Download free on the App Store or Google Play.',
       openGraphTitle: 'Aido | Put it off alone. Get it done together.',
       openGraphDescription:
         'Say it and AI turns it into a to-do. Friends nudge you along. Invite a friend and collect paw\u00a0prints.',

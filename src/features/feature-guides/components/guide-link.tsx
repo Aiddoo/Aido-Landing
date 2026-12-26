@@ -1,11 +1,14 @@
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
+import { Badge } from '@/components/ui/badge';
 import { AnalyticsPolicy, type GuidePlacement } from '@/features/analytics/domains/analytics.model';
 import type { Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
 
-import type { FeatureGuide } from '../data/feature-guides';
+import { type FeatureGuide, premiumOnlyGuides } from '../data/feature-guides';
+import { GuideIcon } from './guide-icon';
 
 export type GuideLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'locale'> & {
   locale: Locale;
@@ -26,5 +29,32 @@ export function GuideLink({ locale, guide, placement, ...props }: GuideLinkProps
       })}
       {...props}
     />
+  );
+}
+
+type GuideSummaryLinkProps = Pick<GuideLinkProps, 'locale' | 'guide' | 'placement'>;
+
+export function GuideSummaryLink({ locale, guide, placement }: GuideSummaryLinkProps) {
+  const { featureHub, featureGuides } = getMessages(locale);
+  const content = featureGuides.guides[guide.slug];
+
+  return (
+    <GuideLink
+      locale={locale}
+      guide={guide}
+      placement={placement}
+      className="group flex min-h-19 items-start gap-3.5 py-2.5"
+    >
+      <GuideIcon slug={guide.slug} className="mt-0.5 size-5.5 shrink-0" />
+      <span className="min-w-0">
+        <span className="flex flex-wrap items-center gap-2 text-body-lg leading-snug font-bold underline-offset-4 group-hover:underline">
+          {content.label}
+          {premiumOnlyGuides.has(guide.slug) && (
+            <Badge className="bg-foreground text-background">{featureHub.premiumBadge}</Badge>
+          )}
+        </span>
+        <span className="mt-0.5 block text-caption">{content.cardDescription}</span>
+      </span>
+    </GuideLink>
   );
 }

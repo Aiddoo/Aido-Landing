@@ -12,13 +12,13 @@ import { languageTags, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { resolveLocale } from '@/i18n/resolve-locale';
 import {
-  APP_STORE_URL,
   buildSocialMetadata,
   INSTAGRAM_URL,
+  languageAlternates,
   LINK_HUB_URL,
-  PLAY_STORE_URL,
   SITE_NAME,
   SITE_URL,
+  structuredDataIds,
   YOUTUBE_URL,
 } from '@/lib/seo';
 
@@ -43,11 +43,7 @@ export async function generateMetadata({
     description: messages.meta.description,
     alternates: {
       canonical: `/${locale}`,
-      languages: {
-        ko: '/ko',
-        en: '/en',
-        'x-default': '/ko',
-      },
+      languages: languageAlternates(''),
     },
     ...buildSocialMetadata({
       locale,
@@ -66,16 +62,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const organizationJsonLd: WithContext<Organization> = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': `${SITE_URL}/#organization`,
+    '@id': structuredDataIds.organization,
     name: messages.footer.companyValue,
     alternateName: locale === 'ko' ? 'RedBand' : '레드밴드',
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
-    sameAs: [YOUTUBE_URL, INSTAGRAM_URL, LINK_HUB_URL, APP_STORE_URL, PLAY_STORE_URL],
-    founder: {
-      '@type': 'Person',
-      name: messages.footer.representativeValue,
-    },
+    sameAs: [YOUTUBE_URL, INSTAGRAM_URL, LINK_HUB_URL],
     email: messages.footer.inquiryValue,
   };
 
@@ -83,10 +75,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE_NAME,
-    '@id': `${SITE_URL}/#website`,
+    '@id': structuredDataIds.website,
     url: SITE_URL,
     alternateName: ['아이두', 'Aido'],
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': structuredDataIds.organization },
     description: messages.meta.description,
     inLanguage: languageTags[locale],
   };

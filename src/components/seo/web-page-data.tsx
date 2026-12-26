@@ -1,6 +1,6 @@
 import { languageTags, type Locale } from '@/i18n/config';
 import { localizedPath, type PublicPath } from '@/lib/public-routes';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, structuredDataIds } from '@/lib/seo';
 
 import { StructuredData } from './structured-data';
 
@@ -35,8 +35,8 @@ export function WebPageData({
         ...page,
         ...(datePublished && { datePublished }),
         inLanguage: languageTags[locale],
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        about: { '@id': `${SITE_URL}/#app` },
+        isPartOf: { '@id': structuredDataIds.website },
+        about: { '@id': structuredDataIds.app },
       }}
     />
   );

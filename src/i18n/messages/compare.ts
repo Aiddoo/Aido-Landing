@@ -41,12 +41,12 @@ export const compareMessages: Localized<CompareMessages> = {
   ko: {
     compare: {
       title: '할\u00a0일 앱 비교: 투두메이트, TickTick, Todoist와\u00a0아이두',
-      metaTitle: '투두메이트·TickTick·Todoist 비교, 나에게 맞는 할\u00a0일 앱\u00a0고르기',
+      metaTitle: '할\u00a0일 앱 비교: 투두메이트·TickTick·Todoist와 아이두',
       description:
-        '투두메이트, TickTick, Todoist와 아이두의 친구 기능·AI·날씨·달력·지원 기기·요금 방식을 각 앱의 공식 정보로\u00a0비교했어요.',
+        '투두메이트 대안을 찾고 있나요? 아이두와 투두메이트, TickTick, Todoist에서 할\u00a0일을 공유하는 방식이 어떻게 다른지 살펴보세요. AI 입력과 캘린더, 요금제도 비교했어요.',
       checkedLabel: '공식 정보 확인일',
       intro: [
-        '아이두는 친구와 함께 할\u00a0일을 끝내는 앱이에요. 친구가 콕 찔러 응원하고, 말하면 AI가 할\u00a0일로 나누고, 날씨가 바뀌면 계획을 옮기자고 알려\u00a0줘요.',
+        '아이두는 각자 할\u00a0일을 관리하면서 원하는 일만 친구에게 공개하는 앱이에요. 함께 운동하는 습관을 들이려면 친구 피드와 응원 기능을 살펴보세요. 팀원과 업무를 나눌 때는 목록이나 프로젝트를 공유하는 방식이 중요해요.',
         '아래 표는 각 앱의 공식 웹사이트와 App Store 소개에 적힌 내용으로 정리했어요. 공식 페이지에서 찾지 못한 기능은 ‘확인 안 됨’으로\u00a0표시했어요.',
       ],
       tableTitle: '기능 한눈에 비교',
@@ -62,7 +62,7 @@ export const compareMessages: Localized<CompareMessages> = {
         [
           {
             feature: '친구 할\u00a0일 보기',
-            aido: '친구 피드',
+            aido: '내가 공개한 할\u00a0일만 친구 피드에 표시',
             todomate: '팔로우·피드',
             ticktick: '목록 공유',
             todoist: '프로젝트 공유',
@@ -117,7 +117,7 @@ export const compareMessages: Localized<CompareMessages> = {
           },
           {
             feature: '달력 보기',
-            aido: '주·월',
+            aido: '주간·월간 보기',
             todomate: '지원',
             ticktick: '연·월·주·여러 날',
             todoist: '캘린더 레이아웃(Pro)',
@@ -214,7 +214,7 @@ export const compareMessages: Localized<CompareMessages> = {
         {
           question: '다른 곳에 적어 둔 일정과 목록을 옮길 수\u00a0있나요?',
           answer:
-            '네. 기기 캘린더의 일정을 골라 할\u00a0일로 한 번에 가져올 수 있어요. 따로 적어 둔 목록은 여러 줄을 그대로 붙여 넣으면 한 줄에 하나씩, 한 번에 10개까지 할\u00a0일이\u00a0돼요.',
+            '기기 캘린더에서 고른 일정을 아이두에 할\u00a0일로 복사해요. 원래 일정을 나중에 바꿔도 아이두에 자동으로 반영되지는 않아요. 따로 적어 둔 목록은 한 줄에 하나씩 최대 10개까지 붙여 넣으세요.',
         },
         {
           question: '아이두는 무료인가요?',
@@ -227,12 +227,12 @@ export const compareMessages: Localized<CompareMessages> = {
   en: {
     compare: {
       title: 'To-do apps compared: todo mate, TickTick, Todoist and\u00a0Aido',
-      metaTitle: 'todo mate vs TickTick vs Todoist: choosing a to-do\u00a0app',
+      metaTitle: 'To-do apps compared: todo mate, TickTick and Todoist',
       description:
-        'Friend features, AI, weather, calendars, platforms and pricing in Aido, todo mate, TickTick and Todoist, based on each app’s official\u00a0information.',
+        'Looking for a todo mate alternative? Compare how Aido, todo mate, TickTick and Todoist handle sharing, AI input, calendars and pricing.',
       checkedLabel: 'Official info checked on',
       intro: [
-        'Aido is a to-do app you finish things with friends in. Friends cheer you on with a nudge, AI turns what you say into to-dos, and weather briefings tell you when to move a\u00a0plan.',
+        'Aido lets you keep your own list and share selected tasks with friends. For a workout habit, look at how you can encourage each other. For a team project, compare how each app shares lists or projects.',
         'The table below is based on each app’s official website and App Store listing. Features we couldn’t find on official pages are marked\u00a0“Not found”.',
       ],
       tableTitle: 'Features at a glance',
@@ -248,7 +248,7 @@ export const compareMessages: Localized<CompareMessages> = {
         [
           {
             feature: 'See friends’ to-dos',
-            aido: 'Friend feed',
+            aido: 'Only tasks you share appear in friends’ feeds',
             todomate: 'Follow + feed',
             ticktick: 'Shared lists',
             todoist: 'Shared projects',
@@ -303,7 +303,7 @@ export const compareMessages: Localized<CompareMessages> = {
           },
           {
             feature: 'Calendar views',
-            aido: 'Week, month',
+            aido: 'Weekly and monthly views',
             todomate: 'Yes',
             ticktick: 'Year, month, week,\u00a0multi-day',
             todoist: 'Calendar layout (Pro)',
@@ -400,7 +400,7 @@ export const compareMessages: Localized<CompareMessages> = {
         {
           question: 'Can I bring over my existing schedule and\u00a0lists?',
           answer:
-            'Yes. Pick events from your device calendar and import them as to-dos in one go. For lists kept elsewhere, paste several lines to create up to 10 to-dos at once, one per\u00a0line.',
+            'Aido copies selected events from your device calendar into your to-do list. Later changes to the original events don’t sync. For a list from another app, paste up to 10 tasks at a time, one per line.',
         },
         {
           question: 'Is Aido free?',

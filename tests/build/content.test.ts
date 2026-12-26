@@ -43,12 +43,18 @@ describe.each(locales)('%s 본문', (locale) => {
     // Given
     const page = await readPage(locale, '');
 
+    // When
+    const app = structured(page, 'MobileApplication');
+    const features = collectTexts(app?.featureList);
+
     // Then
-    expect(structured(page, 'MobileApplication')).toMatchObject({
+    expect(app).toMatchObject({
       softwareVersion: releaseNotes[0].version,
       installUrl: [APP_STORE_URL, PLAY_STORE_URL],
-      featureList: messages.home.appFeatures,
+      description: messages.home.hero.description,
     });
+    expect(features.length).toBeGreaterThan(0);
+    expect(missingTexts(page, features)).toEqual([]);
     expect(visibleFaq(page)).toBe(messages.faq.items.length);
     expect(missingTexts(page, collectTexts(messages.faq.items))).toEqual([]);
     expect(structured(page, 'FAQPage')?.mainEntity).toEqual(toQuestions(messages.faq.items));
@@ -58,7 +64,8 @@ describe.each(locales)('%s 본문', (locale) => {
 
   it('기능 모아보기는 모든 가이드로 이어진다', async () => {
     const page = await readPage(locale, '/features');
-    expect(page.links).toEqual(
+    const guideLinks = [...page.document.querySelectorAll('main a[href]')];
+    expect(guideLinks.map((link) => link.getAttribute('href'))).toEqual(
       expect.arrayContaining(featureGuides.map(({ path }) => localizedPath(locale, path))),
     );
     expect(structured(page, 'ItemList')?.itemListElement).toHaveLength(featureGuides.length);
@@ -99,12 +106,30 @@ describe.each(locales)('%s 본문', (locale) => {
     expect(page.meta('description')).toBe(highlight.description[locale]);
     expect(missingTexts(page, collectLocalizedTexts(content, locale))).toEqual([]);
     expect(page.dates).toContain(release?.date);
+    expect(page.dates).toContain(highlight.updatedAt);
     expect(structured(page, 'WebPage')).toMatchObject({
       url: `${SITE_URL}${localizedPath(locale, highlight.path)}`,
       datePublished: release?.date,
       dateModified: highlight.updatedAt,
     });
     expect(page.links).toContain(localizedPath(locale, '/patch-notes'));
+  });
+
+  it('버전 소개 본문에서 앞뒤 소개 글로 바로 이동한다', async () => {
+    // Given
+    const paths = releaseHighlights.map(({ path }) => localizedPath(locale, path));
+
+    for (const [index, highlight] of releaseHighlights.entries()) {
+      // When
+      const { document } = await readPage(locale, highlight.path);
+      const links = [...document.querySelectorAll(`main nav a[href^="/${locale}/patch-notes/"]`)];
+
+      // Then
+      const neighbors = paths.filter((_, position) => Math.abs(position - index) === 1);
+      expect(links.map((link) => link.getAttribute('href')).toSorted()).toEqual(
+        neighbors.toSorted(),
+      );
+    }
   });
 
   describe('업데이트 기록', async () => {

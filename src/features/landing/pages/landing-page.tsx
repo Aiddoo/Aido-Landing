@@ -106,6 +106,7 @@ function HeroSection({ locale }: SectionProps) {
         <VStack align="start" className="gap-7">
           <Link
             href={localizedPath(locale, latestHighlight?.path ?? '/patch-notes')}
+            prefetch={false}
             className={cn(
               buttonVariants({ variant: 'outline', size: 'sm' }),
               'max-w-full text-caption whitespace-normal',

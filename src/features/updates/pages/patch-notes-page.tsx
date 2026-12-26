@@ -29,7 +29,7 @@ import {
   reviewSubmissions,
   updateNotes,
 } from '../data/patch-notes';
-import { getReleaseHighlightByVersion } from '../data/release-highlights';
+import { getReleaseHighlightByVersion, releaseHighlights } from '../data/release-highlights';
 import { ReleaseHighlightPolicy } from '../domains/release-highlight.model';
 import { type ReviewSubmission, type UpdateNote, UpdatePolicy } from '../domains/update.model';
 
@@ -73,6 +73,18 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
       >
         <UpdatedAt locale={locale} label={labels.updatedLabel} date={patchNotesUpdatedAt} />
       </PageHero>
+      <ReadableContent render={<nav aria-label={labels.highlightsTitle} />}>
+        <h2 className="text-display-sm">{labels.highlightsTitle}</h2>
+        <HStack render={<ul />} wrap="wrap" className="mt-3 gap-x-6 gap-y-1">
+          {releaseHighlights.map(({ version, path }) => (
+            <li key={path}>
+              <TextLink locale={locale} path={path} prefetch={false}>
+                {version}
+              </TextLink>
+            </li>
+          ))}
+        </HStack>
+      </ReadableContent>
       <FilterableUpdates gap="section">
         <SplitLayout start={null}>
           <UpdateFilter labels={labels} />
@@ -182,7 +194,7 @@ function RecentUpdate({ locale, update }: UpdateEntryProps) {
         <HStack wrap="wrap" align="center" className="mt-6 gap-x-6 gap-y-1">
           {highlight && (
             <TextLink locale={locale} path={highlight.path} data-slot="release-highlights-link">
-              {labels.highlightsLink}
+              {labels.highlightsLink.replace('{version}', highlight.version)}
             </TextLink>
           )}
           {isLatestRelease && (
@@ -278,7 +290,7 @@ function ArchivedUpdate({ locale, update }: UpdateEntryProps) {
             data-slot="release-highlights-link"
             className="self-start"
           >
-            {labels.highlightsLink}
+            {labels.highlightsLink.replace('{version}', highlight.version)}
           </TextLink>
         )}
       </VStack>

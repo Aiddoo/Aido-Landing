@@ -92,7 +92,7 @@ export type FeatureGuidesMessages = {
     videoNote: string;
     faqTitle: string;
     relatedTitle: string;
-    relatedDescription: string;
+    allGuidesLink: string;
     updatedLabel: string;
     guides: {
       'shared-todo': FeatureGuideContent;
@@ -147,14 +147,14 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
       videoNote: '소리 없이 반복되는 실제 앱 녹화예요.',
       faqTitle: '자주 묻는 질문',
       relatedTitle: '다음으로 알아볼 기능',
-      relatedDescription: '내 하루에 필요한 기능을 하나씩 더해 보세요.',
+      allGuidesLink: '모든 기능 보기',
       updatedLabel: '내용 확인일',
       guides: {
         'todo-calendar': {
           label: '할\u00a0일과 달력',
           title: '투두 리스트와 달력으로 하루·한 달\u00a0계획하기',
           summary:
-            '아이두는 할\u00a0일을 적고 주간·월간 달력에서 한눈에 보는 투두 리스트 앱이에요. ‘내일 오후 3시 치과 예약’처럼 쓰면 날짜와 시간이 채워지고, 큰 일은 하위 할\u00a0일로 나눠요. 지난 할\u00a0일은 검색으로 찾고, iCloud·Google·Outlook 캘린더 일정도 할\u00a0일로\u00a0가져와요.',
+            '아이두에서는 할\u00a0일을 주간·월간 캘린더에서 한눈에 봐요. ‘내일 오후 3시 치과 예약’처럼 적으면 날짜와 시간이 채워져요. 기기 캘린더에 있는 일정도 골라서 할\u00a0일로 가져오세요.',
           cardDescription:
             '글로 쓰면 날짜가 채워져요. 주·월 달력으로 계획을 보고, 검색으로 지난 할\u00a0일을\u00a0찾아요.',
           steps: [
@@ -617,7 +617,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
           label: '꾸미기',
           title: '고양이 앱 아이콘·테마·글꼴로 나답게 꾸미기',
           summary:
-            '아이두는 귀여운 고양이 9마리 중에서 프로필과 홈 화면 앱 아이콘을 고르고, 라이트·다크 테마와 다섯 단계 글꼴 크기, 한국어·English 언어를 내 눈과 취향에 맞춰 바꿀 수 있어요. 한 주를 마치면 주간 달성 배지도\u00a0모여요.',
+            '아이두의 글자가 작다면 글꼴 크기를 다섯 단계 중에서 고르세요. 다크 모드와 고양이 프로필은 무료예요. 프리미엄을 쓰면 홈 화면 앱 아이콘도 고양이로 바꿔요.',
           cardDescription: '고양이 앱 아이콘, 다크 모드, 글꼴 크기로 나에게 꼭 맞게\u00a0꾸며요.',
           steps: [
             {
@@ -817,7 +817,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
           label: 'AI 할\u00a0일',
           title: 'AI로 음성과 메모를 할\u00a0일로 정리하기',
           summary:
-            '아이두에서 “매주 월요일 아침 7시 운동”이라고 말하면 AI가 시간과 반복 요일을 채워요. 여러 일을 한 번에 말하거나 메모에서 ‘AI로 할\u00a0일 나누기’를 누르면 AI가 각각의 할\u00a0일로 나눠요. 내용을 확인하고 필요한 일만\u00a0골라요.',
+            '아이두의 AI는 말이나 메모에서 할\u00a0일을 찾아 날짜와 시간, 반복 주기를 채워요. “매주 월요일 아침 7시 운동하고 내일 운동화 사기”처럼 한 번에 말한 뒤 필요한 일만 골라 추가하세요.',
           steps: [
             {
               title: '할\u00a0일 추가 시트의 마이크를 눌러요',
@@ -872,7 +872,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             {
               question: 'AI가 나눈 할\u00a0일을 고칠 수 있나요?',
               answer:
-                '네. 추가하기 전에 할\u00a0일을 눌러 제목·날짜·시간·반복을 고치고, 필요 없는 건 체크를 풀어요. 추가한 뒤에도 할\u00a0일의 더보기(⋯)에서 다시 고칠 수 있어요.',
+                '아이두에서 AI가 정리한 목록을 확인한 뒤 추가해요. 할\u00a0일을 누르면 제목과 날짜, 시간, 반복을 고칠 수 있어요. 이미 끝낸 일은 체크를 풀어 목록에서 빼세요.',
             },
             {
               question: '녹음 파일도 AI 업체로 보내나요?',
@@ -914,7 +914,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
           label: '반복과 위젯',
           title: '반복 일정과 위젯으로 하루 관리하기',
           summary:
-            '매일 공부하기나 주중 운동처럼 다시 챙겨야 하는 일은 아이두의 반복 할\u00a0일로 등록해요. 주간·월간 캘린더에서 계획을 살펴보고, iPhone과 Android 홈 화면 위젯에서 오늘의 할\u00a0일과 완료 상태를 확인할 수\u00a0있어요.',
+            '아이두에서 반복 일정을 한 번 정하면 매주 같은 일을 다시 적지 않아도 돼요. 월요일과 수요일마다 운동한다면 두 요일을 고르세요. 오늘 할 운동은 홈 화면 위젯에서 확인해요.',
           steps: [
             {
               title: '반복할 할\u00a0일을 만들어요',
@@ -975,7 +975,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             {
               question: '반복 설정을 하려면 프리미엄이 필요한가요?',
               answer:
-                '직접 반복 할\u00a0일을 설정하는 기능은 무료로 사용할 수 있어요. AI가 반복 할\u00a0일을 제안하는 기능은 프리미엄에서\u00a0제공해요.',
+                '아이두에서 요일과 기간을 직접 정하는 반복 설정은 무료예요. 이전 기록을 보고 AI가 반복 일정을 제안하는 기능은 프리미엄에 포함돼요.',
             },
             {
               question: '위젯은 iPhone과 Android 모두 지원하나요?',
@@ -997,9 +997,9 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
         },
         'shared-todo': {
           label: '할\u00a0일 나누기',
-          title: '친구와 할\u00a0일을 나누고 응원하기',
+          title: '친구나 연인과 할\u00a0일을 공유하고 응원하기',
           summary:
-            '아이두에서는 각자 투두 리스트를 관리하면서 원하는 할\u00a0일만 친구에게 공개해요. 친구가 공개한 할\u00a0일에는 콕 찌르기와 댓글로 응원을 보내요. 혼자 볼 일은 비공개로\u00a0남겨요.',
+            '아이두에서는 친구나 연인이 각자 투두리스트를 관리해요. 함께 운동하는 날에는 운동 계획만 친구에게 공개하고 개인 일정은 비공개로 두세요. 공개한 일에 댓글을 남기거나 콕 찔러 응원해요.',
           steps: [
             {
               title: '이름이나 해시태그로 친구를 찾아요',
@@ -1047,7 +1047,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             {
               question: '친구를 추가하면 모든 할\u00a0일이 보이나요?',
               answer:
-                '아니에요. 친구는 공개한 할\u00a0일만 볼 수 있어요. 할\u00a0일을 만들거나 수정할 때 공개 범위를 확인해\u00a0주세요.',
+                '친구 피드에는 공개로 설정한 할\u00a0일만 보여요. 공개는 특정 한 사람을 고르는 설정이 아니에요. 나만 볼 일정은 만들거나 수정할 때 비공개로 설정하세요.',
             },
             {
               question: '친구 요청을 보냈는데 목록에 바로 보이지 않아요',
@@ -1181,7 +1181,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
           label: '날씨 브리핑',
           title: '날씨와 아이두 브리핑으로 하루 준비하기',
           summary:
-            '아이두 날씨가 새로워졌어요. 전 세계 어디서나 지금 날씨와 시간별·10일 예보를 보고, 아이두 브리핑이 오늘 시간이 정해진 할\u00a0일과 날씨를 맞춰 알려줘요. 화면 구성과 브리핑이 언제 무엇을 보여주는지, 시간 옮기기와 알림까지\u00a0정리했어요.',
+            '아이두 날씨 브리핑은 오늘 할\u00a0일에 맞춰 시간대별 예보를 보여 줘요. 저녁 7시에 달리기를 계획했다면 그 시간에 비가 오는지 확인하고 운동 시간을 옮겨 보세요.',
           steps: [
             {
               title: '날씨 화면을 열어요',
@@ -1671,14 +1671,14 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
       videoNote: 'Silent, looping recordings of the app (Korean\u00a0UI).',
       faqTitle: 'Questions',
       relatedTitle: 'More ways to use Aido',
-      relatedDescription: 'Find the next feature that fits your\u00a0day.',
+      allGuidesLink: 'Browse all features',
       updatedLabel: 'Content reviewed',
       guides: {
         'todo-calendar': {
           label: 'To-dos and calendar',
-          title: 'Plan your day and month with a to-do list and\u00a0calendar',
+          title: 'Plan tasks with a weekly and monthly calendar',
           summary:
-            'Aido is a to-do list app where you jot down tasks and see them in weekly and monthly calendar views. Type “Dentist tomorrow at 3pm” and the date and time fill in. Break bigger tasks into subtasks, search past to-dos, and bring in events from the iCloud, Google or Outlook calendars on your\u00a0device.',
+            'Aido combines a calendar and task manager. Type “Dentist tomorrow at 3 pm” to set the date and time, then switch between week and month views or import calendar events from your device.',
           cardDescription:
             'Type a date and it fills in. See plans by week or month, and search past\u00a0to-dos.',
           steps: [
@@ -2142,7 +2142,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
           label: 'Customize',
           title: 'Make Aido yours with cat app icons, themes and text\u00a0size',
           summary:
-            'In Aido you can pick a home screen app icon from 9 cute cats, switch between light and dark themes, choose from five text sizes and set the language to Korean or English. Finish a week and you collect weekly achievement badges,\u00a0too.',
+            'Make Aido easier to read with five text sizes and a dark theme. Choose a cat for your profile for free. With Premium, you can also change the app icon on your home screen.',
           cardDescription:
             'Cat app icons, dark mode and text size, set up just the way you\u00a0like.',
           steps: [
@@ -2342,7 +2342,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
           label: 'AI to-dos',
           title: 'Turn voice and notes into to-dos with\u00a0AI',
           summary:
-            'Tell Aido “Work out every Monday at 7 am” and AI sets the time and weekly repeat. Speak several tasks at once or use a note to create a to-do list. Review each task and save only the ones you\u00a0want.',
+            'Aido’s AI task manager turns speech and notes into a list you can review. Say “Work out every Monday at 7 am and buy shoes tomorrow,” then check the dates and choose what to add.',
           steps: [
             {
               title: 'Tap the mic on the add sheet',
@@ -2397,7 +2397,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             {
               question: 'Can I edit the to-dos AI suggests?',
               answer:
-                "Yes. Before adding, tap a to-do to edit its title, date, time or repeat, and uncheck what you don't need. You can still edit it later from the to-do’s More (⋯) menu.",
+                'Review the list in Aido before saving it. Tap a task to change its title, date, time or repeat schedule. Uncheck anything you’ve already done.',
             },
             {
               question: 'Are audio files sent to AI providers?',
@@ -2436,9 +2436,9 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
         },
         'recurring-todo': {
           label: 'Recurring to-dos',
-          title: 'Plan recurring\u00a0to-dos',
+          title: 'Plan recurring tasks and track them with widgets',
           summary:
-            "Set up recurring to-dos in Aido for activities such as daily reading or weekday exercise. Review your plans in weekly and monthly calendars, and check today's to-dos and progress with home screen widgets on iPhone and\u00a0Android.",
+            'Use Aido as a recurring task planner for routines like a Monday and Wednesday workout. Choose the days once, check the calendar and see today’s tasks on your home screen widget.',
           steps: [
             {
               title: 'Create the to-do you want to repeat',
@@ -2499,7 +2499,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             {
               question: 'Do recurring to-dos require Premium?',
               answer:
-                'No. You can set recurring to-dos yourself for free. AI suggestions for recurring to-dos are a Premium\u00a0feature.',
+                'Setting your own repeat schedule in Aido is free. Premium includes AI suggestions based on tasks you’ve done before.',
             },
             {
               question: 'Do widgets work on both iPhone and\u00a0Android?',
@@ -2521,9 +2521,9 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
         },
         'shared-todo': {
           label: 'Shared to-dos',
-          title: 'Share to-dos with friends',
+          title: 'Share to-dos with friends or a partner',
           summary:
-            'In Aido, each friend keeps their own to-do list and chooses which tasks to share. Send a nudge or leave a comment on a friend’s shared task to cheer them on. Personal tasks can stay\u00a0private.',
+            'Couples and friends use Aido to share tasks without combining their lists. Share a workout with friends, keep personal appointments private and send a nudge when it’s time to start.',
           steps: [
             {
               title: 'Find a friend by name or hashtag',
@@ -2571,7 +2571,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             {
               question: 'Can friends see every to-do after I add\u00a0them?',
               answer:
-                'No. Friends can only see public to-dos. Check visibility when creating or editing a\u00a0to-do.',
+                'Only tasks marked public appear in your friends’ feeds. Public means all your friends, not just one person. Choose private when creating or editing a task to keep it to yourself.',
             },
             {
               question: "Why isn't someone in my friend list after I send a\u00a0request?",
@@ -2706,7 +2706,7 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
           label: 'Weather',
           title: 'Plan your day with weather and Aido\u00a0briefing',
           summary:
-            'Aido’s weather is all new. Check current conditions and hourly and 10-day forecasts anywhere in the world, while Aido briefing matches today’s scheduled to-dos with the weather. Here’s what each part of the screen shows, when the briefing says what, and how moving times and notifications\u00a0work.',
+            'Aido’s weather briefing matches today’s timed tasks with the forecast. Planning an evening run? Check when rain is expected and move your run to a better time.',
           steps: [
             {
               title: 'Open the weather screen',

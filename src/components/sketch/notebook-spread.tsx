@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Box, VStack } from '@/components/ui/layout';
 import { cn } from '@/lib/utils';
 
+import { CrayonPreload } from './crayon-preload';
 import { type CrayonTone, crayonToneVariants } from './crayon-tone';
 import { SketchCard, type SketchCardProps } from './sketch-card';
 
@@ -27,6 +28,7 @@ export function NotebookSpread({
       className={cn('grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]', className)}
       {...props}
     >
+      <CrayonPreload />
       <VStack
         align="start"
         justify="center"

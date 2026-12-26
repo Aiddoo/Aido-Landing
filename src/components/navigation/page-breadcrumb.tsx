@@ -46,7 +46,9 @@ export function PageBreadcrumb({ locale, parents = [], current }: PageBreadcrumb
         <BreadcrumbList>
           {ancestors.map((item) => (
             <BreadcrumbItem key={item.path}>
-              <Link href={localizedPath(locale, item.path)}>{item.label}</Link>
+              <Link href={localizedPath(locale, item.path)} prefetch={false}>
+                {item.label}
+              </Link>
             </BreadcrumbItem>
           ))}
           <BreadcrumbItem>

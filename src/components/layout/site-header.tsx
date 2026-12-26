@@ -42,6 +42,7 @@ export function SiteHeader({ locale, path }: SiteHeaderProps) {
         >
           <Link
             href={localizedPath(locale, '')}
+            prefetch={false}
             data-slot="site-brand"
             className="justify-self-start"
           >
