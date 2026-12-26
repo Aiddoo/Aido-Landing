@@ -2,6 +2,7 @@ import { Box, Grid, VStack } from '@/components/ui/layout';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { DOWNLOAD_ID } from '@/lib/public-routes';
+import { getDownloadLinks } from '@/lib/seo';
 
 import { CatFigure } from './cat-figure';
 import { StoreButtons } from './store-buttons';
@@ -28,7 +29,11 @@ export function DownloadSection({ locale }: { locale: Locale }) {
           {cta.titleLineTwo}
         </h2>
         <VStack gap={3}>
-          <StoreButtons content={storeButtons} placement="download" />
+          <StoreButtons
+            content={storeButtons}
+            placement="download"
+            links={getDownloadLinks(locale)}
+          />
           <p className="text-caption">{cta.closingNote}</p>
         </VStack>
       </VStack>

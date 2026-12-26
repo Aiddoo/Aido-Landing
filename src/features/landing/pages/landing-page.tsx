@@ -26,6 +26,7 @@ import { getReleaseHighlightByVersion } from '@/features/updates/data/release-hi
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
+import { getDownloadLinks } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 import { AiExamplePicker } from '../components/ai-example-picker';
@@ -117,7 +118,11 @@ function HeroSection({ locale }: SectionProps) {
           <DoneTitle content={hero} />
           <p className="max-w-xl text-body-lg text-muted-foreground">{hero.description}</p>
           <VStack gap={3}>
-            <StoreButtons content={storeButtons} placement="hero" />
+            <StoreButtons
+              content={storeButtons}
+              placement="hero"
+              links={getDownloadLinks(locale)}
+            />
             <p className="max-w-60 text-caption text-muted-foreground sm:max-w-none">{hero.note}</p>
           </VStack>
           <HStack

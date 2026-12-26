@@ -7,24 +7,15 @@ import {
   type DownloadPlacement,
 } from '@/features/analytics/domains/analytics.model';
 import type { MessageCatalog } from '@/i18n/messages';
-import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/seo';
+import type { StoreLinks } from '@/lib/seo';
 
 export type StoreButtonsProps = Omit<HStackProps, 'children' | 'render' | 'content'> & {
   content: MessageCatalog['storeButtons'];
   placement: DownloadPlacement;
-  /** 초대 링크의 맞춤형 제품 페이지처럼 App Store 링크를 바꿔야 할 때만 지정한다. */
-  appStoreUrl?: string;
-  /** 초대 링크의 Install Referrer처럼 Google Play 링크를 바꿔야 할 때만 지정한다. */
-  playStoreUrl?: string;
+  links: StoreLinks;
 };
 
-export function StoreButtons({
-  content,
-  placement,
-  appStoreUrl = APP_STORE_URL,
-  playStoreUrl = `${PLAY_STORE_URL}&pcampaignid=web_share`,
-  ...props
-}: StoreButtonsProps) {
+export function StoreButtons({ content, placement, links, ...props }: StoreButtonsProps) {
   return (
     <HStack
       render={<nav aria-label={content.ariaLabel} />}
@@ -34,7 +25,7 @@ export function StoreButtons({
       {...props}
     >
       <StoreLink
-        href={appStoreUrl}
+        href={links.appStore}
         className={buttonVariants({ variant: 'ink', size: 'lg' })}
         newTabLabel={content.newTabLabel}
         {...AnalyticsPolicy.toAttributes({
@@ -49,7 +40,7 @@ export function StoreButtons({
         {content.appStoreLabel}
       </StoreLink>
       <StoreLink
-        href={playStoreUrl}
+        href={links.googlePlay}
         className={buttonVariants({ variant: 'outline', size: 'lg' })}
         newTabLabel={content.newTabLabel}
         {...AnalyticsPolicy.toAttributes({

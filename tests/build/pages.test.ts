@@ -9,7 +9,7 @@ import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath, type PublicPath } from '@/lib/public-routes';
-import { IS_PREVIEW, languageAlternates, SITE_URL } from '@/lib/seo';
+import { getDownloadLinks, IS_PREVIEW, languageAlternates, SITE_URL } from '@/lib/seo';
 
 import { indexedPaths, readBuild, readBuildJson, readPage } from './support';
 
@@ -101,6 +101,21 @@ describe.each(pages)('$route', ({ locale, path, route, page }) => {
       expect(page.link(`[hreflang="${language}"]`)).toBe(url);
     expect(page.meta('robots')).toMatch(IS_PREVIEW ? /noindex/ : /^index/);
     expect(page.meta('googlebot')).toMatch(/max-image-preview:large/);
+  });
+
+  it('모든 다운로드 버튼이 본문 언어로 아이두 스토어를 연다', () => {
+    // Given
+    const { appStore, googlePlay } = getDownloadLinks(locale);
+
+    // When
+    const groups = page.document.querySelectorAll('[data-slot="store-buttons"]');
+
+    // Then
+    expect(groups).toHaveLength(path === '' ? 2 : 1);
+    for (const group of groups) {
+      const links = [...group.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+      expect(links).toEqual(expect.arrayContaining([appStore, googlePlay]));
+    }
   });
 
   it('공유 카드에 쓸 제목·설명·이미지가 있다', () => {

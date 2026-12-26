@@ -5,14 +5,7 @@ import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { type Locale, type Localized, locales } from '@/i18n/config';
 import { getMessages, type MessageCatalog } from '@/i18n/messages';
 import { localizedPath, type PublicPath } from '@/lib/public-routes';
-import {
-  APP_STORE_URL,
-  INSTAGRAM_URL,
-  LINK_HUB_URL,
-  PLAY_STORE_URL,
-  SITE_URL,
-  YOUTUBE_URL,
-} from '@/lib/seo';
+import { getStoreLinks, INSTAGRAM_URL, LINK_HUB_URL, SITE_URL, YOUTUBE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -33,8 +26,6 @@ export function GET() {
     [
       `- 지원 기기 / Platforms: ${platforms(ko)} / ${platforms(en)}`,
       `- 최신 앱 버전 / Latest app version: ${latest.version} (${latest.date})`,
-      `- App Store: ${APP_STORE_URL}`,
-      `- Google Play: ${PLAY_STORE_URL}`,
       `- YouTube: ${YOUTUBE_URL}`,
       `- Instagram: ${INSTAGRAM_URL}`,
       `- 공식 링크 모음 / All official links: ${LINK_HUB_URL}`,
@@ -56,6 +47,7 @@ function platforms({ home }: MessageCatalog) {
 function pagesIn(locale: Locale) {
   const { compare, featureGuides, featureHub, legal, meta, patchNotes } = getMessages(locale);
   const { language, pages, policies } = headings[locale];
+  const { appStore, googlePlay } = getStoreLinks(locale);
   const link = (path: PublicPath, title: string, description: string) =>
     `- [${title}](${SITE_URL}${localizedPath(locale, path)}): ${description}`;
   const section = (title: string, links: string[]) =>
@@ -64,6 +56,8 @@ function pagesIn(locale: Locale) {
   return [
     section(pages, [
       link('', meta.title, meta.description),
+      `- [App Store](${appStore})`,
+      `- [Google Play](${googlePlay})`,
       link('/features', featureHub.title, featureHub.description),
       link('/compare', compare.title, compare.description),
       link('/patch-notes', patchNotes.title, patchNotes.description),
