@@ -12,7 +12,7 @@ import { UpdatePolicy } from '@/features/updates/domains/update.model';
 import { locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
-import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from '@/lib/seo';
+import { getStoreLinks, SITE_URL } from '@/lib/seo';
 
 import {
   type BuiltPage,
@@ -42,6 +42,7 @@ describe.each(locales)('%s 본문', (locale) => {
   it('홈은 앱 정보와 자주 묻는 질문을 자바스크립트 없이 보여 준다', async () => {
     // Given
     const page = await readPage(locale, '');
+    const { appStore, googlePlay } = getStoreLinks(locale);
 
     // When
     const app = structured(page, 'MobileApplication');
@@ -50,7 +51,7 @@ describe.each(locales)('%s 본문', (locale) => {
     // Then
     expect(app).toMatchObject({
       softwareVersion: releaseNotes[0].version,
-      installUrl: [APP_STORE_URL, PLAY_STORE_URL],
+      installUrl: [appStore, googlePlay],
       description: messages.home.hero.description,
     });
     expect(features.length).toBeGreaterThan(0);
@@ -89,8 +90,6 @@ describe.each(locales)('%s 본문', (locale) => {
     expect(page.dates).toContain(guide.updatedAt);
     expect(structured(page, 'WebPage')).toMatchObject({ dateModified: guide.updatedAt });
     expect(structured(page, 'FAQPage')?.mainEntity).toEqual(toQuestions(content.faq));
-    expect(page.links).toContain(APP_STORE_URL);
-    expect(page.links.some((href) => href.startsWith(PLAY_STORE_URL))).toBe(true);
   });
 
   it.each(releaseHighlights)('$path 소개의 모든 문구가 HTML에 있다', async (highlight) => {

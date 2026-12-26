@@ -13,9 +13,40 @@ export const structuredDataIds = {
   app: `${SITE_URL}/#app`,
 };
 
-export const APP_STORE_URL =
-  'https://apps.apple.com/kr/app/%EC%95%84%EC%9D%B4%EB%91%90-ai-%ED%88%AC%EB%91%90-%ED%94%8C%EB%9E%98%EB%84%88/id6757722325';
-export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.aido.mobile';
+export const APP_STORE_ID = '6757722325';
+export const ANDROID_APP_ID = 'com.aido.mobile';
+
+/** 한국어는 기존 한국 스토어를 유지하고 영어는 특정 국가로 고정하지 않는다. */
+const appStoreUrls: Localized<string> = {
+  ko: `https://apps.apple.com/kr/app/id${APP_STORE_ID}`,
+  en: `https://apps.apple.com/app/id${APP_STORE_ID}`,
+};
+
+export type StoreLinks = {
+  appStore: string;
+  googlePlay: string;
+};
+
+export function getStoreLinks(locale: Locale): StoreLinks {
+  const appStore = new URL(appStoreUrls[locale]);
+  appStore.searchParams.set('l', locale);
+
+  const googlePlay = new URL('https://play.google.com/store/apps/details');
+  googlePlay.searchParams.set('id', ANDROID_APP_ID);
+  googlePlay.searchParams.set('hl', locale);
+
+  return { appStore: appStore.href, googlePlay: googlePlay.href };
+}
+
+/** 웹에서 누르는 다운로드 버튼에만 캠페인을 붙인다. */
+export function getDownloadLinks(locale: Locale): StoreLinks {
+  const links = getStoreLinks(locale);
+  const googlePlay = new URL(links.googlePlay);
+  googlePlay.searchParams.set('pcampaignid', 'web_share');
+
+  return { appStore: links.appStore, googlePlay: googlePlay.href };
+}
+
 export const INSTAGRAM_URL = 'https://www.instagram.com/aiddoo_official/';
 export const YOUTUBE_URL = 'https://www.youtube.com/@aidoapp';
 /** 공식 링크 모음(moyeo). 푸터 링크와 JSON-LD sameAs가 함께 쓴다. */
@@ -79,8 +110,6 @@ export function buildSocialMetadata({
   };
 }
 
-export const APP_STORE_ID = '6757722325';
-export const ANDROID_APP_ID = 'com.aido.mobile';
 export const IS_PREVIEW = process.env.VERCEL_ENV === 'preview';
 export const SEARCH_ROBOTS: Metadata['robots'] = {
   index: !IS_PREVIEW,

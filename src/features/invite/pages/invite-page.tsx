@@ -48,7 +48,7 @@ export function InvitePage({ locale, code }: InvitePageProps) {
           <InviteReceipt.Divider />
           <InviteCodeCopy labels={invite} code={code} />
           <InviteReceipt.Divider />
-          <InviteStoreLinks content={storeButtons} code={code} />
+          <InviteStoreLinks locale={locale} content={storeButtons} code={code} />
         </InviteReceipt>
         <p className="px-2 text-caption text-muted-foreground">{invite.outdatedNote}</p>
       </InviteLayout>

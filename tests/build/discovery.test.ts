@@ -4,13 +4,14 @@ import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
 
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
-import { locales } from '@/i18n/config';
+import { defaultLocale, locales } from '@/i18n/config';
 import { localizedPath } from '@/lib/public-routes';
 import {
   ANDROID_APP_ID,
+  APP_STORE_ID,
+  getStoreLinks,
   IS_PREVIEW,
   languageAlternates,
-  PLAY_STORE_URL,
   SITE_URL,
 } from '@/lib/seo';
 
@@ -72,6 +73,9 @@ describe('검색 엔진과 AI가 읽는 파일', () => {
         readBuild('server/app/llms.txt.body'),
         readBuild(`server/app/${locale}/feed.xml.body`),
       ]);
+      const { appStore, googlePlay } = getStoreLinks(locale);
+      expect(llms).toContain(`(${appStore})`);
+      expect(llms).toContain(`(${googlePlay})`);
       expect(feed).toMatch(/^<\?xml[^>]*\?>\s*<rss version="2\.0"/);
       for (const path of indexedPaths) {
         expect(llms).toContain(`(${SITE_URL}${localizedPath(locale, path)})`);
@@ -97,11 +101,19 @@ describe('주소와 앱 연결', () => {
     },
   );
 
-  it('홈 화면에 추가하면 한국어 홈이 열리고 Android 앱을 알린다', async () => {
-    expect(JSON.parse(await readBuild('server/app/site.webmanifest.body'))).toMatchObject({
-      start_url: '/ko',
+  it('공용 매니페스트는 시작 페이지와 같은 언어로 두 스토어를 안내한다', async () => {
+    // Given
+    const { appStore, googlePlay } = getStoreLinks(defaultLocale);
+
+    // When
+    const manifest = await readBuildJson('server/app/site.webmanifest.body');
+
+    // Then
+    expect(manifest).toMatchObject({
+      start_url: localizedPath(defaultLocale, ''),
       related_applications: expect.arrayContaining([
-        expect.objectContaining({ url: PLAY_STORE_URL }),
+        { platform: 'play', id: ANDROID_APP_ID, url: googlePlay },
+        { platform: 'itunes', id: APP_STORE_ID, url: appStore },
       ]),
     });
   });

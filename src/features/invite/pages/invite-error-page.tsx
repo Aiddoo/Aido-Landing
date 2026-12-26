@@ -17,7 +17,7 @@ export function InviteErrorPage({ onRetry }: { onRetry: () => void }) {
       greeting={<InviteGreeting.Error labels={invite} failure="renderError" onRetry={onRetry} />}
     >
       <InviteReceipt label={invite.receiptLabel}>
-        <InviteStoreLinks content={storeButtons} code={null} />
+        <InviteStoreLinks locale={locale} content={storeButtons} code={null} />
       </InviteReceipt>
     </InviteLayout>
   );

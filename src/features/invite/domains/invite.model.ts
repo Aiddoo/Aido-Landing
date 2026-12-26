@@ -1,12 +1,14 @@
 import * as z from 'zod/mini';
 
+import type { Locale } from '@/i18n/config';
 import { INVITE_LINK_PATTERN } from '@/lib/invite-link';
 import { isProfileCatKey, profileCats } from '@/lib/profile-cats';
-import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/seo';
+import { getDownloadLinks, type StoreLinks } from '@/lib/seo';
 
 /** 서버 계약(@aido/api INVITE_CODE)과 같다. 랜딩은 별도 저장소라 값을 복제하고 테스트로 고정한다. */
 export const INVITE_CODE_ALPHABET = '23456789BCDFGHJKMNPQRSTVWXZ';
 const INVITE_CODE_LENGTH = 6;
+const INVITE_PRODUCT_PAGE_ID = 'b02e9aa2-0e10-4fce-ba70-3bcf38b1a27d';
 
 export const inviteCodeSchema = z
   .string()
@@ -33,14 +35,11 @@ export const InvitePolicy = {
   parseCode: parseInviteCode,
   parseCodeFromPathname: parseInviteCodeFromPathname,
   shareableCode: getShareableCode,
-  playStoreUrl: buildPlayStoreInviteUrl,
+  storeLinks: getInviteStoreLinks,
   toPublicInviter,
   inviterCat: getInviterCat,
   fillInviterName,
 } as const;
-
-/** 초대 혜택을 앞세운 App Store 맞춤형 제품 페이지. 승인 전에는 기본 페이지로 열린다. */
-export const APP_STORE_INVITE_URL = `${APP_STORE_URL}?ppid=b02e9aa2-0e10-4fce-ba70-3bcf38b1a27d`;
 
 function parseInviteCode(segment: string): InviteCode | null {
   const decoded = decodeSegment(segment);
@@ -68,12 +67,21 @@ function getShareableCode(preview: InvitePreview, code: InviteCode): InviteCode 
   return null;
 }
 
-function buildPlayStoreInviteUrl(code: InviteCode | null) {
-  const url = `${PLAY_STORE_URL}&listing=invite&pcampaignid=web_share`;
-  if (code === null) return url;
-  // 앱의 parseInstallReferrerInviteCode가 `inviteCode` 키를 읽는다. 이름을 바꾸면 자동 입력이 끊긴다.
-  const referrer = new URLSearchParams({ inviteCode: code, utm_source: 'aido_landing' });
-  return `${url}&referrer=${encodeURIComponent(referrer.toString())}`;
+function getInviteStoreLinks(locale: Locale, code: InviteCode | null): StoreLinks {
+  const links = getDownloadLinks(locale);
+  const appStore = new URL(links.appStore);
+  appStore.searchParams.set('ppid', INVITE_PRODUCT_PAGE_ID);
+
+  const googlePlay = new URL(links.googlePlay);
+  googlePlay.searchParams.set('listing', 'invite');
+
+  if (code !== null) {
+    // Android 앱이 Install Referrer 안의 inviteCode를 읽어 가입 화면에 채운다.
+    const referrer = new URLSearchParams({ inviteCode: code, utm_source: 'aido_landing' });
+    googlePlay.searchParams.set('referrer', referrer.toString());
+  }
+
+  return { appStore: appStore.href, googlePlay: googlePlay.href };
 }
 
 /** 외부 이미지 주소와 추가 필드는 브라우저로 내려보내지 않는다. */

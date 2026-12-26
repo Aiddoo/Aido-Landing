@@ -3,11 +3,12 @@ import { releaseNotes } from '@/features/updates/data/patch-notes';
 import { languageTags, type Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
-import { APP_STORE_URL, PLAY_STORE_URL, SITE_NAME, SITE_URL, structuredDataIds } from '@/lib/seo';
+import { getStoreLinks, SITE_NAME, SITE_URL, structuredDataIds } from '@/lib/seo';
 
 export function MobileApplicationData({ locale }: { locale: Locale }) {
   const { home } = getMessages(locale);
   const { morning, noon, afternoon, evening, night } = home.day;
+  const { appStore, googlePlay } = getStoreLinks(locale);
 
   return (
     <StructuredData
@@ -21,7 +22,7 @@ export function MobileApplicationData({ locale }: { locale: Locale }) {
         operatingSystem: 'iOS 16.4+, iPadOS 16.4+, macOS 12+ (Apple silicon), Android 7.0+',
         applicationCategory: 'BusinessApplication',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
-        installUrl: [APP_STORE_URL, PLAY_STORE_URL],
+        installUrl: [appStore, googlePlay],
         description: home.hero.description,
         inLanguage: Object.values(languageTags),
         softwareVersion: releaseNotes[0].version,

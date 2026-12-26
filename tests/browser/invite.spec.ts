@@ -48,6 +48,19 @@ test('초대 링크는 친구 이름·코드·스토어 링크를 서버에서 �
   expect(errors).toEqual([]);
 });
 
+test('한국어 브라우저에서도 영어 초대 페이지는 두 스토어를 영어로 연다', async ({ page }) => {
+  // Given
+  const appStore = page.locator('a[data-analytics*=app_store]:visible');
+
+  // When
+  await page.goto('/en/invite/BCD234');
+
+  // Then
+  await expect(appStore).toHaveAttribute('href', /[?&]l=en(&|$)/);
+  await expect(playLink(page)).toHaveAttribute('href', /[?&]hl=en(&|$)/);
+  await expect(playLink(page)).toHaveAttribute('href', /referrer=inviteCode%3DBCD234/);
+});
+
 test('소문자나 하이픈이 섞인 코드도 같은 초대로 연다', async ({ page }) => {
   await page.goto('/i/bcd-234');
   await expect(inviteCode(page)).toHaveText('BCD234');

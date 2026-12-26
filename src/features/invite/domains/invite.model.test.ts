@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { locales } from '@/i18n/config';
+import { ANDROID_APP_ID, APP_STORE_ID } from '@/lib/seo';
+
 import {
-  APP_STORE_INVITE_URL,
   INVITE_CODE_ALPHABET,
   inviteCodeSchema,
   InvitePolicy,
@@ -36,31 +38,49 @@ describe('초대 코드 읽기', () => {
   });
 });
 
-describe('스토어 링크', () => {
+describe.each(locales)('%s 초대 스토어 링크', (locale) => {
   it('Google Play Install Referrer에 앱이 읽는 키로 코드를 싣는다', () => {
+    // Given
+    const links = InvitePolicy.storeLinks(locale, code);
+
     // When
-    const url = new URL(InvitePolicy.playStoreUrl(code));
+    const url = new URL(links.googlePlay);
 
     // Then
-    expect(url.searchParams.get('id')).toBe('com.aido.mobile');
+    expect(url.searchParams.get('id')).toBe(ANDROID_APP_ID);
+    expect(url.searchParams.get('hl')).toBe(locale);
+    expect(url.searchParams.get('pcampaignid')).toBe('web_share');
     expect(url.searchParams.get('listing')).toBe('invite');
     expect(url.searchParams.get('referrer')).toBe('inviteCode=BCD234&utm_source=aido_landing');
     expect(url.search).toContain('referrer=inviteCode%3DBCD234%26utm_source%3Daido_landing');
   });
 
   it('코드가 없어도 초대 등록정보로 보내고 referrer는 싣지 않는다', () => {
+    // Given
+    const links = InvitePolicy.storeLinks(locale, null);
+
     // When
-    const url = new URL(InvitePolicy.playStoreUrl(null));
+    const url = new URL(links.googlePlay);
 
     // Then
+    expect(url.searchParams.get('hl')).toBe(locale);
     expect(url.searchParams.get('listing')).toBe('invite');
     expect(url.searchParams.has('referrer')).toBe(false);
   });
 
-  it('App Store는 초대용 제품 페이지로 보낸다', () => {
-    expect(new URL(APP_STORE_INVITE_URL).searchParams.get('ppid')).toBe(
-      'b02e9aa2-0e10-4fce-ba70-3bcf38b1a27d',
-    );
+  it('App Store는 초대 코드 없이 같은 언어의 맞춤형 제품 페이지로 보낸다', () => {
+    // Given
+    const links = InvitePolicy.storeLinks(locale, code);
+
+    // When
+    const url = new URL(links.appStore);
+
+    // Then
+    expect(url.pathname).toBe(`${locale === 'ko' ? '/kr' : ''}/app/id${APP_STORE_ID}`);
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      l: locale,
+      ppid: 'b02e9aa2-0e10-4fce-ba70-3bcf38b1a27d',
+    });
   });
 });
 
