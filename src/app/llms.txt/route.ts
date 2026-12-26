@@ -1,7 +1,7 @@
 import { getFeatureGroups } from '@/features/feature-guides/data/feature-guides';
 import { legalDocumentIds, legalDocuments } from '@/features/legal/data/legal-documents';
 import { releaseNotes } from '@/features/updates/data/patch-notes';
-import { getReleaseHighlightByVersion } from '@/features/updates/data/release-highlights';
+import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { type Locale, type Localized, locales } from '@/i18n/config';
 import { getMessages, type MessageCatalog } from '@/i18n/messages';
 import { localizedPath, type PublicPath } from '@/lib/public-routes';
@@ -60,7 +60,6 @@ function pagesIn(locale: Locale) {
     `- [${title}](${SITE_URL}${localizedPath(locale, path)}): ${description}`;
   const section = (title: string, links: string[]) =>
     [`## ${language}: ${title}`, links.join('\n')].join('\n\n');
-  const highlight = getReleaseHighlightByVersion(latest.version);
 
   return [
     section(pages, [
@@ -68,9 +67,6 @@ function pagesIn(locale: Locale) {
       link('/features', featureHub.title, featureHub.description),
       link('/compare', compare.title, compare.description),
       link('/patch-notes', patchNotes.title, patchNotes.description),
-      ...(highlight
-        ? [link(highlight.path, highlight.title[locale], highlight.description[locale])]
-        : []),
     ]),
     ...getFeatureGroups().map(({ id, guides }) =>
       section(
@@ -79,6 +75,12 @@ function pagesIn(locale: Locale) {
           const guide = featureGuides.guides[slug];
           return link(path, guide.title, guide.cardDescription);
         }),
+      ),
+    ),
+    section(
+      patchNotes.highlightsTitle,
+      releaseHighlights.map(({ version, path, title, description }) =>
+        link(path, `${version}: ${title[locale]}`, description[locale]),
       ),
     ),
     section(

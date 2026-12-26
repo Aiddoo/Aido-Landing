@@ -11,91 +11,91 @@ export const featureGuides = [
     slug: 'todo-calendar',
     path: '/features/todo-calendar',
     group: 'plan',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['todo-home', 'todo-compose', 'todo-month', 'todo-checklist'],
   },
   {
     slug: 'recurring-todo',
     path: '/features/recurring-todo',
     group: 'plan',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['repeat-edit', 'home-widgets'],
   },
   {
     slug: 'ai-todo',
     path: '/features/ai-todo',
     group: 'plan',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['ai-speak-review', 'ai-memo-split', 'ai-quota-info', 'ai-consent'],
   },
   {
     slug: 'memo',
     path: '/features/memo',
     group: 'memo',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['memo-list', 'memo-detail', 'memo-split'],
   },
   {
     slug: 'shared-todo',
     path: '/features/shared-todo',
     group: 'friends',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['friend-feed', 'todo-nudge'],
   },
   {
     slug: 'nudge',
     path: '/features/nudge',
     group: 'friends',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['nudge-banner', 'nudge-send', 'nudge-received'],
   },
   {
     slug: 'comments',
     path: '/features/comments',
     group: 'friends',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['comments-thread', 'comments-reply', 'comments-heart'],
   },
   {
     slug: 'friend-invite',
     path: '/features/friend-invite',
     group: 'friends',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['invite-home', 'paw-board', 'invite-card'],
   },
   {
     slug: 'reminders',
     path: '/features/reminders',
     group: 'daily',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['reminder-inbox', 'reminder-times', 'reminder-weather'],
   },
   {
     slug: 'weather',
     path: '/features/weather',
     group: 'daily',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['weather-briefing', 'weather-next-hour', 'weather-forecast'],
   },
   {
     slug: 'ai-report',
     path: '/features/ai-report',
     group: 'daily',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['report-summary', 'report-charts', 'report-coach', 'suggestion-rows'],
   },
   {
     slug: 'customize',
     path: '/features/customize',
     group: 'me',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['customize-app-icon', 'customize-dark', 'customize-font', 'customize-badge'],
   },
   {
     slug: 'premium',
     path: '/features/premium',
     group: 'me',
-    updatedAt: '2026-12-25',
+    updatedAt: '2026-12-26',
     screens: ['premium-usage', 'premium-friend-limit', 'premium-mypage'],
   },
 ] as const satisfies ReadonlyArray<{
@@ -108,6 +108,28 @@ export const featureGuides = [
 
 export type FeatureGuide = (typeof featureGuides)[number];
 export type FeatureGuideSlug = FeatureGuide['slug'];
+
+const relatedGuideSlugs: {
+  [Slug in FeatureGuideSlug]: Exclude<FeatureGuideSlug, Slug>[];
+} = {
+  'todo-calendar': ['recurring-todo', 'weather', 'reminders'],
+  'recurring-todo': ['todo-calendar', 'reminders', 'ai-report'],
+  'ai-todo': ['memo', 'recurring-todo', 'todo-calendar'],
+  memo: ['ai-todo', 'todo-calendar', 'shared-todo'],
+  'shared-todo': ['friend-invite', 'nudge', 'comments'],
+  nudge: ['shared-todo', 'comments', 'reminders'],
+  comments: ['shared-todo', 'nudge', 'friend-invite'],
+  'friend-invite': ['shared-todo', 'nudge', 'premium'],
+  reminders: ['weather', 'recurring-todo', 'customize'],
+  weather: ['todo-calendar', 'reminders', 'recurring-todo'],
+  'ai-report': ['recurring-todo', 'ai-todo', 'premium'],
+  customize: ['todo-calendar', 'reminders', 'premium'],
+  premium: ['ai-todo', 'ai-report', 'customize'],
+};
+
+export function getRelatedGuides(slug: FeatureGuideSlug) {
+  return relatedGuideSlugs[slug].map((relatedSlug) => getFeatureGuide(relatedSlug));
+}
 
 export function getFeatureGuide(slug: FeatureGuideSlug): FeatureGuide;
 export function getFeatureGuide(slug: string): FeatureGuide | undefined;

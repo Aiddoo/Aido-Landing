@@ -8,6 +8,7 @@ import { UpdatedAt } from '@/components/layout/updated-at';
 import { FaqSection } from '@/components/marketing/faq-section';
 import { PawCheckList } from '@/components/marketing/paw-check-list';
 import { ScreenFigure } from '@/components/media/screen-figure';
+import { TextLink } from '@/components/navigation/text-link';
 import { WebPageData } from '@/components/seo/web-page-data';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { StepNumber } from '@/components/sketch/step-number';
@@ -20,13 +21,12 @@ import { cn } from '@/lib/utils';
 import { CommentStorySection } from '../components/comment-story-section';
 import { FriendInviteRewardsSection } from '../components/friend-invite-rewards-section';
 import { groupTones } from '../components/group-tones';
-import { GuideIcon } from '../components/guide-icon';
-import { GuideLink } from '../components/guide-link';
+import { GuideSummaryLink } from '../components/guide-link';
 import { GuideScene } from '../components/guide-scene';
 import { GuideScreen } from '../components/guide-screen';
 import { PremiumComparisonSection } from '../components/premium-comparison-section';
 import { WeatherSections } from '../components/weather-sections';
-import { type FeatureGuide, featureGuides } from '../data/feature-guides';
+import { type FeatureGuide, getRelatedGuides } from '../data/feature-guides';
 
 export interface FeatureGuidePageProps {
   locale: Locale;
@@ -190,23 +190,20 @@ function DetailsSection({ locale, guide }: FeatureGuidePageProps) {
 function RelatedGuidesSection({ locale, guide }: FeatureGuidePageProps) {
   const labels = getMessages(locale).featureGuides;
   return (
-    <SplitSection title={labels.relatedTitle} description={labels.relatedDescription}>
-      <Grid render={<ul />} className="grid-cols-2 gap-x-4 sm:grid-cols-3">
-        {featureGuides
-          .filter((item) => item.slug !== guide.slug)
-          .map((item) => (
-            <li key={item.slug}>
-              <GuideLink
-                locale={locale}
-                guide={item}
-                placement="related_guides"
-                className="inline-flex min-h-13 items-center gap-3 font-semibold underline-offset-4 hover:text-brand-deep hover:underline"
-              >
-                <GuideIcon slug={item.slug} className="size-5 shrink-0" />
-                {labels.guides[item.slug].label}
-              </GuideLink>
-            </li>
-          ))}
+    <SplitSection
+      title={labels.relatedTitle}
+      aside={
+        <TextLink locale={locale} path="/features">
+          {labels.allGuidesLink}
+        </TextLink>
+      }
+    >
+      <Grid render={<ul />} className="gap-x-6 sm:grid-cols-3">
+        {getRelatedGuides(guide.slug).map((related) => (
+          <li key={related.slug}>
+            <GuideSummaryLink locale={locale} guide={related} placement="related_guides" />
+          </li>
+        ))}
       </Grid>
     </SplitSection>
   );

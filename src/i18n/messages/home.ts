@@ -98,8 +98,6 @@ export type HomeMessages = {
       items: Record<SupportedDevice, { name: string; requirement: string }>;
     };
     premium: { title: string; description: string; guideLink: string };
-    /** MobileApplication JSON-LD featureList */
-    appFeatures: string[];
   };
   faq: {
     title: string;
@@ -115,7 +113,7 @@ export const homeMessages: Localized<HomeMessages> = {
         titleLead: '혼자 하면 미루고,',
         titleTail: '같이 하면 끝내요',
         description:
-          '아이두는 친구와 함께 쓰는 할\u00a0일 관리 앱이에요. 말하면 AI가 할\u00a0일을 정리하고 친구는 콕 찔러\u00a0응원해요.',
+          '아이두는 말이나 메모를 할\u00a0일로 정리하는 AI 플래너예요. 달력에서 오늘 할\u00a0일을 확인하고 친구와는 원하는 일만 공유해요.',
         note: 'iPhone·iPad·Android, Apple\u00a0실리콘 Mac에서 무료로\u00a0시작해요',
         screenAlt: '오늘 할\u00a0일 목록과 친구들의 고양이 프로필이 보이는 아이두 홈\u00a0화면',
         nudgeName: '두부',
@@ -277,27 +275,14 @@ export const homeMessages: Localized<HomeMessages> = {
           '기본 기능은 무료예요. 프리미엄에서는 이런 혜택이 더해져요. 구독 가격과 자세한 조건은 앱에서 확인할 수\u00a0있어요.',
         guideLink: '무료와 프리미엄 비교하기',
       },
-      appFeatures: [
-        '글로 쓰면 날짜·시간·반복이 채워지는 할\u00a0일 작성과 하위 할\u00a0일',
-        '지난 할\u00a0일과 완료한 할\u00a0일까지 찾는 할\u00a0일\u00a0검색',
-        '말하면 AI가 할\u00a0일 여러 개로 나누고 날짜·시간·반복을 채우는 말로 할\u00a0일\u00a0만들기',
-        '회의·수업 녹음을 AI가 요약하고 할\u00a0일을 찾아 주는 말로\u00a0메모하기',
-        '친구와 할\u00a0일을 나누고 콕과 댓글로 응원하기',
-        '친구 초대와 12칸 발자국 판',
-        'iOS·Android 홈 화면 위젯',
-        'iPhone\u00a0Duo·폴더블·iPad 두 칸 화면',
-        'AI 주간·월간 리포트와 반복 제안',
-        '기기 캘린더 일정을 할\u00a0일로 가져오기',
-        '리마인드 알림',
-      ],
     },
     faq: {
       title: '궁금한 점이 있나요?',
       items: [
         {
-          question: '친구와 어떻게 함께하나요?',
+          question: '커플이나 친구가 같은 할\u00a0일 목록을 쓰나요?',
           answer:
-            '이름이나 해시태그로 친구를 연결하고 공개한 할\u00a0일을 서로 살펴봐요. 콕 찌르기와 댓글로 응원하고, 할\u00a0일을 마치면 응원해 준 친구에게 고마움을\u00a0전해요.',
+            '아이두에서는 각자 목록을 관리해요. 예를 들어 둘이 여행을 준비한다면 한 사람은 숙소 예약을, 다른 사람은 기차표 예매를 친구에게 공개해요. 서로의 할\u00a0일에 댓글을 남기거나 콕 찔러 응원해요.',
         },
         {
           question: '아이두는 무료로 사용할 수 있나요?',
@@ -354,7 +339,7 @@ export const homeMessages: Localized<HomeMessages> = {
         titleLead: 'Put it off alone.',
         titleTail: 'Get it done together.',
         description:
-          'Aido is a to-do list app for friends. Say what you need to do and AI makes your list. Share a task and friends can nudge you\u00a0along.',
+          'Aido is an AI to-do list app that turns speech and notes into tasks. Plan your week on a calendar and share only the tasks you want friends to see.',
         note: 'Start free on iPhone, iPad, Android and Macs with Apple\u00a0silicon',
         screenAlt: "Aido home screen with today's to-dos and friends' cat profiles",
         nudgeName: 'Dubu',
@@ -519,27 +504,14 @@ export const homeMessages: Localized<HomeMessages> = {
           'The basics are free. Premium adds these. Check the app for current prices and\u00a0details.',
         guideLink: 'Compare Free and Premium',
       },
-      appFeatures: [
-        'To-dos that fill in the date, time and repeat as you type, with\u00a0subtasks',
-        'Search across upcoming, past and completed\u00a0to-dos',
-        'Speak to add: AI splits what you say into to-dos with the date, time and repeat filled\u00a0in',
-        'Voice notes: AI sums up meetings and classes and finds\u00a0to-dos',
-        'Share to-dos with friends and cheer them on with nudges and comments',
-        'Friend invites with a 12-cell paw print\u00a0board',
-        'Home screen widgets on iOS and Android',
-        'Two-pane view on iPhone\u00a0Duo, foldables and\u00a0iPad',
-        'AI weekly and monthly reports and repeat suggestions',
-        'Import device calendar events as to-dos',
-        'Reminders',
-      ],
     },
     faq: {
       title: 'A few things you might be wondering',
       items: [
         {
-          question: 'How do I use Aido with friends?',
+          question: 'Can couples or friends use one shared list?',
           answer:
-            'Find friends by name or hashtag and see the to-dos they choose to share. Send a nudge or leave a comment to cheer them on. When you finish a to-do, thank the friends who encouraged\u00a0you.',
+            'Each person keeps their own list in Aido. For a trip, you might share “Book the hotel” while your partner shares “Buy train tickets.” You can comment on each other’s tasks or send a nudge.',
         },
         {
           question: 'Can I use Aido for free?',

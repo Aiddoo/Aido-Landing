@@ -28,7 +28,7 @@ export type UpdatesMessages = {
     releaseCount: string;
     releaseCountOne: string;
     initialNote: string;
-    /** 큰 업데이트의 실제 화면 소개 페이지(/patch-notes/{slug})로 가는 링크 */
+    highlightsTitle: string;
     highlightsLink: string;
   };
   releaseHighlights: {
@@ -41,6 +41,8 @@ export type UpdatesMessages = {
     allNotesTitle: string;
     allNotesDescription: string;
     allNotesLink: string;
+    older: string;
+    newer: string;
   };
 };
 
@@ -72,7 +74,8 @@ export const updatesMessages: Localized<UpdatesMessages> = {
       releaseCountOne: '업데이트 1개',
       initialNote: '아이두의 첫 번째 출시 기록이에요. 함께 시작해주셔서\u00a0고마워요.',
       closingNote: '더 좋은 하루를 위해, 조금씩 다듬고 있어요.',
-      highlightsLink: '실제 화면으로 자세히 보기',
+      highlightsTitle: '주요 업데이트를 버전별로 살펴보세요',
+      highlightsLink: '{version} 새 기능을 화면으로 보기',
     },
     releaseHighlights: {
       breadcrumbLabel: '패치노트',
@@ -84,6 +87,8 @@ export const updatesMessages: Localized<UpdatesMessages> = {
       allNotesTitle: '바뀐 점을 모두 보고 싶다면',
       allNotesDescription: '고친 문제와 작은 개선까지 패치노트에 빠짐없이\u00a0적어\u00a0뒀어요.',
       allNotesLink: '전체 패치노트 보기',
+      older: '이전 버전',
+      newer: '다음 버전',
     },
   },
   en: {
@@ -114,7 +119,8 @@ export const updatesMessages: Localized<UpdatesMessages> = {
       initialNote:
         "This is Aido's very first release. Thanks for taking the first step with\u00a0us.",
       closingNote: 'We keep making little improvements for better days.\u00a0🐾',
-      highlightsLink: 'See it in real app screens',
+      highlightsTitle: 'Explore highlights by version',
+      highlightsLink: 'See what’s new in {version}',
     },
     releaseHighlights: {
       breadcrumbLabel: 'Patch Notes',
@@ -127,6 +133,8 @@ export const updatesMessages: Localized<UpdatesMessages> = {
       allNotesDescription:
         'The patch notes list every fix and small improvement in this\u00a0update.',
       allNotesLink: 'Read the full patch notes',
+      older: 'Older release',
+      newer: 'Newer release',
     },
   },
 };

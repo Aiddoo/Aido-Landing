@@ -12,7 +12,6 @@ import { StructuredData } from '@/components/seo/structured-data';
 import { WebPageData } from '@/components/seo/web-page-data';
 import { Doodle } from '@/components/sketch/doodle';
 import { SketchCard } from '@/components/sketch/sketch-card';
-import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button-variants';
 import { Grid, ReadableContent, VStack } from '@/components/ui/layout';
 import type { Locale } from '@/i18n/config';
@@ -22,8 +21,7 @@ import { SITE_URL } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 import { groupTones } from '../components/group-tones';
-import { GuideIcon } from '../components/guide-icon';
-import { GuideLink } from '../components/guide-link';
+import { GuideSummaryLink } from '../components/guide-link';
 import { GuideScreen } from '../components/guide-screen';
 import { ServiceTabs } from '../components/service-tabs';
 import {
@@ -32,7 +30,6 @@ import {
   featuresHubUpdatedAt,
   getFeatureGroups,
   getFeatureGuide,
-  premiumOnlyGuides,
 } from '../data/feature-guides';
 
 /** 묶음을 대표하는 가이드. 그 가이드의 첫 화면을 카드에 보여 준다. */
@@ -183,25 +180,7 @@ function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps)
         <Grid render={<ul />} className="mt-5 gap-x-7 gap-y-1.5 lg:grid-cols-2">
           {group.guides.map((guide) => (
             <li key={guide.slug}>
-              <GuideLink
-                locale={locale}
-                guide={guide}
-                placement="features_hub"
-                className="group flex min-h-19 items-start gap-3.5 py-2.5"
-              >
-                <GuideIcon slug={guide.slug} className="mt-0.5 size-5.5 shrink-0" />
-                <span className="min-w-0">
-                  <span className="flex flex-wrap items-center gap-2 text-body-lg leading-snug font-bold underline-offset-4 group-hover:underline">
-                    {labels.guides[guide.slug].label}
-                    {premiumOnlyGuides.has(guide.slug) && (
-                      <Badge className="bg-foreground text-background">{hub.premiumBadge}</Badge>
-                    )}
-                  </span>
-                  <span className="mt-0.5 block text-caption">
-                    {labels.guides[guide.slug].cardDescription}
-                  </span>
-                </span>
-              </GuideLink>
+              <GuideSummaryLink locale={locale} guide={guide} placement="features_hub" />
             </li>
           ))}
         </Grid>

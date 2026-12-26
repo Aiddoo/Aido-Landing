@@ -72,7 +72,17 @@ export type ReleaseHighlightContent = {
 
 const PREVIEW_SCREENS = 2;
 
-export const ReleaseHighlightPolicy = { previewScreens } as const;
+export const ReleaseHighlightPolicy = { previewScreens, neighbors };
+
+/** 최신순으로 정리한 소개 글 사이를 이동한다. 소개 글이 없는 패치 버전은 건너뛴다. */
+function neighbors(highlights: readonly ReleaseHighlightContent[], version: string) {
+  const index = highlights.findIndex((highlight) => highlight.version === version);
+  if (index < 0) {
+    return { older: undefined, newer: undefined };
+  }
+
+  return { older: highlights[index + 1], newer: highlights[index - 1] };
+}
 
 /** 패치노트 목록에 미리 보여 줄 화면. 앞선 소식부터 첫 화면을 하나씩 고른다. */
 function previewScreens(sections: readonly HighlightSection[]) {

@@ -45,14 +45,14 @@ export const featuresMessages: Localized<FeaturesMessages> = {
   ko: {
     featureHub: {
       title: '아이두 기능 소개',
-      metaTitle: '아이두 기능 소개: 친구와 함께 쓰는 AI 투두\u00a0플래너',
+      metaTitle: '아이두 사용법: AI로 할\u00a0일 만들기부터 친구와 공유하기까지',
       description:
-        '할\u00a0일과 달력, 메모와 AI 정리, 친구와 콕 응원, 알림·날씨·리포트까지. 아이두의 모든 기능을 실제 앱 화면과 함께 쉽게\u00a0소개해요.',
-      summaryTitle: '30초 만에 알아보는 아이두',
+        '아이두는 메모와 음성을 할\u00a0일로 바꾸고 일정을 달력에 모아 주는 앱이에요. 바쁜 날에는 음성으로 여러 일을 한 번에 적고 매주 하는 일은 반복으로 설정하세요.',
+      summaryTitle: '어떤 일부터 해 볼까요?',
       summary: [
         {
-          title: '적고, 말하면 계획 끝',
-          body: '할\u00a0일은 칩 몇 번이면 되고, 긴 계획은 말 한마디로 충분해요. AI가 날짜·시간·반복까지 채워\u00a0줘요.',
+          title: '긴 메모를 할\u00a0일로 나눠요',
+          body: '회의 메모에서 AI가 할\u00a0일을 찾아요. 날짜와 시간을 확인하고 내가 할 일만 골라 추가해요.',
         },
         {
           title: '친구와 함께라서 끝까지',
@@ -60,7 +60,7 @@ export const featuresMessages: Localized<FeaturesMessages> = {
         },
         {
           title: '놓치지 않게 챙겨요',
-          body: '아침·저녁 리마인드, 날씨 브리핑, 주간 리포트가 오늘 하루를 끝까지\u00a0챙겨요.',
+          body: '아침에는 오늘 할\u00a0일을 확인하고 저녁에는 남은 일을 챙겨요. 산책을 계획한 날은 날씨 브리핑도 확인하세요.',
         },
       ],
       groups: {
@@ -269,14 +269,14 @@ export const featuresMessages: Localized<FeaturesMessages> = {
   en: {
     featureHub: {
       title: 'Aido features',
-      metaTitle: 'Aido features: the AI to-do planner you share with\u00a0friends',
+      metaTitle: 'How to use Aido: AI planning, recurring tasks and sharing',
       description:
-        'To-dos and calendars, notes and AI planning, nudges from friends, reminders, weather and reports. Every Aido feature, explained simply with real app\u00a0screens.',
-      summaryTitle: 'Aido in 30 seconds',
+        'Aido turns notes and speech into tasks you can plan on a calendar. Learn how to capture a busy day by voice, repeat a weekly routine and share tasks with friends.',
+      summaryTitle: 'What would you like to do first?',
       summary: [
         {
-          title: 'Write it or say it',
-          body: 'A to-do takes a few taps, and a long plan takes one sentence. AI fills in the date, time and\u00a0repeat.',
+          title: 'Turn notes into tasks',
+          body: 'Let AI find the action items in your meeting notes. Check the dates and times, then add only the tasks you took on.',
         },
         {
           title: 'Finish with friends',
@@ -284,7 +284,7 @@ export const featuresMessages: Localized<FeaturesMessages> = {
         },
         {
           title: 'Nothing slips through',
-          body: 'Morning and evening reminders, weather briefings and weekly reports keep your day on\u00a0track.',
+          body: 'Review today’s tasks in the morning and see what’s left in the evening. Going for a walk? Check the weather briefing before you leave.',
         },
       ],
       groups: {
