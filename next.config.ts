@@ -59,6 +59,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: '/services', destination: '/features', permanent: true },
+      // 2.0.0에서 메모 탭이 없어져 녹음 가이드가 메모 내보내는 법을 함께 안내한다.
+      {
+        source: '/:locale(ko|en)/features/memo',
+        destination: '/:locale/features/voice-notes',
+        permanent: true,
+      },
+      { source: '/features/memo', destination: '/features/voice-notes', permanent: true },
     ];
   },
   async headers() {
