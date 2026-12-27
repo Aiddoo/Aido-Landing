@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
 
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { defaultLocale, locales } from '@/i18n/config';
 import { localizedPath } from '@/lib/public-routes';
 import {
@@ -80,7 +81,7 @@ describe('검색 엔진과 AI가 읽는 파일', () => {
       for (const path of indexedPaths) {
         expect(llms).toContain(`(${SITE_URL}${localizedPath(locale, path)})`);
       }
-      for (const { path } of featureGuides) {
+      for (const { path } of [...featureGuides, ...releaseHighlights]) {
         expect(feed).toContain(`<link>${SITE_URL}${localizedPath(locale, path)}</link>`);
       }
     },
