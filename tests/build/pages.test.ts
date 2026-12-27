@@ -44,7 +44,7 @@ const sharesHomeImage: ReadonlySet<PublicPath> = new Set([
 
 describe('렌더링 방식', () => {
   it('공개 페이지를 모두 빌드할 때 만들고 다시 만들지 않는다', () => {
-    expect(pages).toHaveLength(50);
+    expect(pages).toHaveLength(54);
     for (const { route } of pages)
       expect(prerender.routes[route], route).toEqual({
         initialRevalidateSeconds: false,
