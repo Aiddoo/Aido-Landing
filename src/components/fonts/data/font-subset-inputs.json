@@ -32,6 +32,7 @@
         "ko": "home",
         "en": "latin"
       },
+      "preloadText": "할 일 위젯: 홈 화면과 잠금 화면에서 오늘\u00a0할\u00a0일 할 일 앱 비교: 투두메이트, TickTick, Todoist",
       "faces": [
         {
           "weight": 700,
