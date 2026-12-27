@@ -24,7 +24,7 @@ async function generateVariants(file) {
     targets.map(async (target) => {
       const { data, info } = await sharp(input)
         .resize({ width: target, withoutEnlargement: true })
-        .webp({ quality: 82, effort: 6 })
+        .webp({ quality: 75, effort: 6 })
         .toBuffer({ resolveWithObject: true });
       const name = `${path.basename(file, '.webp')}-${target}-${hash(data)}.webp`;
       await writeFile(path.join(OUTPUT_DIR, name), data);
