@@ -7,6 +7,7 @@ import { UpdatedAt } from '@/components/layout/updated-at';
 import { CatScene } from '@/components/marketing/cat-scene';
 import { ComparisonTable } from '@/components/marketing/comparison-table';
 import { FaqSection } from '@/components/marketing/faq-section';
+import { HomeScreen } from '@/components/media/device-screen';
 import { ScreenPeek } from '@/components/media/screen-peek';
 import { TextLink } from '@/components/navigation/text-link';
 import { WebPageData } from '@/components/seo/web-page-data';
@@ -14,7 +15,6 @@ import { Doodle } from '@/components/sketch/doodle';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { Grid, HStack, ReadableContent, VStack } from '@/components/ui/layout';
 import { GuideIcon } from '@/features/feature-guides/components/guide-icon';
-import { GuideScreen } from '@/features/feature-guides/components/guide-screen';
 import { getFeatureGuide } from '@/features/feature-guides/data/feature-guides';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
@@ -25,7 +25,7 @@ import { COMPARE_CHECKED_AT, COMPARE_UPDATED_AT, compareApps } from '../data/com
 const PHONE_SIZES = '236px';
 
 export function ComparePage({ locale }: { locale: Locale }) {
-  const { compare, nav, featureGuides, footer } = getMessages(locale);
+  const { compare, nav, home, featureGuides, footer } = getMessages(locale);
   const { highlight } = compare;
   return (
     <MarketingLayout locale={locale} path="/compare">
@@ -99,17 +99,17 @@ export function ComparePage({ locale }: { locale: Locale }) {
               </HStack>
             </VStack>
             <ScreenPeek className="h-80 md:h-110">
-              <GuideScreen
+              <HomeScreen
                 locale={locale}
-                screen="nudge-banner"
-                alt={featureGuides.guides.nudge.screens[0].alt}
+                screen="friend-feed"
+                alt={home.day.afternoon.screenAlt}
                 sizes={PHONE_SIZES}
                 className="mt-8 w-59 min-w-0"
               />
-              <GuideScreen
+              <HomeScreen
                 locale={locale}
-                screen="comments-thread"
-                alt={featureGuides.guides.comments.screens[0].alt}
+                screen="comments"
+                alt={home.day.evening.screenAlt}
                 sizes={PHONE_SIZES}
                 className="w-59 min-w-0"
               />

@@ -78,14 +78,14 @@ export const compareMessages: Localized<CompareMessages> = {
         [
           {
             feature: '말로 할\u00a0일 만들기(AI)',
-            aido: '말·메모 → 할\u00a0일 여러 개',
+            aido: '말 한 번에 할\u00a0일 여러 개(무료 월 10번)',
             todomate: '확인 안 됨',
             ticktick: 'AI 음성 캡처(Premium)',
             todoist: 'Ramble(무료는 횟수 제한)',
           },
           {
             feature: 'AI 추천·리포트',
-            aido: '주간·월간 리포트, 반복 제안',
+            aido: '주간·월간 리포트, 반복 제안(프리미엄)',
             todomate: '기록 기반 할\u00a0일 추천',
             ticktick: 'AI 어시스턴트(Premium)',
             todoist: 'Todoist Assist',
@@ -101,7 +101,7 @@ export const compareMessages: Localized<CompareMessages> = {
           },
           {
             feature: '홈 화면 위젯',
-            aido: '지원',
+            aido: '오늘 할\u00a0일·달력·올해',
             todomate: '지원',
             ticktick: '지원',
             todoist: '지원',
@@ -117,7 +117,7 @@ export const compareMessages: Localized<CompareMessages> = {
           },
           {
             feature: '달력 보기',
-            aido: '주간·월간 보기',
+            aido: '주간·월간·연간 보기',
             todomate: '지원',
             ticktick: '연·월·주·여러 날',
             todoist: '캘린더 레이아웃(Pro)',
@@ -161,8 +161,18 @@ export const compareMessages: Localized<CompareMessages> = {
       points: [
         {
           title: '말하면 할\u00a0일이 여러 개로\u00a0나뉘어요',
-          body: '길게 말하거나 적어 둔 메모를 AI가 할\u00a0일 여러 개로 나누고 날짜·시간·반복까지\u00a0채워요.',
+          body: '고양이를 누르고 말하면 AI가 하나씩 나누고 날짜·시간·반복·카테고리까지\u00a0채워요.',
           slug: 'ai-todo',
+        },
+        {
+          title: '끝낸 날마다 실타래가\u00a0감겨요',
+          body: '한 주와 한 달, 한 해를 카테고리 색으로 돌아봐요.',
+          slug: 'todo-calendar',
+        },
+        {
+          title: '홈 화면에서 바로\u00a0봐요',
+          body: '오늘 할\u00a0일, 달력, 올해 위젯이 있어요. iPhone은 잠금 화면에도 오늘 할\u00a0일과 달력을\u00a0둬요.',
+          slug: 'widgets',
         },
         {
           title: '날씨에 맞춰 계획을 옮겨요',
@@ -171,12 +181,12 @@ export const compareMessages: Localized<CompareMessages> = {
         },
         {
           title: '한 주와 한 달을 돌아봐요',
-          body: '달성률과 날마다 끝낸 할\u00a0일을 차트로 보고, AI 코치의 한마디를 받아요. 프리미엄\u00a0기능이에요.',
+          body: '달성률과 날마다 끝낸 할\u00a0일을 보고, 다음에 해 볼 것을 하나 받아요. 첫 주간 리포트는 무료, 그다음은\u00a0프리미엄이에요.',
           slug: 'ai-report',
         },
         {
           title: '기본 기능은 무료예요',
-          body: '할\u00a0일·달력·반복·메모·친구·콕·댓글·위젯을 무료로 써요. AI를 더 넉넉하게 쓰고 싶을 때만 프리미엄을\u00a0골라요.',
+          body: '할\u00a0일·달력·반복·친구·콕·댓글·위젯을 무료로 써요. 더 넉넉하게 쓰고 싶을 때만 프리미엄을\u00a0골라요.',
           slug: 'premium',
         },
       ],
@@ -209,7 +219,7 @@ export const compareMessages: Localized<CompareMessages> = {
         {
           question: '투두메이트와 아이두는 뭐가 달라요?',
           answer:
-            '두 앱 모두 친구의 할\u00a0일을 볼 수 있어요. 아이두에는 콕 찌르기 응원, 댓글과 하트, 말이나 메모를 할\u00a0일 여러 개로 나누는 AI, 날씨 브리핑, AI 주간·월간 리포트가\u00a0있어요.',
+            '두 앱 모두 친구의 할\u00a0일을 볼 수 있어요. 아이두에는 콕 찌르기 응원, 댓글과 답글, 하트, 말한 내용을 할\u00a0일 여러 개로 나누는 AI, 날씨 브리핑, AI 주간·월간 리포트가\u00a0있어요.',
         },
         {
           question: '다른 곳에 적어 둔 일정과 목록을 옮길 수\u00a0있나요?',
@@ -219,7 +229,7 @@ export const compareMessages: Localized<CompareMessages> = {
         {
           question: '아이두는 무료인가요?',
           answer:
-            '네. 할\u00a0일·달력·반복·메모·친구·콕·댓글·위젯은 무료이고, AI를 넉넉하게 쓰거나 AI 리포트를 받으려면 프리미엄을\u00a0골라요.',
+            '네. 할\u00a0일·달력·반복·친구·콕·댓글·위젯은 무료예요. AI를 넉넉하게 쓰거나 AI 리포트를 계속 받으려면 프리미엄을\u00a0골라요.',
         },
       ],
     },
@@ -264,14 +274,14 @@ export const compareMessages: Localized<CompareMessages> = {
         [
           {
             feature: 'Speak to create to-dos\u00a0(AI)',
-            aido: 'Speech or notes → several\u00a0to-dos',
+            aido: 'Several to-dos from one go (10 free a\u00a0month)',
             todomate: 'Not found',
             ticktick: 'AI Voice Capture\u00a0(Premium)',
             todoist: 'Ramble (limited on free)',
           },
           {
             feature: 'AI suggestions and\u00a0reports',
-            aido: 'Weekly and monthly reports, repeat\u00a0suggestions',
+            aido: 'Weekly and monthly reports, repeat suggestions\u00a0(Premium)',
             todomate: 'To-do suggestions from\u00a0history',
             ticktick: 'AI Assistant (Premium)',
             todoist: 'Todoist Assist',
@@ -287,7 +297,7 @@ export const compareMessages: Localized<CompareMessages> = {
           },
           {
             feature: 'Home screen widgets',
-            aido: 'Yes',
+            aido: 'Today, Calendar, This\u00a0year',
             todomate: 'Yes',
             ticktick: 'Yes',
             todoist: 'Yes',
@@ -303,7 +313,7 @@ export const compareMessages: Localized<CompareMessages> = {
           },
           {
             feature: 'Calendar views',
-            aido: 'Weekly and monthly views',
+            aido: 'Weekly, monthly and yearly\u00a0views',
             todomate: 'Yes',
             ticktick: 'Year, month, week,\u00a0multi-day',
             todoist: 'Calendar layout (Pro)',
@@ -347,8 +357,18 @@ export const compareMessages: Localized<CompareMessages> = {
       points: [
         {
           title: 'Say it once, get several\u00a0to-dos',
-          body: 'AI splits a long sentence or a saved note into several to-dos and fills in dates, times and\u00a0repeats.',
+          body: 'Tap the cat and talk. AI splits it up and fills in dates, times, repeats and\u00a0categories.',
           slug: 'ai-todo',
+        },
+        {
+          title: 'Finished days wind into\u00a0yarn',
+          body: 'Look back on a week, a month or a whole year in your category\u00a0colors.',
+          slug: 'todo-calendar',
+        },
+        {
+          title: 'Right on your home\u00a0screen',
+          body: 'Add Today, Calendar and This year widgets. On iPhone, Today and Calendar fit on the Lock Screen\u00a0too.',
+          slug: 'widgets',
         },
         {
           title: 'Plans that follow the\u00a0weather',
@@ -357,12 +377,12 @@ export const compareMessages: Localized<CompareMessages> = {
         },
         {
           title: 'Look back on your week and\u00a0month',
-          body: 'See completion rates and daily progress in charts, with a word from your AI coach. A Premium\u00a0feature.',
+          body: 'See how much you finished each day and get one thing to try next. Your first weekly report is free, then it’s\u00a0Premium.',
           slug: 'ai-report',
         },
         {
           title: 'The basics are free',
-          body: 'To-dos, the calendar, repeats, notes, friends, nudges, comments and widgets are free. Choose Premium only when you want more\u00a0AI.',
+          body: 'To-dos, the calendar, repeats, friends, nudges, comments and widgets are free. Choose Premium only when you want\u00a0more.',
           slug: 'premium',
         },
       ],
@@ -395,7 +415,7 @@ export const compareMessages: Localized<CompareMessages> = {
         {
           question: 'How is Aido different from todo\u00a0mate?',
           answer:
-            'Both let you see friends’ to-dos. Aido adds nudges, comments and hearts, AI that splits speech or notes into several to-dos, weather briefings, and AI weekly and monthly\u00a0reports.',
+            'Both let you see friends’ to-dos. Aido adds nudges, comments, replies and hearts, AI that splits what you say into several to-dos, weather briefings, and AI weekly and monthly\u00a0reports.',
         },
         {
           question: 'Can I bring over my existing schedule and\u00a0lists?',
@@ -405,7 +425,7 @@ export const compareMessages: Localized<CompareMessages> = {
         {
           question: 'Is Aido free?',
           answer:
-            'Yes. To-dos, the calendar, repeats, notes, friends, nudges, comments and widgets are free. Choose Premium for more AI and AI\u00a0reports.',
+            'Yes. To-dos, the calendar, repeats, friends, nudges, comments and widgets are free. Choose Premium for more AI and regular AI\u00a0reports.',
         },
       ],
     },
