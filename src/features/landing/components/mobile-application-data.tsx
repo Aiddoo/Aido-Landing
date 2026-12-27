@@ -21,6 +21,7 @@ export function MobileApplicationData({ locale }: { locale: Locale }) {
         url: `${SITE_URL}/${locale}`,
         operatingSystem: 'iOS 16.4+, iPadOS 16.4+, macOS 12+ (Apple silicon), Android 7.0+',
         applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'Productivity',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
         installUrl: [appStore, googlePlay],
         description: home.hero.description,
@@ -29,13 +30,13 @@ export function MobileApplicationData({ locale }: { locale: Locale }) {
         releaseNotes: `${SITE_URL}${localizedPath(locale, '/patch-notes')}`,
         publisher: { '@id': structuredDataIds.organization },
         featureList: [
-          morning.calendarLink,
-          morning.remindersLink,
-          morning.weatherLink,
           noon.description,
+          home.calendar.description,
           afternoon.description,
           evening.description,
-          night.title,
+          night.description,
+          morning.description,
+          home.devices.description,
         ],
       }}
     />

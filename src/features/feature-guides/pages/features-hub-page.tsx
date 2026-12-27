@@ -35,9 +35,9 @@ import {
 /** 묶음을 대표하는 가이드. 그 가이드의 첫 화면을 카드에 보여 준다. */
 const groupLeads = {
   plan: 'todo-calendar',
-  memo: 'memo',
+  voice: 'ai-todo',
   friends: 'nudge',
-  daily: 'reminders',
+  daily: 'weather',
   me: 'customize',
 } as const satisfies Record<FeatureGroupId, string>;
 
@@ -190,7 +190,7 @@ function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps)
           locale={locale}
           screen={lead.screens[0]}
           alt={labels.guides[lead.slug].screens[0].alt}
-          sizes="262px"
+          sizes="240px"
           className={cn('w-64', screenFirst ? '-rotate-2' : 'rotate-2')}
         />
       </ScreenPeek>

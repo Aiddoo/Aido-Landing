@@ -37,7 +37,13 @@ export type HighlightIcon =
   | 'undo'
   | 'highlighter'
   | 'search'
-  | 'clipboard';
+  | 'clipboard'
+  | 'palette'
+  | 'calendar-days'
+  | 'widgets'
+  | 'cat'
+  | 'friends'
+  | 'weather';
 
 export type HighlightSection = {
   /** 페이지 안 앵커. 공개 후 바꾸지 않는다. */

@@ -28,7 +28,7 @@ test('고양이를 고르면 내 프로필이 바뀌고 화살표 키로도 고�
 test('AI 예시 문장을 고르면 정리된 할 일이 바뀐다', async ({ page }) => {
   await page.goto('/ko');
   const examples = page.getByRole('radiogroup', { name: '할 일로 정리되는 예시' });
-  const result = examples.locator('xpath=following-sibling::p');
+  const result = page.locator('[data-slot=ai-example-result]');
   const before = await result.innerText();
   await examples.getByRole('radio').nth(1).click();
   await expect(result).not.toHaveText(before);

@@ -2,15 +2,20 @@ import {
   AudioLines,
   Bell,
   CalendarArrowDown,
+  CalendarDays,
+  Cat,
   ChartColumn,
   ClipboardPaste,
+  CloudSunRain,
   Crown,
   Gift,
   Highlighter,
+  LayoutGrid,
   ListChecks,
   type LucideIcon,
   Mic,
   NotebookPen,
+  Palette,
   Repeat,
   Search,
   SlidersHorizontal,
@@ -18,6 +23,7 @@ import {
   TabletSmartphone,
   Tags,
   Undo2,
+  UsersRound,
   Wrench,
 } from 'lucide-react';
 
@@ -46,7 +52,7 @@ import { cn } from '@/lib/utils';
 import { ReleaseScreen } from '../components/release-screen';
 import { releaseNotes } from '../data/patch-notes';
 import { type ReleaseHighlight, releaseHighlights } from '../data/release-highlights';
-import { releaseScreenFiles } from '../data/release-screens';
+import { releaseScreenFiles, type ReleaseScreenKey } from '../data/release-screens';
 import {
   type HighlightComparison,
   type HighlightIcon,
@@ -58,6 +64,12 @@ import {
 const PLANS_ID = 'plans';
 /** 화면이 이만큼이면 나란한 예시가 아니라 이어지는 순서로 보여 준다. */
 const FLOW_MIN_SCREENS = 3;
+
+/** 폰보다 넓어 카드 한 줄을 다 쓰는 화면 */
+function isWideScreen(key: ReleaseScreenKey) {
+  const device = releaseScreenFiles[key];
+  return device === 'duo-open' || device === 'ipad';
+}
 
 const SECTION_TONES: CrayonTone[] = ['blue', 'lavender', 'pink', 'yellow', 'mint'];
 
@@ -187,6 +199,12 @@ const sectionIcons: Record<HighlightIcon, LucideIcon> = {
   highlighter: Highlighter,
   search: Search,
   clipboard: ClipboardPaste,
+  palette: Palette,
+  'calendar-days': CalendarDays,
+  widgets: LayoutGrid,
+  cat: Cat,
+  friends: UsersRound,
+  weather: CloudSunRain,
 };
 
 interface HighlightSectionCardProps {
@@ -203,7 +221,7 @@ function HighlightSectionCard({ locale, section, tone, visualFirst }: HighlightS
   const hasVisual = section.screens.length > 0 || section.comparison != null;
   const isStacked =
     section.screens.length >= FLOW_MIN_SCREENS ||
-    section.screens.some((screen) => releaseScreenFiles[screen.key] === 'duo-open');
+    section.screens.some((screen) => isWideScreen(screen.key));
   return (
     <ReadableContent gutter="card">
       <SketchCard
@@ -244,6 +262,21 @@ interface SectionScreensProps {
   screens: readonly HighlightScreen[];
 }
 
+/** 한 줄에 놓는 장수에 따라 달라지는 실제 표시 폭 */
+function getScreenSizes(screenCount: number, isWide: boolean) {
+  if (isWide) {
+    return screenCount > 1
+      ? '(min-width: 1360px) 600px, (min-width: 1024px) 44vw, 85vw'
+      : '(min-width: 1024px) 896px, 90vw';
+  }
+  if (screenCount >= FLOW_MIN_SCREENS) {
+    return '(min-width: 1280px) 288px, (min-width: 640px) 25vw, 53vw';
+  }
+  return screenCount > 1
+    ? '(min-width: 1280px) 288px, (min-width: 1024px) 22vw, (min-width: 768px) 18vw, 41vw'
+    : '300px';
+}
+
 /** 순서가 있는 화면은 번호를 붙이고, 좁은 화면에서는 옆으로 넘긴다. */
 function SectionScreens({ locale, screens }: SectionScreensProps) {
   const isFlow = screens.length >= FLOW_MIN_SCREENS;
@@ -255,17 +288,19 @@ function SectionScreens({ locale, screens }: SectionScreensProps) {
         'gap-4 sm:justify-center sm:gap-8',
         isFlow
           ? '-mx-inset snap-x snap-mandatory overflow-x-auto px-inset py-3 sm:mx-0 sm:overflow-visible sm:px-0 md:gap-14'
-          : 'justify-center',
+          : 'justify-center max-lg:has-[[data-wide]]:flex-wrap',
       )}
     >
       {screens.map((screen, index) => {
-        const isWide = releaseScreenFiles[screen.key] === 'duo-open';
+        const isWide = isWideScreen(screen.key);
         return (
           <Box
             key={screen.key}
             render={<li />}
+            data-wide={isWide || undefined}
             className={cn(
-              isWide ? 'w-full max-w-4xl' : 'max-w-60 min-w-0 flex-1',
+              isWide ? 'w-full max-w-4xl min-w-0' : 'min-w-0 flex-1',
+              !isWide && (screens.length === 1 ? 'max-w-80' : 'max-w-72'),
               isFlow && 'max-sm:w-[64%] max-sm:flex-none max-sm:snap-center',
             )}
           >
@@ -276,9 +311,7 @@ function SectionScreens({ locale, screens }: SectionScreensProps) {
                 locale={locale}
                 screen={screen.key}
                 alt={screen.alt[locale]}
-                sizes={
-                  isWide ? '(min-width: 1024px) 896px, 90vw' : '(min-width: 640px) 240px, 60vw'
-                }
+                sizes={getScreenSizes(screens.length, isWide)}
                 className={isWide ? undefined : SCREEN_TILTS[index % SCREEN_TILTS.length]}
               />
             </ScreenFigure>
@@ -336,7 +369,7 @@ function PlansSection({ locale, highlight: { plans } }: ReleaseHighlightsPagePro
     <ReadableContent
       id={PLANS_ID}
       render={<section aria-labelledby="plans-title" />}
-      className="grid items-center gap-x-14 gap-y-9 md:grid-cols-[minmax(0,1fr)_15.5rem]"
+      className="grid items-center gap-x-14 gap-y-9 lg:grid-cols-[minmax(0,1fr)_15.5rem]"
     >
       <VStack gap={5}>
         <h2 id="plans-title" className="text-display-md">
@@ -362,7 +395,7 @@ function PlansSection({ locale, highlight: { plans } }: ReleaseHighlightsPagePro
           locale={locale}
           screen={plans.screen.key}
           alt={plans.screen.alt[locale]}
-          sizes="248px"
+          sizes="232px"
           className="rotate-2"
         />
       </ScreenFigure>

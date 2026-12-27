@@ -9,10 +9,134 @@ import {
 /** 이미 공개한 문안을 고친 날. 새 버전을 더할 때는 바꾸지 않는다. */
 export const PATCH_NOTES_EDITED_AT = '2026-12-26';
 
+/** 2.0.0 출시일. 기록과 소개 페이지가 함께 쓰므로 실제 공개일이 다르면 여기만 고친다. */
+export const V2_RELEASED_ON = '2026-12-28';
+
 /** 두 스토어에 공개되면 submittedOn을 실제 출시일로 바꾸고 releaseNotes로 옮긴다. */
 export const reviewSubmissions: ReviewSubmission[] = [];
 
 export const releaseNotes: [ReleaseNote, ...ReleaseNote[]] = [
+  {
+    version: '2.0.0',
+    date: V2_RELEASED_ON,
+    title: { ko: '아이두가 새로워졌어요', en: 'A whole new Aido' },
+    summary: { ko: '모든 화면의 디자인이 바뀌었어요.', en: 'Every screen has a new design.' },
+    categories: [
+      {
+        type: 'features',
+        items: [
+          {
+            title: { ko: '새 디자인', en: 'New design' },
+            ko: '할 일부터 달력, 친구, 마이까지 모든 화면을 새로 그렸어요. 메모 탭이 없어져 탭은 할 일과 마이 두 개예요.',
+            en: 'To-dos, the calendar, friends and Me all look new. With the Memos tab gone, there are just two tabs: To-dos and Me.',
+          },
+          {
+            title: { ko: '고양이에게 말하기', en: 'Talk to the cat' },
+            ko: '고양이를 누르고 말하면 할 일이 돼요. 날짜와 시간, 카테고리까지 알아서 적어요.',
+            en: 'Tap the cat and talk to add to-dos. The date, time and category fill in for you.',
+          },
+          {
+            title: { ko: '실타래 달력', en: 'Yarn calendar' },
+            ko: '할 일을 끝내면 카테고리 색 실이 그날에 감겨요. ‘년’을 누르면 열두 달을 한 화면에서 볼 수 있어요.',
+            en: 'Finish a to-do and yarn in its category color winds onto that day. Tap Y to see all twelve months at once.',
+          },
+          {
+            title: { ko: '위젯 세 종류', en: 'Three widgets' },
+            ko: '오늘 할 일, 달력, 올해 위젯을 홈 화면에 둘 수 있어요. iPhone에서는 오늘 할 일과 달력이 잠금 화면에서도 보여요.',
+            en: 'Add Today, Calendar and This year to your home screen. On iPhone, Today and Calendar work on the Lock Screen too.',
+          },
+          {
+            title: { ko: '어제 남은 할 일 옮기기', en: 'Move yesterday’s to-dos' },
+            ko: '어제 못 끝낸 할 일을 한 번에 오늘로 옮길 수 있어요.',
+            en: 'Bring everything left from yesterday to today in one tap.',
+          },
+          {
+            title: { ko: '고양이 배지', en: 'Cat badges' },
+            ko: '꾸준히 하면 고양이 배지 아홉 개가 하나씩 모여요. 마이 > 달성 배지에서 볼 수 있어요.',
+            en: 'Keep going to collect nine cat badges, one by one. Find them in Me > Achievement badges.',
+          },
+          {
+            title: { ko: '첫 AI 주간 리포트', en: 'First weekly AI report' },
+            ko: '첫 AI 주간 리포트를 무료로 한 번 받아볼 수 있어요.',
+            en: 'Make your first weekly AI report for free.',
+          },
+          {
+            title: { ko: '메모 내보내기', en: 'Export memos' },
+            ko: '메모 탭은 없어졌지만 쓰던 메모는 그대로 있어요. 마이 > 메모 내보내기에서 글로 내보낼 수 있어요.',
+            en: 'The Memos tab is gone, but your memos are safe. Save them as text in Me > Export memos.',
+          },
+        ],
+      },
+      {
+        type: 'improvements',
+        items: [
+          {
+            ko: '녹음을 정리하는 동안 화면을 닫아도 돼요. 다 되면 알려드려요.',
+            en: 'You can leave while a recording is being summarized. Aido lets you know when it’s ready.',
+          },
+          {
+            ko: '자주 쓰는 반복은 바로 고르고, 2주마다나 여러 요일은 ‘직접 고르기’에서 정해요.',
+            en: 'Pick common repeats right away. For every 2 weeks or several days, tap Custom.',
+          },
+          {
+            ko: '카테고리에 생선뼈, 발바닥 같은 그림 12가지를 고를 수 있어요.',
+            en: 'Choose from 12 category pictures, like a fish bone or a paw.',
+          },
+          {
+            ko: '하위 할 일과 댓글 답글이 실로 이어져 무엇에 딸린 것인지 잘 보여요.',
+            en: 'Subtasks and replies are now tied with yarn, so you can see what they belong to.',
+          },
+          {
+            ko: 'Android에서 쓰던 위젯은 사라져요. 홈 화면에 다시 추가해주세요.',
+            en: 'On Android, widgets you added before are removed. Please add them to your home screen again.',
+          },
+        ],
+      },
+      {
+        type: 'bugFixes',
+        items: [
+          {
+            ko: '앱을 쓰지 않을 때 알림에서 ‘완료’를 눌러도 끝나지 않던 문제를 고쳤어요.',
+            en: 'Fixed Done on a notification not completing the to-do when Aido was in the background.',
+          },
+          {
+            ko: '반복 할 일이 고른 시각에 미리 알려 주지 않던 문제를 고쳤어요.',
+            en: 'Fixed repeating to-dos not reminding you at the times you chose.',
+          },
+          {
+            ko: '‘모레쯤’, ‘다음다음 주’, ‘세시 십오분’처럼 쓴 날짜와 시간을 잘못 읽던 문제를 고쳤어요.',
+            en: 'Fixed some Korean dates and times being read incorrectly.',
+          },
+          {
+            ko: '댓글을 길게 쓰면 보내기 버튼이 가려지던 문제를 고쳤어요.',
+            en: 'Fixed the send button being hidden while writing a long comment.',
+          },
+        ],
+      },
+    ],
+    storeNotes: {
+      ko: [
+        '고양이를 누르고 말하면 할 일이 돼요. 날짜와 카테고리까지 알아서 적어요.',
+        '할 일을 끝내면 카테고리 색 실타래가 달력에 감겨요. 한 해도 한눈에 볼 수 있어요.',
+        '오늘 할 일, 달력, 올해 위젯을 둘 수 있어요. iPhone에서는 오늘 할 일과 달력이 잠금 화면에서도 보여요.',
+        'Android에서 쓰던 위젯은 사라져요. 홈 화면에 다시 추가해주세요.',
+        '어제 못 끝낸 할 일을 한 번에 오늘로 옮길 수 있어요.',
+        '꾸준히 하면 고양이 배지 아홉 개가 모여요.',
+        '녹음을 정리하는 동안 화면을 닫아도 돼요. 다 되면 알려드려요.',
+        '메모 탭은 없어졌지만 쓰던 메모는 그대로 있어요. 마이에서 글로 내보낼 수 있어요.',
+      ],
+      en: [
+        'Finished to-dos wind into yarn. See your whole year at once.',
+        'Add Today, Calendar and This year widgets. On iPhone, Today and Calendar on the Lock Screen too.',
+        'On Android, old widgets are removed. Please add them again.',
+        'Tap the cat and talk. Date and category fill in.',
+        'Move yesterday’s to-dos to today.',
+        'Collect nine cat badges.',
+        'Recordings are summarized even if you leave.',
+        'The Memos tab is gone. Your memos are safe. Export them from Me.',
+      ],
+    },
+  },
   {
     version: '1.19.0',
     date: '2026-12-23',

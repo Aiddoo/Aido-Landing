@@ -1,15 +1,28 @@
 import type { DeviceKind } from '@/components/media/device-frame';
 import type { Locale } from '@/i18n/config';
 
-type ReleaseScreenDevice = Extract<DeviceKind, 'iphone' | 'duo-open'>;
-
 // 1.15.0 출시 화면. iPhone 라이트 모드 데모 계정 캡처를 640px(펼친 iPhone Duo는 1280px) WebP로 줄였다.
 // 영어 캡처는 말로 할 일 만들기 결과 시트뿐이라 나머지는 한국어 화면을 함께 쓴다(가이드 화면과 같은 방식).
 // 1.16.0 화면(suggestion-rows·report-*)은 iPhone SE 무료 계정의 예시 화면이다. 한영 캡처가 따로 있고,
 // 상태 막대·내비 헤더 아래부터 잘라 기기 틀의 섬 자리에 흰 띠를 두었다.
 // 1.17.0 캘린더 일정 가져오기 화면(calendar-import-*)은 한영 iPhone 캡처(1206×2622)를 640×1391로 줄였다.
 // 1.19.0 화면(todo-written-date부터 todo-duplicate까지)은 한영 iPhone 캡처이고, 다크 모드 캡처가 releases/{언어}/dark/에 함께 있다.
+// 2.0.0 화면(v2-*)은 한영 스토어 캡처다.
 export const releaseScreenFiles = {
+  'v2-home': 'iphone',
+  'v2-speak-listening': 'iphone',
+  'v2-speak-review': 'iphone',
+  'v2-recording-summary': 'iphone',
+  'v2-recording-todos': 'android',
+  'v2-calendar-year': 'iphone',
+  'v2-widget-home': 'android',
+  'v2-cat-badges': 'iphone',
+  'v2-friend-day': 'iphone',
+  'v2-comments': 'iphone',
+  'v2-weather-rain': 'iphone',
+  'v2-ipad': 'ipad',
+  'v2-duo': 'duo-open',
+  'v2-first-report': 'iphone',
   'todo-written-date': 'iphone',
   'todo-subtasks': 'iphone',
   'todo-added': 'iphone',
@@ -44,7 +57,7 @@ export const releaseScreenFiles = {
   'usage-card': 'iphone',
   'notification-intro': 'iphone',
   'mypage-two-pane': 'duo-open',
-} as const satisfies Record<string, ReleaseScreenDevice>;
+} as const satisfies Record<string, DeviceKind>;
 
 export type ReleaseScreenKey = keyof typeof releaseScreenFiles;
 
@@ -52,7 +65,15 @@ const releaseScreenSizes = {
   iphone: { width: 640, height: 1391 },
   // 개발용 버튼과 떠 있는 탭 바가 보이는 아래쪽을 뺀 펼친 iPhone Duo 화면
   'duo-open': { width: 1280, height: 648 },
-} as const satisfies Record<ReleaseScreenDevice, unknown>;
+  android: { width: 640, height: 1138 },
+  ipad: { width: 1280, height: 960 },
+} as const satisfies Record<DeviceKind, unknown>;
+
+/** 긴 Android 홈 화면과 아래쪽까지 다 찍은 펼친 iPhone Duo의 실제 크기 */
+const ownScreenSizes: Partial<Record<ReleaseScreenKey, { width: number; height: number }>> = {
+  'v2-widget-home': { width: 640, height: 1422 },
+  'v2-duo': { width: 1280, height: 900 },
+};
 
 /** 언어마다 다른 캡처를 쓰는 화면의 높이. 영어 결과 시트는 아래쪽만 찍혔다. */
 const localeScreenHeights: Partial<Record<ReleaseScreenKey, Record<Locale, number>>> = {
@@ -84,7 +105,7 @@ const darkScreens: ReadonlySet<ReleaseScreenKey> = new Set([
 
 export function getReleaseScreen(locale: Locale, key: ReleaseScreenKey) {
   const device = releaseScreenFiles[key];
-  const size = releaseScreenSizes[device];
+  const size = ownScreenSizes[key] ?? releaseScreenSizes[device];
   return {
     device,
     src: `/app-assets/releases/${locale}/${key}.webp`,

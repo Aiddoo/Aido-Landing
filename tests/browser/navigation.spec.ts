@@ -43,7 +43,7 @@ test('본문의 가이드 링크는 가이드 맨 위에서 열리고 뒤로 가
   page,
 }) => {
   await page.goto('/ko');
-  const link = page.getByRole('link', { name: '무료와 프리미엄 비교하기' });
+  const link = page.getByRole('link', { name: '전체 비교 보기' });
   await link.scrollIntoViewIfNeeded();
   await markClientNavigation(page);
   const homeScroll = await page.evaluate(() => scrollY);
@@ -150,7 +150,7 @@ test('모바일 메뉴로 가이드 페이지에 가면 맨 위에서 시작해�
   await page.goto('/ko');
   await scrollInstantly(page, 2400);
   const dialog = await openMobileMenu(page);
-  await dialog.getByRole('link', { name: '할 일 나누기' }).click();
+  await dialog.getByRole('link', { name: '할 일 공유' }).click();
   await expect(page).toHaveURL(/\/ko\/features\/shared-todo$/);
   await expect(dialog).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);

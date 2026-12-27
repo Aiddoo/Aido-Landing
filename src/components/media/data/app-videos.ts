@@ -216,66 +216,6 @@ export const appVideos = {
       poster: 9916,
     },
   },
-  'weather-phone-thunderstorms': {
-    webm: '/videos/weather-phone-thunderstorms-38e6aeeeeff6.webm',
-    mp4: '/videos/weather-phone-thunderstorms-b8698e088c3c.mp4',
-    poster: '/videos/weather-phone-thunderstorms-76580947939d.webp',
-    width: 480,
-    height: 978,
-    bytes: {
-      webm: 199086,
-      mp4: 186911,
-      poster: 23114,
-    },
-  },
-  'comments-heart': {
-    webm: '/videos/comments-heart-64d1833556b9.webm',
-    mp4: '/videos/comments-heart-9dbba8b90003.mp4',
-    poster: '/videos/comments-heart-5fc13c088127.webp',
-    width: 480,
-    height: 1044,
-    bytes: {
-      webm: 75490,
-      mp4: 47033,
-      poster: 21112,
-    },
-  },
-  'comments-replies': {
-    webm: '/videos/comments-replies-09bf8ee97e8c.webm',
-    mp4: '/videos/comments-replies-b4a23db571be.mp4',
-    poster: '/videos/comments-replies-cd476fedc525.webp',
-    width: 480,
-    height: 1044,
-    bytes: {
-      webm: 281857,
-      mp4: 420997,
-      poster: 27468,
-    },
-  },
-  'comments-reply-keyboard': {
-    webm: '/videos/comments-reply-keyboard-6333a4f3c40f.webm',
-    mp4: '/videos/comments-reply-keyboard-610036a3d0ef.mp4',
-    poster: '/videos/comments-reply-keyboard-0c7d8e20bedd.webp',
-    width: 480,
-    height: 1044,
-    bytes: {
-      webm: 128259,
-      mp4: 168900,
-      poster: 26152,
-    },
-  },
-  'comments-notification': {
-    webm: '/videos/comments-notification-c6d4e1e4ced1.webm',
-    mp4: '/videos/comments-notification-c3d1d3d2a080.mp4',
-    poster: '/videos/comments-notification-6f63bd65573d.webp',
-    width: 480,
-    height: 1044,
-    bytes: {
-      webm: 132795,
-      mp4: 97807,
-      poster: 30620,
-    },
-  },
 } as const;
 
 export type AppVideoKey = keyof typeof appVideos;

@@ -69,7 +69,7 @@ describe('AnalyticsPolicy.toPage', () => {
         '/features',
         '/compare',
         '/features/ai-todo',
-        '/features/memo',
+        '/features/voice-notes',
         '/patch-notes',
         '/patch-notes/1-19-0',
         '/privacy',

@@ -1,2 +1,6 @@
 allowBuilds:
   sharp: true
+# 게시 증명이 예전 버전보다 약해진 패키지는 설치하지 않는다.
+trustPolicy: no-downgrade
+# 새 버전 유예(기본 1일)를 채운 버전이 없으면 새 버전으로 넘어가지 않고 멈춘다.
+minimumReleaseAgeStrict: true

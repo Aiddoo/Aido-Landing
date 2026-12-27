@@ -182,7 +182,7 @@ function RecentUpdate({ locale, update }: UpdateEntryProps) {
                 locale={locale}
                 screen={screen.key}
                 alt={screen.alt[locale]}
-                sizes="236px"
+                sizes="(min-width: 640px) 220px, 36vw"
                 className={index === 0 ? 'mt-8 w-59 min-w-0' : 'w-59 min-w-0'}
               />
             ))}

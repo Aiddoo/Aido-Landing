@@ -18,7 +18,7 @@ const groupDoodles: Record<FeatureGroupId, ReactNode> = {
       <Doodle name="sun" fill="orange" className="absolute top-6 right-[5%] w-20 lg:w-26" />
     </>
   ),
-  memo: (
+  voice: (
     <>
       {cloud}
       <Doodle name="pencil" fill="yellow" className="absolute bottom-11 left-[8%] w-24" />

@@ -6,7 +6,6 @@ import { DeviceScreen } from '@/components/media/device-screen';
 import { ScreenFigure } from '@/components/media/screen-figure';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { Tape } from '@/components/sketch/tape';
-import { Badge } from '@/components/ui/badge';
 import { HStack, VStack } from '@/components/ui/layout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import type { Locale } from '@/i18n/config';
@@ -14,7 +13,7 @@ import { getMessages } from '@/i18n/messages';
 
 import { serviceFeatures } from '../data/service-features';
 
-const SCREEN_TILTS = ['-rotate-1', 'rotate-1', '-rotate-1'];
+const SCREEN_TILTS = ['-rotate-1', 'rotate-1'];
 
 /** 기능을 고르면 실제 iPhone·Android 화면과 설명을 보여 준다. */
 export function ServiceTabs({ locale }: { locale: Locale }) {
@@ -38,12 +37,6 @@ export function ServiceTabs({ locale }: { locale: Locale }) {
             >
               <Tape />
               <VStack align="start" gap={4} className="flex-[1_1_21rem]">
-                {'premium' in feature && (
-                  <HStack gap={2}>
-                    <Badge>{services.premiumLabel}</Badge>
-                    <Badge>{services.sampleLabel}</Badge>
-                  </HStack>
-                )}
                 <h3 className="font-display text-display-md">{text.title}</h3>
                 <p>{text.description}</p>
                 <PawCheckList items={text.details} />

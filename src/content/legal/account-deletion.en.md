@@ -1,6 +1,6 @@
 # How to delete your Aido account
 
-**Developer: RedBand · App: Aido - AI To-do Planner (아이두)**
+**Developer: RedBand · App: Aido: AI To-Do List & Planner (아이두)**
 
 ---
 
@@ -39,7 +39,7 @@ Deleting your account doesn't stop Apple or Google subscription billing. To avoi
 - **Deleted**: account information such as email, name (nickname), profile image, and user tag; to-dos, subtasks, memos, comments, and categories; friends, nudges, and cheers; daily completion and weekly achievement records; AI reports and AI usage records; location; notification settings and push tokens; AI data sharing and marketing consent records; subscription information; and friend invite and reward records, including remaining reward Premium
 - **Kept as required by law**: records such as payment and order cancellation records (5&nbsp;years), consumer complaint and dispute records (3&nbsp;years), and service access logs (3&nbsp;months) are stored separately for the legally required period and then deleted.
 - **Kept to prevent abuse**: hash values that stop friend invite rewards from being claimed repeatedly aren't linked to your account, can't identify you, and are kept after account deletion.
-- **Recordings kept only on your device**: Voice note recordings, transcripts and summaries aren't on Aido's servers, so deleting your account doesn't remove them. They're deleted automatically 30&nbsp;days after they're created, or right away if you delete them under **Me** tab > **Recording storage** or delete the app.
+- **Recordings kept only on your device**: Voice note recordings, transcripts and summaries aren't on Aido's servers, so deleting your account doesn't remove them. Audio files are deleted automatically 30&nbsp;days after they're created, and transcripts and summaries stay until you delete them (in app versions before 2.0.0 they're deleted together). Deleting them under **Me** tab > **Recordings** or deleting the app removes them right away.
 - For details, see our [Privacy Policy](/en/privacy).
 
 ---

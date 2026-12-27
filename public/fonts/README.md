@@ -41,8 +41,10 @@ one weight (700); headings are already bold.
 - Every family has metric-adjusted fallbacks with `size-adjust`, `ascent-override`,
   `descent-override` and `line-gap-override` computed from the real font: Korean pages use
   `"<Family> Fallback Apple"` (Apple SD Gothic Neo) and `"<Family> Fallback Noto"` (Noto Sans CJK KR)
-  weighted by the Korean public text; English pages use `"<Family> Fallback Arial"` weighted by the
-  English text. The stacks in `globals.css` list them right after the web font.
+  weighted by the Korean public text, with separate faces for Hangul and for Latin letters, digits
+  and spaces because one average made lines wrap differently after the swap; English pages use
+  `"<Family> Fallback Arial"` weighted by the English text. The stacks in `globals.css` list them
+  right after the web font.
 - `/fonts/*` uses a one-year immutable cache. Never change the bytes of a hashed asset; the
   generator writes a new filename instead.
 

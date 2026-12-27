@@ -18,7 +18,6 @@ import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { cn } from '@/lib/utils';
 
-import { CommentStorySection } from '../components/comment-story-section';
 import { FriendInviteRewardsSection } from '../components/friend-invite-rewards-section';
 import { groupTones } from '../components/group-tones';
 import { GuideSummaryLink } from '../components/guide-link';
@@ -26,6 +25,7 @@ import { GuideScene } from '../components/guide-scene';
 import { GuideScreen } from '../components/guide-screen';
 import { PremiumComparisonSection } from '../components/premium-comparison-section';
 import { WeatherSections } from '../components/weather-sections';
+import { WideScreensSection } from '../components/wide-screens-section';
 import { type FeatureGuide, getRelatedGuides } from '../data/feature-guides';
 
 export interface FeatureGuidePageProps {
@@ -61,10 +61,10 @@ export function FeatureGuidePage({ locale, guide }: FeatureGuidePageProps) {
       <ExampleSection locale={locale} guide={guide} />
       {match(guide.slug)
         .with('friend-invite', () => <FriendInviteRewardsSection locale={locale} />)
-        .with('comments', () => <CommentStorySection locale={locale} />)
         .with('weather', () => <WeatherSections locale={locale} />)
         .with('premium', () => <PremiumComparisonSection locale={locale} />)
         .otherwise(() => null)}
+      <WideScreensSection locale={locale} guide={guide} />
       {'plans' in content && <PlansSection locale={locale} plans={content.plans} />}
       <DetailsSection locale={locale} guide={guide} />
       <FaqSection locale={locale} title={labels.faqTitle} items={content.faq} />
@@ -121,25 +121,27 @@ function ExampleSection({ locale, guide }: FeatureGuidePageProps) {
           <PawCheckList items={example.items} />
           <p className="text-caption text-muted-foreground">{example.note}</p>
         </SketchCard>
-        <HStack
-          render={<ul aria-label={labels.screenNote} />}
-          justify="center"
-          className="flex-[1.2_1_18rem] gap-3 sm:gap-7"
-        >
-          {zip(remainingScreens, remainingTexts).map(([screen, text], index) => (
-            <li key={screen} className="max-w-56 min-w-0 flex-1">
-              <ScreenFigure caption={text.caption}>
-                <GuideScreen
-                  locale={locale}
-                  screen={screen}
-                  alt={text.alt}
-                  sizes="(min-width: 640px) 224px, 45vw"
-                  className={SCREEN_TILTS[index % SCREEN_TILTS.length]}
-                />
-              </ScreenFigure>
-            </li>
-          ))}
-        </HStack>
+        {remainingScreens.length > 0 && (
+          <HStack
+            render={<ul aria-label={labels.screenNote} />}
+            justify="center"
+            className="flex-[1.2_1_18rem] gap-3 sm:gap-7"
+          >
+            {zip(remainingScreens, remainingTexts).map(([screen, text], index) => (
+              <li key={screen} className="max-w-56 min-w-0 flex-1">
+                <ScreenFigure caption={text.caption}>
+                  <GuideScreen
+                    locale={locale}
+                    screen={screen}
+                    alt={text.alt}
+                    sizes={remainingScreens.length > 1 ? '(min-width: 640px) 224px, 27vw' : '224px'}
+                    className={SCREEN_TILTS[index % SCREEN_TILTS.length]}
+                  />
+                </ScreenFigure>
+              </li>
+            ))}
+          </HStack>
+        )}
       </SketchCard>
     </ReadableContent>
   );

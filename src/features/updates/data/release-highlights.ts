@@ -1,4 +1,5 @@
 import type { ReleaseHighlightContent } from '../domains/release-highlight.model.ts';
+import { V2_RELEASED_ON } from './patch-notes.ts';
 
 /**
  * 큰 앱 업데이트를 실제 화면으로 소개하는 /patch-notes/{slug} 페이지. 출시 기록(patch-notes.ts의 releaseNotes)과
@@ -6,6 +7,312 @@ import type { ReleaseHighlightContent } from '../domains/release-highlight.model
  * updatedAt은 이 페이지 내용을 실제로 고친 날이며 사이트맵이 쓴다.
  */
 export const releaseHighlights = [
+  {
+    version: '2.0.0',
+    slug: '2-0-0',
+    path: '/patch-notes/2-0-0',
+    updatedAt: V2_RELEASED_ON,
+    title: { ko: '끝낸 하루가 실타래로 감겨요', en: 'Your finished days wind into yarn' },
+    metaTitle: {
+      ko: '아이두 2.0.0 업데이트: 새 디자인, 실타래 달력, 위젯, 말로 할 일 만들기',
+      en: 'Aido 2.0.0: New design, yarn calendar, widgets and voice to-dos',
+    },
+    description: {
+      ko: '할 일 앱 아이두의 모든 화면이 새로워졌어요. 고양이에게 말해 할 일을 적고, 끝낸 날은 연간 달력과 위젯에서 한눈에 보세요.',
+      en: 'Every screen in Aido has a new design. Talk to the cat to add to-dos, and see your finished days on a yearly calendar and on widgets.',
+    },
+    sections: [
+      {
+        id: 'design',
+        icon: 'palette',
+        navLabel: { ko: '새 디자인', en: 'New design' },
+        title: { ko: '할 일만 또렷하게 보여요', en: 'Your to-dos, front and center' },
+        body: {
+          ko: '흰 바탕에 할 일과 고양이만 남겼어요. 탭도 할 일과 마이, 두 개로 줄었어요.',
+          en: 'Just your to-dos and a cat on a clean white page. And only two tabs: To-dos and Me.',
+        },
+        points: { ko: [], en: [] },
+        screens: [
+          {
+            key: 'v2-home',
+            alt: {
+              ko: '주간 달력의 실타래와 카테고리별 할 일, 오른쪽 아래 고양이가 보이는 새 할 일 화면',
+              en: 'New To-dos screen with yarn on the weekly calendar, to-dos by category and a cat in the corner',
+            },
+            caption: { ko: '새 할 일 화면', en: 'The new To-dos screen' },
+          },
+        ],
+      },
+      {
+        id: 'speak',
+        icon: 'mic',
+        navLabel: { ko: '말로 적기', en: 'Voice' },
+        title: { ko: '고양이를 누르고 말해요', en: 'Tap the cat and talk' },
+        body: {
+          ko: '생각나는 일을 한꺼번에 말해도 하나씩 나눠요. 날짜와 시간, 카테고리까지 채워요.',
+          en: 'Say everything at once and Aido splits it up. Dates, times and categories fill in.',
+        },
+        points: { ko: ['말할 수 없는 곳에서는 글로 적어요.'], en: ['Can’t talk? Type instead.'] },
+        screens: [
+          {
+            key: 'v2-speak-listening',
+            alt: {
+              ko: '고양이 말풍선에 말한 내용이 글자로 나타난 화면',
+              en: 'The cat’s speech bubble showing the words being said',
+            },
+            caption: { ko: '말하면 바로 글자로 보여요', en: 'See your words as you talk' },
+          },
+          {
+            key: 'v2-speak-review',
+            alt: {
+              ko: '말한 내용에서 찾은 할 일 세 개를 날짜·카테고리와 함께 고르는 화면',
+              en: 'Three to-dos found from speech with dates and categories to choose from',
+            },
+            caption: { ko: '필요한 것만 골라 추가해요', en: 'Add only the ones you want' },
+          },
+        ],
+      },
+      {
+        id: 'record',
+        icon: 'audio-lines',
+        navLabel: { ko: '녹음', en: 'Recording' },
+        title: { ko: '회의는 길게 눌러 녹음해요', en: 'Press and hold to record a meeting' },
+        body: {
+          ko: '끝나면 요약과 핵심, 할 일로 정리해요. 정리하는 동안 화면을 닫아도 다 되면 알려 줘요.',
+          en: 'You get a summary, key points and to-dos. Close the screen if you like, and Aido tells you when it’s ready.',
+        },
+        points: {
+          ko: ['소리 파일은 녹음한 휴대폰에만 있어요.'],
+          en: ['Audio files stay on the phone you recorded with.'],
+        },
+        screens: [
+          {
+            key: 'v2-recording-summary',
+            alt: {
+              ko: '신제품 회의 녹음의 요약과 핵심이 보이는 화면',
+              en: 'Summary and key points from a new product meeting',
+            },
+            caption: { ko: '요약과 핵심', en: 'Summary and key points' },
+          },
+          {
+            key: 'v2-recording-todos',
+            alt: {
+              ko: '녹음에서 찾은 할 일 두 개에 날짜가 채워진 화면',
+              en: 'Two to-dos found in a recording with dates filled in',
+            },
+            caption: { ko: '회의에서 나온 할 일', en: 'To-dos from the meeting' },
+          },
+        ],
+      },
+      {
+        id: 'calendar',
+        icon: 'calendar-days',
+        navLabel: { ko: '실타래 달력', en: 'Yarn calendar' },
+        title: { ko: '한 해를 한눈에 봐요', en: 'See your whole year' },
+        body: {
+          ko: '할 일을 끝내면 그날에 카테고리 색 실이 감겨요. ‘년’을 누르면 열두 달이 한 화면에 모여요.',
+          en: 'Finish a to-do and its category color winds onto that day. Tap Y to see all twelve months together.',
+        },
+        points: {
+          ko: ['달마다 할 일을 모두 끝낸 날이 며칠인지 보여요.'],
+          en: ['Each month shows how many days you cleared.'],
+        },
+        screens: [
+          {
+            key: 'v2-calendar-year',
+            alt: {
+              ko: '2026년 열두 달과 달마다 할 일을 모두 끝낸 날 수가 보이는 연간 달력',
+              en: 'Yearly calendar for 2026 with the number of days cleared each month',
+            },
+            caption: { ko: '2026년 한 해', en: 'All of 2026' },
+          },
+        ],
+      },
+      {
+        id: 'widgets',
+        icon: 'widgets',
+        navLabel: { ko: '위젯', en: 'Widgets' },
+        title: { ko: '앱을 열지 않아도 보여요', en: 'See it without opening the app' },
+        body: {
+          ko: '달력, 오늘 할 일, 올해. 세 가지 위젯을 홈 화면에 둘 수 있어요.',
+          en: 'Calendar, Today and This year. Put any of the three on your home screen.',
+        },
+        points: {
+          ko: [
+            'iPhone에서는 오늘 할 일과 달력을 잠금 화면에도 둬요.',
+            'Android에서 쓰던 위젯은 사라져요. 홈 화면에 다시 추가해주세요.',
+          ],
+          en: [
+            'On iPhone, Today and Calendar work on the Lock Screen too.',
+            'On Android, widgets you added before are removed. Please add them again.',
+          ],
+        },
+        screens: [
+          {
+            key: 'v2-widget-home',
+            alt: {
+              ko: 'Android 홈 화면에 놓은 아이두 오늘 할 일·올해·달력 위젯',
+              en: 'Android home screen with Aido’s Today, This year and Calendar widgets',
+            },
+            caption: { ko: 'Android 홈 화면', en: 'Android home screen' },
+          },
+        ],
+      },
+      {
+        id: 'carry-over',
+        icon: 'calendar',
+        navLabel: { ko: '어제 남은 일', en: 'Leftovers' },
+        title: { ko: '어제 못 끝낸 일은 오늘로 옮겨요', en: 'Move yesterday’s leftovers to today' },
+        body: {
+          ko: '어제 할 일이 남아 있으면 할 일 화면에서 알려 줘요. ‘가져오기’를 누르면 한 번에 오늘로 와요.',
+          en: 'If something is left from yesterday, To-dos lets you know. Tap Move to bring it all to today.',
+        },
+        points: { ko: [], en: [] },
+        screens: [],
+      },
+      {
+        id: 'badges',
+        icon: 'cat',
+        navLabel: { ko: '고양이 배지', en: 'Cat badges' },
+        title: { ko: '꾸준히 하면 고양이가 찾아와요', en: 'Keep going and meet the cats' },
+        body: {
+          ko: '할 일 하나만 끝내도 월요일에 첫 고양이를 만나요. 고양이는 모두 아홉 마리예요.',
+          en: 'Finish just one to-do and meet the first cat on Monday. There are nine in all.',
+        },
+        points: { ko: [], en: [] },
+        screens: [
+          {
+            key: 'v2-cat-badges',
+            alt: {
+              ko: '고양이 배지 아홉 개 중 다섯 개를 모은 달성 배지 화면',
+              en: 'Badges screen with 5 of 9 cat badges collected',
+            },
+            caption: { ko: '마이 > 달성 배지', en: 'Me > Achievement badges' },
+          },
+        ],
+      },
+      {
+        id: 'friends',
+        icon: 'friends',
+        navLabel: { ko: '친구', en: 'Friends' },
+        title: { ko: '친구의 하루에 한마디 남겨요', en: 'Leave a word on a friend’s day' },
+        body: {
+          ko: '할 일 옆 발바닥을 누르면 콕, 말풍선을 누르면 댓글이에요. 마음에 드는 댓글은 두 번 눌러 하트를 남겨요.',
+          en: 'Tap the paw to nudge, or the speech bubble to comment. Double-tap a comment to leave a heart.',
+        },
+        points: {
+          ko: ['답글은 원래 댓글과 실로 이어져요.'],
+          en: ['Replies are tied to the original comment with yarn.'],
+        },
+        screens: [
+          {
+            key: 'v2-friend-day',
+            alt: {
+              ko: '친구의 할 일과 콕 찌르기 안내가 보이는 화면',
+              en: 'A friend’s to-dos with a prompt to send a nudge',
+            },
+            caption: { ko: '친구의 하루', en: 'A friend’s day' },
+          },
+          {
+            key: 'v2-comments',
+            alt: {
+              ko: '여행 준비 할 일에 친구들의 댓글과 하트가 달린 화면',
+              en: 'Comments and hearts from friends on a trip to-do',
+            },
+            caption: { ko: '댓글과 하트', en: 'Comments and hearts' },
+          },
+        ],
+      },
+      {
+        id: 'weather',
+        icon: 'weather',
+        navLabel: { ko: '날씨', en: 'Weather' },
+        title: { ko: '비와 겹치는 할 일을 먼저 알려 줘요', en: 'Know when rain overlaps a to-do' },
+        body: {
+          ko: '오늘 할 일마다 그 시간의 날씨가 보여요. 비가 오면 비가 덜 오는 시간으로 바로 옮겨요.',
+          en: 'Each of today’s to-dos shows the weather at that time. If it’s raining, move it to a time with less rain.',
+        },
+        points: { ko: [], en: [] },
+        screens: [
+          {
+            key: 'v2-weather-rain',
+            alt: {
+              ko: '비와 겹치는 할 일과 시간을 옮기는 버튼이 보이는 날씨 화면',
+              en: 'Weather screen with a to-do that overlaps with rain and a button to move it',
+            },
+            caption: { ko: '비 오는 날', en: 'On a rainy day' },
+          },
+        ],
+      },
+      {
+        id: 'big-screens',
+        icon: 'tablet',
+        navLabel: { ko: 'iPad·iPhone Duo', en: 'iPad and iPhone Duo' },
+        title: { ko: '넓은 화면에서는 나란히 봐요', en: 'Side by side on bigger screens' },
+        body: {
+          ko: 'iPad와 펼친 iPhone Duo에서는 목록과 상세가 함께 보여요.',
+          en: 'On iPad and an unfolded iPhone Duo, the list and details sit next to each other.',
+        },
+        points: { ko: [], en: [] },
+        screens: [
+          {
+            key: 'v2-ipad',
+            alt: {
+              ko: 'iPad 왼쪽에 할 일 목록, 오른쪽에 상세가 보이는 화면',
+              en: 'iPad with the to-do list on the left and details on the right',
+            },
+            caption: { ko: 'iPad', en: 'iPad' },
+          },
+          {
+            key: 'v2-duo',
+            alt: {
+              ko: '펼친 iPhone Duo 왼쪽에 친구의 할 일, 오른쪽에 댓글이 보이는 화면',
+              en: 'Unfolded iPhone Duo with a friend’s to-dos on the left and comments on the right',
+            },
+            caption: { ko: 'iPhone Duo', en: 'iPhone Duo' },
+          },
+        ],
+      },
+    ],
+    plans: {
+      navLabel: { ko: '이용 범위', en: 'Availability' },
+      title: { ko: '무료로 어디까지 쓸 수 있나요?', en: 'What’s free?' },
+      rows: [
+        {
+          label: { ko: '실타래 달력·위젯·고양이 배지', en: 'Yarn calendar, widgets, cat badges' },
+          free: { ko: '제한 없이', en: 'No limit' },
+          premium: { ko: '제한 없이', en: 'No limit' },
+        },
+        {
+          label: { ko: '말로 할 일 만들기', en: 'Voice to-dos' },
+          free: { ko: '월 10번', en: '10 a month' },
+          premium: { ko: '월 1,000번', en: '1,000 a month' },
+        },
+        {
+          label: { ko: '녹음 정리', en: 'Recording summaries' },
+          free: { ko: '월 3번, 한 번에 3분', en: '3 a month, 3 min each' },
+          premium: { ko: '월 100번, 한 번에 30분', en: '100 a month, 30 min each' },
+        },
+        {
+          label: { ko: 'AI 리포트', en: 'AI reports' },
+          free: { ko: '첫 주간 리포트 1번', en: 'First weekly report' },
+          premium: { ko: '매주·매월', en: 'Every week and month' },
+        },
+      ],
+      note: {
+        ko: '메모 탭은 없어졌지만 쓰던 메모는 그대로 있어요. 마이 > 메모 내보내기에서 글로 내보낼 수 있어요.',
+        en: 'The Memos tab is gone, but your memos are safe. Save them as text in Me > Export memos.',
+      },
+      screen: {
+        key: 'v2-first-report',
+        alt: {
+          ko: '주간 달성률과 다음 주에 해 볼 일이 보이는 AI 리포트',
+          en: 'AI report with the week’s completion rate and a tip for next week',
+        },
+        caption: { ko: '첫 AI 주간 리포트는 무료예요', en: 'Your first weekly AI report is free' },
+      },
+    },
+  },
   {
     version: '1.19.0',
     slug: '1-19-0',

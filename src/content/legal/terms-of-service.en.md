@@ -1,6 +1,6 @@
 # Aido Terms of Service
 
-**Effective Date: April 19, 2026** · **Last Revised: effective November 25, 2026** (posted November 24, 2026; Import calendar events and how far ahead each plan can import; wording clarified November 25, 2026 to match the feature name)
+**Effective Date: April 19, 2026** · **Last Revised: effective January 4, 2027** (posted December 28, 2026; how app 2.0.0 keeps recordings, and feature names)
 
 ---
 
@@ -97,7 +97,7 @@ The main features provided by the Company are as follows:
 
    | Plan | Price | Key Benefits |
    |------|-------|-------------|
-   | Free | Free | 10 AI to-dos a month (shared by text, voice and memos), 3 voice notes a month (up to 3 minutes each), 3 Nudges and 3 Cheers a day, up to 5 friends (plus 1 for each qualifying friend invite; see Article 13-2), up to 3 categories, calendar import up to 30&nbsp;days ahead from today |
+   | Free | Free | 10 AI to-dos a month (shared by text, voice and memos), 3 voice notes a month (up to 3 minutes each), the first weekly AI report, 3 Nudges and 3 Cheers a day, up to 5 friends (plus 1 for each qualifying friend invite; see Article 13-2), up to 3 categories, calendar import up to 30&nbsp;days ahead from today |
    | Pro Monthly | KRW 3,900/month | Up to 1,000 AI to-dos a month (fair use limit), 100 voice notes a month (up to 30 minutes each), unlimited Nudges, Cheers and friends, up to 30 categories, weekly & monthly AI reports, AI recurring to-do suggestions, custom reminder times, premium app icons, calendar import up to 365&nbsp;days ahead |
    | Pro Annual | KRW 29,900/year | Same benefits as Pro Monthly. A first yearly subscription may come with a 2-week free trial (Article 10) |
 
@@ -153,7 +153,7 @@ The main features provided by the Company are as follows:
 
 1. The Service uses external AI models such as Anthropic Claude, Google&nbsp;Gemini and OpenAI, together with your device's speech recognition (Apple or Google), to provide the following features:
    - **Organizing to-dos**: Extracts the title, date, time, category and other details from a sentence or memo you type and turns them into to-dos
-   - **Speak to add**: Turns what you say into text, then into a to-do plan. Only the to-dos you check and pick are saved
+   - **Speak to add**: Turns what you say into text, then into a to-do plan. A single to-do is saved right away and can be undone; if there are several, only the ones you pick are saved
    - **Voice notes**: Turns a long recording into text, then into a summary, key points and to-dos
    - **Weekly & Monthly AI Reports**: Provides task completion rates, category-based analysis, day-of-week and time-of-day pattern analysis, and personalized tips
    - **Recurring to-do suggestions**: Analyzes your to-do history and suggests recurring to-dos
@@ -169,8 +169,8 @@ The main features provided by the Company are as follows:
 
 ## Article 12-2 (Voice Notes and Recordings)
 
-1. Voice note audio files, transcripts and summaries are stored on the Member's device and are not sent to the Company's servers. They are deleted automatically 30&nbsp;days after they're created, and the Member can delete them sooner under **Me** tab > **Recording storage** in the app.
-2. Because the Company can't keep or restore recordings stored only on your device, recordings lost through automatic deletion, deleting the app or losing the device can't be recovered. Save anything you want to keep as a memo or to-do.
+1. Voice note audio files, transcripts and summaries are stored on the Member's device and are not sent to the Company's servers. Audio files are deleted automatically 30&nbsp;days after they're created. Transcripts and summaries stay on the device until the Member deletes them (in app versions before 2.0.0 they're deleted together with the audio). The Member can delete them anytime under **Me** tab > **Recordings** in the app.
+2. Because the Company can't keep or restore recordings stored only on your device, recordings lost through automatic deletion, deleting the app or losing the device can't be recovered. Save anything you want to keep as a to-do or copy it somewhere else.
 3. When recording other people, Members must follow applicable laws, such as the Protection of Communications Secrets Act, and get consent in advance where required. Members must not use this feature for recordings that infringe on other people's rights.
 4. The length of each recording and the number of uses per month follow the plan limits in Article 8.
 
@@ -321,3 +321,4 @@ Inquiries regarding these Terms, subscriptions, and complaints may be submitted 
 4. Article 6 item 4, Article 7 paragraph 1, Article 12 paragraph 6, Article 13 paragraph 8, and Article 13-3 (Blocking and Reporting) were revised or added and published in advance on October 26, 2026. They apply from the day blocking, reporting and AI data sharing consent become available in the Aido app (the release date of app version 1.13.0).
 5. Article 2 item 7, Article 6 items 3 and 7, Article 8 paragraph 1, Article 9 paragraphs 4, 6 and 7, Article 10, Article 12 and Article 12-2 (Voice Notes and Recordings) were revised or added on November 10, 2026 and take effect the same day (the release date of app version 1.15.0). With this revision, the Free plan's AI to-do limit increased from 5 to 10 a month, and a fair use limit (1,000 a month) was set for AI to-dos on Premium.
 6. Article 6 item 2 and Article 8 paragraph 1 (Import calendar events) were revised and published on November 24, 2026, and take effect on November 25, 2026. The Import calendar events feature applies from the day the feature becomes available in the Aido app (the release date of app version 1.17.0). On November 25, 2026, only the wording was changed so the feature name matches the app menu (Import calendar events).
+7. Article 2 item 7, Article 6 item 3, Article 8 paragraph 1, Article 12 and Article 12-2 (Voice Notes and Recordings) were revised and published on December 28, 2026, and take effect on January 4, 2027. This revision reflects how app version 2.0.0 keeps recordings and its feature names, and adds the first weekly AI report to the Free plan. Prices and usage limits haven't changed.

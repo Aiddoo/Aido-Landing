@@ -5,7 +5,7 @@ import type { Locale, Localized } from '@/i18n/config';
 export const SITE_URL = 'https://aido.kr';
 export const SITE_NAME = 'Aido';
 export const brandNames: Localized<string> = { ko: '아이두', en: 'Aido' };
-export const HOME_CONTENT_UPDATED_AT = '2026-12-26';
+export const HOME_CONTENT_UPDATED_AT = '2026-12-28';
 
 export const structuredDataIds = {
   organization: `${SITE_URL}/#organization`,

@@ -8,7 +8,12 @@ import { describe, expect, it } from 'vitest';
 import { catImages } from '@/components/marketing/cat-figure';
 import { getAppScreenshot, screenshotFiles } from '@/components/media/data/app-screenshots';
 import { artImages } from '@/components/media/data/art-images';
-import { getHomeScreen, homeScreenFiles } from '@/components/media/data/home-screens';
+import {
+  getHomeScreen,
+  getHomeWidget,
+  homeScreenFiles,
+  homeWidgetSizes,
+} from '@/components/media/data/home-screens';
 import { screenImages } from '@/components/media/data/screen-images';
 import { getGuideScreen, guideScreenFiles } from '@/features/feature-guides/data/guide-screens';
 import { getReleaseScreen, releaseScreenFiles } from '@/features/updates/data/release-screens';
@@ -32,6 +37,7 @@ function catalogSources() {
     ...Object.values(catImages),
     ...locales.flatMap((locale) => [
       ...keysOf(homeScreenFiles).map((key) => getHomeScreen(locale, key).src),
+      ...keysOf(homeWidgetSizes).map((key) => getHomeWidget(locale, key).src),
       ...keysOf(screenshotFiles).map((key) => getAppScreenshot(locale, key).src),
       ...keysOf(guideScreenFiles).map((key) => getGuideScreen(locale, key).src),
       ...keysOf(releaseScreenFiles).flatMap((key) => {
