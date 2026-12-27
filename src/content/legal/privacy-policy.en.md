@@ -1,14 +1,16 @@
 # Aido Privacy Policy
 
-**Effective Date: November 25, 2026** (posted November 24, 2026; wording clarified November 25, 2026) · Previous policy: effective November 10, 2026
+**Effective Date: January 4, 2027** (posted December 28, 2026) · Previous policy: effective November 25, 2026
 
 ---
 
 RedBand (hereinafter "Company") complies with the Personal Information Protection Act, the Act on Promotion of Information and Communications Network Utilization and Information Protection, and other applicable laws, and establishes and discloses this Privacy Policy to safely process users' personal information.
 
-### What changed in this revision (effective November 25, 2026, app 1.17.0)
+### What changed in this revision (effective January 4, 2027, app 2.0.0)
 
-- **Import calendar events**: What the app reads on your device and what it sends to our server when you import events from your device calendar as to-dos in one go (event titles, dates and start times, plus values computed from the calendar and event IDs with SHA-256 on your device instead of the original IDs), how long it's kept, the optional calendar permission and how to turn it off. Event data received through an import is used only to create the to-dos and isn't provided to third parties or transferred overseas. The to-dos it creates are handled like any other to-do: for example, if you agree to AI feature data sharing and use AI features, they're included just like your other to-dos (Articles 2, 3, 4, 7, 8, 8-3 and 12).
+- **How recordings are kept**: Audio files are still deleted from your device 30&nbsp;days after they're created. Transcripts and summaries now stay on your device until you delete them. Audio files are never sent to our servers (Articles 2, 4, 5 and 8-2).
+- **Getting results again**: So you can close the app while a recording is being organized, we hold the result in server memory for up to 24&nbsp;hours. It isn't saved in our database (Articles 4 and 8).
+- **Names**: Recording storage is now called Recordings.
 
 ---
 
@@ -72,7 +74,7 @@ The app asks for each permission through the system prompt when you first use th
 | Photo library (add only) | Saving shared images to your photo library. We don't read your photos or send them to our servers |
 | Calendar | Import calendar events. Requested only after you tap **Continue** on the in-app explanation. Events are only read; nothing is written to or deleted from your calendar. On iPhone and iPad, reading events requires full calendar access; on Android, only calendar read access (READ_CALENDAR) is requested. Reminders are not accessed (Article 8-3) |
 
-- **Information kept only on your device**: Voice note audio files, transcripts and summaries are stored on your device and are not sent to the Company's servers. They are deleted automatically 30&nbsp;days after they're created, and you can delete them sooner in the app under **Me** tab > **Recording storage**. If device backup (iCloud, Google backup, etc.) is on, they may be included in backups. Only the to-dos and memos you choose to save from the results are stored on our servers.
+- **Information kept only on your device**: Voice note audio files, transcripts and summaries are stored on your device and are not sent to the Company's servers. Audio files are deleted automatically 30&nbsp;days after they're created. Transcripts and summaries stay on your device until you delete them (in app versions before 2.0.0 they're deleted together with the audio). You can delete them anytime in the app under **Me** tab > **Recordings**. If device backup (iCloud, Google backup, etc.) is on, they may be included in backups. Only the to-dos and memos you choose to save from the results are stored on our servers.
 
 ### 2-4. Information Received from Third Parties via Social Login (OAuth)
 
@@ -131,9 +133,10 @@ The Company destroys personal information without delay once the purpose of coll
 | Daily Completion Records (DailyCompletion) | **Until Member withdrawal** | Core service provision (streaks, statistics) |
 | Weekly Achievement Records (WeeklyAchievement) | **Until Member withdrawal** | Weekly achievement badges and statistics |
 | AI Reports (AiReport) | **Until Member withdrawal** | AI report viewing service provision |
-| Text sent for AI organizing (including transcripts) | **Not stored on the Company's servers** (only the result is held in server memory for up to 10&nbsp;minutes to answer the same request again) | AI feature provision |
+| Text sent for AI organizing (including transcripts) | **Not stored on the Company's servers** (only the result is held in server memory to answer the same request again: up to 10&nbsp;minutes for to-dos, up to 24&nbsp;hours for Voice notes) | AI feature provision |
 | AI usage records (QuotaUsage, QuotaCharge) | **Until Member withdrawal** (request content hashes are deleted after **7&nbsp;days**) | Managing plan limits, explaining charges and refunds |
-| Voice note audio, transcripts and summaries (stored on your device) | Deleted automatically **30&nbsp;days after creation** (you can delete them sooner) | Playback and organizing |
+| Voice note audio files (stored on your device) | Deleted automatically **30&nbsp;days after creation** (you can delete them sooner) | Playback and organizing |
+| Voice note transcripts and summaries (stored on your device) | **Until you delete them** (30&nbsp;days after creation in app versions before 2.0.0) | Reviewing past recordings |
 | To-dos created with the Import calendar events feature | **Until you delete them or withdraw** (same as other to-dos) | To-do management |
 | Temporary calendar import upload data (event titles, dates, times and hashes sent) | Deleted **7&nbsp;days** after the import finishes (uploads that never finish are deleted after **24&nbsp;hours**) | Processing and undoing the import |
 | Calendar import records (status, number of events, time zone; no event titles) | Deleted **30&nbsp;days** after the import finishes | Showing progress, responding to inquiries |
@@ -151,7 +154,7 @@ The Company destroys personal information without delay once the purpose of coll
 - Invite relationships and reward records are deleted together with the account upon Member withdrawal. However, the hash values used to prevent duplicate reward claims are not linked to any user information and cannot identify an individual, and are kept after Member withdrawal to prevent abuse.
 - Block records, report records and AI data sharing consent records are deleted when the account is permanently deleted after the grace period. Report records are also deleted when either the reporting or the reported Member's account is permanently deleted. Report notification emails sent to the operator are kept for as long as needed to handle the report and any related dispute, and then destroyed.
 - The Import calendar events feature never changes or deletes the original events in your device calendar. To-dos created by an import and the related records are deleted when the account is permanently deleted after the grace period.
-- Voice note recordings kept only on your device can't be deleted by the Company. Regardless of account deletion, they are removed by the 30-day automatic deletion, in **Recording storage** in the app, or by deleting the app. If a different account signs in on the same device, the previous account's recordings are deleted.
+- Voice note recordings kept only on your device can't be deleted by the Company. Regardless of account deletion, they are removed by the 30-day automatic deletion of audio files, under **Recordings** in the app, or by deleting the app. If a different account signs in on the same device, the previous account's recordings are deleted.
 
 ---
 
@@ -233,7 +236,7 @@ The Company transfers personal information overseas for service provision as fol
 3. **What we don't send**: Your name, email, friends or audio files.
 4. **Recipients**: Anthropic (Claude), Google (Gemini) and OpenAI. We send each request to one provider first, in the order the Company sets, and if that provider can't respond, we send the same content to the next one. Each provider's retention period and training use are listed in Article 7.
 5. **Use**: Only to produce the results of AI features. Never used for advertising or marketing.
-6. **Processing on the Company's servers**: Text sent for AI organizing (including transcripts) is used only for organizing and is not stored on our servers. So the same request isn't charged twice, we keep an irreversible hash (SHA-256) of the request content for 7&nbsp;days, and we hold the result in server memory for up to 10&nbsp;minutes to answer the same request again. What you said, transcripts and to-do titles are not written to server logs, error tracking (Sentry) or app analytics. To-dos and memos you confirm and save are stored like any other to-do or memo.
+6. **Processing on the Company's servers**: Text sent for AI organizing (including transcripts) is used only for organizing and is not stored on our servers. So the same request isn't charged twice, we keep an irreversible hash (SHA-256) of the request content for 7&nbsp;days, and we hold the result in server memory to answer the same request again (up to 10&nbsp;minutes for to-dos, and up to 24&nbsp;hours for Voice notes so you can get the result even if you close the app). What you said, transcripts and to-do titles are not written to server logs, error tracking (Sentry) or app analytics. To-dos and memos you confirm and save are stored like any other to-do or memo.
 7. **AI data sharing consent**
    - From app version 1.13.0, before you first use an AI feature, the app explains what is sent, who processes it and how it's used, and asks for your consent. If you tap **Not now** or close the notice, nothing is sent and only that AI feature doesn't run; we'll ask again the next time you use an AI feature. Our server also refuses AI requests from Members who haven't agreed.
    - When you agree or withdraw, we store your choice, the notice version and when you agreed. If the notice changes, we ask you to agree to the new version. A withdrawal stays in place even if the notice changes.
@@ -241,7 +244,7 @@ The Company transfers personal information overseas for service provision as fol
    - **Withdrawal**: In the app, go to **Me** tab > **Terms & policies** > **AI data sharing** to withdraw at any time, or to choose not to agree even if you never agreed. After you withdraw, no data is sent for AI features; to-dos you've already created stay as they are.
    - **Scheduled features**: Weekly and monthly AI reports and recurring to-do suggestions for Premium Members are prepared by our server on a schedule. For Members who haven't agreed, reports are built from to-do statistics alone without any AI provider, and recurring suggestions aren't created. For features you request, we use the app version in the app's request header to decide whether the consent process applies; for scheduled features, we use the latest app version recorded for your account and devices.
    - **App versions below 1.13.0**: Members who only use an older app, which has no consent screen, are processed as before, with Google only, unless they have chosen not to agree. If you don't want this, update the app and choose not to agree, or ask us to stop processing under Article 12 by emailing matthew@redband.co.kr.
-8. **Limits of AI results**: AI and speech recognition can mishear words or dates, or produce content that isn't accurate. With Speak to add and memo organizing, only the results you check and pick are saved, and you can tell us about a wrong result through **Contact us** in the app.
+8. **Limits of AI results**: AI and speech recognition can mishear words or dates, or produce content that isn't accurate. With Speak to add, a single to-do is saved right away with an undo option; if there are several, or the result comes from a recording, only the ones you pick are saved. You can tell us about a wrong result through **Contact us** in the app.
 
 ---
 
@@ -251,7 +254,7 @@ The Company transfers personal information overseas for service provision as fol
    - **iPhone and iPad**: Speak to add and dictation are processed by Apple's speech recognition servers. Voice notes are recognized on the device when possible, and otherwise on Apple's servers.
    - **Android**: If the speech recognition model for your language is on the device, recognition happens on the device; otherwise Google speech recognition may process it over the network. Subtask dictation may be processed over the network.
    - To improve accuracy, we pass along a list of common words that are often misrecognized; your category and to-do names are passed along only when recognition happens on the device.
-2. **Audio files**: Only Voice notes saves audio files, and they are stored on your device and never sent to the Company's servers. Recordings, transcripts and summaries are deleted automatically 30&nbsp;days after they're created, and you can delete them sooner under **Me** tab > **Recording storage**. They may be included in device backups.
+2. **Audio files**: Only Voice notes saves audio files, and they are stored on your device and never sent to the Company's servers. Audio files are deleted automatically 30&nbsp;days after they're created. Transcripts and summaries stay on your device until you delete them (in app versions before 2.0.0 they're deleted together with the audio), and you can delete just the audio or the whole recording anytime under **Me** tab > **Recordings**. They may be included in device backups.
 3. **What goes to our servers**: When you ask to organize a recording, only the transcript is sent to our servers and the AI providers (Article 8), and our servers don't store it.
 4. **Other people's voices**: When you record other people, such as in a meeting or class, please follow applicable laws and get their consent in advance where required.
 
@@ -342,7 +345,7 @@ The Company transfers personal information overseas for service provision as fol
    - **Account withdrawal (account deletion)**: Available directly in the app: open the **Me** tab and tap **Delete Account** at the bottom. If you can't use the app, you can request deletion by email by following [How to request account deletion](/en/account-deletion).
    - **Withdrawing AI data sharing consent**: Go to **Me** tab > **Terms & policies** > **AI data sharing** in the app to withdraw at any time. After you withdraw, no data is sent for AI features; to-dos you've already created stay as they are.
    - **Withdrawing promotional consent**: Turn off marketing communications and promotional push notifications under **Me** tab > **Notification settings** in the app.
-   - **Deleting recordings**: Delete recordings one by one or all at once under **Me** tab > **Recording storage** in the app.
+   - **Deleting recordings**: Delete recordings one by one or all at once under **Me** tab > **Recordings** in the app.
    - **Turning off calendar access**: Turn it off under **Settings > Privacy & Security > Calendars** on iPhone and iPad, or **Settings > Apps > Aido > Permissions** on Android (names vary by manufacturer). You can delete imported to-dos yourself, and within 7&nbsp;days after an import finishes you can undo it to remove the imported to-dos that aren't completed at once (Article 8-3).
    - **Unblocking**: You can unblock someone at any time in the app's settings under **Blocked users**.
 4. If a user requests correction of errors in personal information, the Company shall not use or provide the information until the correction is completed.
@@ -417,13 +420,14 @@ For reports or consultations regarding personal information breaches, you may co
 
 ## Addendum
 
-1. This Privacy Policy is posted on November 24, 2026 and takes effect on **November 25, 2026**. The Import calendar events feature (Article 8-3) applies from the day the feature becomes available in the Aido app (the release date of app version 1.17.0).
-2. The previous Privacy Policy (effective November 10, 2026) ceases to have effect when this Policy takes effect. If you need the previous policy, email matthew@redband.co.kr.
+1. This Privacy Policy is posted on December 28, 2026 and takes effect on **January 4, 2027**.
+2. The previous Privacy Policy (effective November 25, 2026) ceases to have effect when this Policy takes effect. If you need the previous policy, email matthew@redband.co.kr.
 
 ### Revision history
 
 | Effective date | Main changes |
 |----------------|--------------|
+| January 4, 2027 | How app 2.0.0 keeps recordings (audio files deleted after 30 days, transcripts and summaries kept on your device until you delete them), how long organized results stay in server memory (up to 24 hours), saving right away when there is only one to-do, and menu names matched to the app |
 | November 25, 2026 | Import calendar events (app 1.17.0): items collected, hashing on the device, retention periods, calendar permission and how to turn it off. The November 25 posting clarifies that imported event data is used only to create the to-dos, and that those to-dos are handled like any other to-do, and renames the feature to Import calendar events to match the app menu |
 | November 10, 2026 | Speak to add and Voice notes and how recordings are kept, new AI providers (Anthropic, OpenAI) and their retention periods, the yearly plan free trial and billing notices, separating service and transactional notifications from promotional ones, updated processor and cross-border transfer lists (AWS and Discord added, Firebase Crashlytics removed) |
 | October 27, 2026 | Website analytics notice updated for Consent Mode and Vercel Web Analytics |

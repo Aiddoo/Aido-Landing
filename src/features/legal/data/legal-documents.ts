@@ -18,18 +18,18 @@ export const legalDocuments = {
     path: '/terms',
     file: 'terms-of-service',
     related: 'privacy',
-    updatedAt: '2026-11-25',
+    updatedAt: '2026-12-28',
   },
   privacy: {
     path: '/privacy',
     file: 'privacy-policy',
     related: 'terms',
-    updatedAt: '2026-11-25',
+    updatedAt: '2026-12-28',
   },
   'account-deletion': {
     path: '/account-deletion',
     file: 'account-deletion',
     related: 'privacy',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-12-28',
   },
 } as const satisfies Record<LegalDocumentId, LegalDocument>;
