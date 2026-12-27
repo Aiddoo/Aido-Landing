@@ -44,7 +44,7 @@ export function WideScreensSection({ locale, guide }: WideScreensSectionProps) {
                 alt={item.alt}
                 sizes={
                   guide.wideScreens.length > 1
-                    ? '(min-width: 1360px) 600px, (min-width: 768px) 44vw, 88vw'
+                    ? '(min-width: 1360px) 600px, (min-width: 768px) 44vw, 82vw'
                     : '(min-width: 1024px) 896px, 88vw'
                 }
               />

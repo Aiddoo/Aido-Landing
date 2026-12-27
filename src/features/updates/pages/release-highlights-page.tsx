@@ -266,7 +266,7 @@ interface SectionScreensProps {
 function getScreenSizes(screenCount: number, isWide: boolean) {
   if (isWide) {
     return screenCount > 1
-      ? '(min-width: 1360px) 600px, (min-width: 1024px) 44vw, 90vw'
+      ? '(min-width: 1360px) 600px, (min-width: 1024px) 44vw, 85vw'
       : '(min-width: 1024px) 896px, 90vw';
   }
   if (screenCount >= FLOW_MIN_SCREENS) {
@@ -395,7 +395,7 @@ function PlansSection({ locale, highlight: { plans } }: ReleaseHighlightsPagePro
           locale={locale}
           screen={plans.screen.key}
           alt={plans.screen.alt[locale]}
-          sizes="248px"
+          sizes="232px"
           className="rotate-2"
         />
       </ScreenFigure>

@@ -190,7 +190,7 @@ function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps)
           locale={locale}
           screen={lead.screens[0]}
           alt={labels.guides[lead.slug].screens[0].alt}
-          sizes="262px"
+          sizes="240px"
           className={cn('w-64', screenFirst ? '-rotate-2' : 'rotate-2')}
         />
       </ScreenPeek>
