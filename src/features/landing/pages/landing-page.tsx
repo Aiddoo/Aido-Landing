@@ -37,7 +37,7 @@ import { HomeGuideLink } from '../components/home-guide-link';
 import { MobileApplicationData } from '../components/mobile-application-data';
 import { NudgeDemo } from '../components/nudge-demo';
 
-const PHONE_SIZES = '(min-width: 1024px) 310px, 270px';
+const PHONE_SIZES = '(min-width: 1280px) 289px, 233px';
 /** 첫 화면과 달력 소개가 알리는 업데이트 */
 const FEATURED_RELEASE_PATH = getReleaseHighlightByVersion('2.0.0')?.path ?? '/patch-notes';
 const STAMPED_PAWS = 5;
@@ -202,14 +202,14 @@ function DaySection({ locale }: SectionProps) {
                   locale={locale}
                   widget="calendar"
                   alt=""
-                  sizes="260px"
+                  sizes="(min-width: 640px) 244px, 52vw"
                   className="absolute top-4 left-0 w-[58%] -rotate-3 lg:top-2"
                 />
                 <HomeWidget
                   locale={locale}
                   widget="year"
                   alt=""
-                  sizes="150px"
+                  sizes="(min-width: 640px) 143px, 31vw"
                   className="absolute top-16 right-0 w-[34%] rotate-4"
                 />
                 <HomeWidget
@@ -259,14 +259,14 @@ function DaySection({ locale }: SectionProps) {
                 locale={locale}
                 screen="speak"
                 alt={noon.screenAlt}
-                sizes="230px"
+                sizes="(min-width: 640px) 208px, 41vw"
                 className="absolute top-2 left-0 z-1 w-[48.5%] -rotate-2"
               />
               <HomeScreen
                 locale={locale}
                 screen="split"
                 alt={noon.splitAlt}
-                sizes="230px"
+                sizes="(min-width: 640px) 208px, 41vw"
                 className="absolute top-10 right-0 w-[48.5%] rotate-2"
               />
             </Box>
@@ -306,7 +306,7 @@ function DaySection({ locale }: SectionProps) {
                 locale={locale}
                 screen="friend-feed"
                 alt={afternoon.screenAlt}
-                sizes="236px"
+                sizes="(min-width: 1024px) 209px, (min-width: 640px) 186px, 150px"
                 className="w-40 shrink-0 rotate-2 sm:w-50 lg:w-56"
               />
             </HStack>
@@ -458,7 +458,7 @@ function CalendarSection({ locale }: SectionProps) {
               locale={locale}
               screen="calendar-year"
               alt={year.screenAlt}
-              sizes={PHONE_SIZES}
+              sizes="(min-width: 640px) 242px, 40vw"
             />
           </ScreenFigure>
         </HStack>
@@ -586,13 +586,13 @@ function DevicesSection({ locale }: SectionProps) {
             locale={locale}
             screen="tablet"
             alt={devices.tabletAlt}
-            sizes="(min-width: 768px) 50vw, 90vw"
+            sizes="(min-width: 1440px) 669px, (min-width: 768px) 47vw, 82vw"
           />
           <HomeScreen
             locale={locale}
             screen="duo-open"
             alt={devices.foldableAlt}
-            sizes="(min-width: 768px) 40vw, 90vw"
+            sizes="(min-width: 1440px) 518px, (min-width: 768px) 36vw, 82vw"
           />
         </Box>
         <dl

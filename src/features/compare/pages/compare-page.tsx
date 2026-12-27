@@ -22,7 +22,7 @@ import { localizedPath } from '@/lib/public-routes';
 
 import { COMPARE_CHECKED_AT, COMPARE_UPDATED_AT, compareApps } from '../data/compare';
 
-const PHONE_SIZES = '236px';
+const PHONE_SIZES = '(min-width: 640px) 220px, 32vw';
 
 export function ComparePage({ locale }: { locale: Locale }) {
   const { compare, nav, home, featureGuides, footer } = getMessages(locale);
