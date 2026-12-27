@@ -12,10 +12,23 @@ const frameVariants = cva('sketch-phone relative bg-white', {
     device: {
       iphone: 'rounded-[15cqw] p-[3.4cqw] [--sketch-phone-width:26cqw]',
       android: 'rounded-[12cqw] p-[3.4cqw] [--sketch-phone-width:21cqw]',
-      ipad: 'rounded-[7cqw] p-[2.4cqw] [--sketch-phone-width:13cqw]',
+      ipad: null,
       'duo-open': 'rounded-[4.8cqw] p-[1.4cqw] [--sketch-phone-width:9cqw]',
     },
+    landscape: { true: null, false: null },
   },
+  compoundVariants: [
+    {
+      device: 'ipad',
+      landscape: false,
+      className: 'rounded-[7cqw] p-[2.4cqw] [--sketch-phone-width:13cqw]',
+    },
+    {
+      device: 'ipad',
+      landscape: true,
+      className: 'rounded-[3.9cqw] p-[1.7cqw] [--sketch-phone-width:9cqw]',
+    },
+  ],
 });
 
 const screenVariants = cva('relative aspect-(--screen-ratio) overflow-hidden bg-white', {
@@ -23,10 +36,15 @@ const screenVariants = cva('relative aspect-(--screen-ratio) overflow-hidden bg-
     device: {
       iphone: 'rounded-[11.6cqw]',
       android: 'rounded-[8.6cqw]',
-      ipad: 'rounded-[4.6cqw]',
+      ipad: null,
       'duo-open': 'rounded-[3.4cqw]',
     },
+    landscape: { true: null, false: null },
   },
+  compoundVariants: [
+    { device: 'ipad', landscape: false, className: 'rounded-[4.6cqw]' },
+    { device: 'ipad', landscape: true, className: 'rounded-[2.2cqw]' },
+  ],
 });
 
 export type DeviceFrameProps = BoxProps & {
@@ -38,10 +56,11 @@ export type DeviceFrameProps = BoxProps & {
 /** 앱 화면을 두르는 손그림 기기 틀. 화면은 어느 모드에서나 실제 캡처 그대로 보여 준다. */
 export function DeviceFrame({ device, ratio, className, children, ...props }: DeviceFrameProps) {
   const ratioStyle: CSSProperties & { '--screen-ratio': number } = { '--screen-ratio': ratio };
+  const landscape = ratio > 1;
   return (
     <Box data-device={device} className={cn('@container w-full', className)} {...props}>
-      <Box className={frameVariants({ device })}>
-        <Box className={screenVariants({ device })} style={ratioStyle}>
+      <Box className={frameVariants({ device, landscape })}>
+        <Box className={screenVariants({ device, landscape })} style={ratioStyle}>
           {children}
         </Box>
       </Box>

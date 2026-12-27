@@ -8,8 +8,9 @@ import { ComparisonTable } from '@/components/marketing/comparison-table';
 import { FaqSection } from '@/components/marketing/faq-section';
 import { PawBoard } from '@/components/marketing/paw-board';
 import { StoreButtons } from '@/components/marketing/store-buttons';
-import { HomeScreen } from '@/components/media/device-screen';
-import { DeviceVideo } from '@/components/media/device-video';
+import { HomeScreen, HomeWidget } from '@/components/media/device-screen';
+import { ScreenFigure } from '@/components/media/screen-figure';
+import { TextLink } from '@/components/navigation/text-link';
 import { Circled } from '@/components/sketch/circled';
 import type { CrayonTone } from '@/components/sketch/crayon-tone';
 import { Doodle } from '@/components/sketch/doodle';
@@ -21,7 +22,6 @@ import { buttonVariants } from '@/components/ui/button-variants';
 import { Box, HStack, ReadableContent, VStack } from '@/components/ui/layout';
 import { GuideLink } from '@/features/feature-guides/components/guide-link';
 import { getFeatureGuide } from '@/features/feature-guides/data/feature-guides';
-import { releaseNotes } from '@/features/updates/data/patch-notes';
 import { getReleaseHighlightByVersion } from '@/features/updates/data/release-highlights';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
@@ -38,6 +38,8 @@ import { MobileApplicationData } from '../components/mobile-application-data';
 import { NudgeDemo } from '../components/nudge-demo';
 
 const PHONE_SIZES = '(min-width: 1024px) 310px, 270px';
+/** 첫 화면과 달력 소개가 알리는 업데이트 */
+const FEATURED_RELEASE_PATH = getReleaseHighlightByVersion('2.0.0')?.path ?? '/patch-notes';
 const STAMPED_PAWS = 5;
 const PREMIUM_PREVIEW_ROWS = 6;
 
@@ -49,9 +51,10 @@ export function LandingPage({ locale }: { locale: Locale }) {
       <MarketingLayout locale={locale} path="">
         <HeroSection locale={locale} />
         <DaySection locale={locale} />
+        <CalendarSection locale={locale} />
+        <DevicesSection locale={locale} />
         <InviteSection locale={locale} />
         <CatsSection locale={locale} />
-        <DevicesSection locale={locale} />
         <PremiumSection locale={locale} />
         <FaqSection id="faq" locale={locale} title={faq.title} items={faq.items} />
       </MarketingLayout>
@@ -66,7 +69,6 @@ interface SectionProps {
 function HeroSection({ locale }: SectionProps) {
   const { home, storeButtons } = getMessages(locale);
   const { hero } = home;
-  const latestHighlight = getReleaseHighlightByVersion(releaseNotes[0].version);
   return (
     <ReadableContent gutter="card">
       <NotebookSpread
@@ -77,9 +79,8 @@ function HeroSection({ locale }: SectionProps) {
             <Doodle name="cloud" className="absolute top-14 left-[7%] w-40 lg:w-54" />
             <Doodle name="cloud-small" className="absolute top-52 right-[5%] w-33" />
             <Doodle name="bird" className="absolute top-11 left-[46%] w-13" />
-            <Doodle name="bird" className="absolute top-19 left-[58%] w-8 rotate-8" />
             <Hills />
-            <Box className="absolute top-32 left-1/2 w-[clamp(15.6rem,21.5vw,19.4rem)] -translate-x-1/2 rotate-2">
+            <Box className="absolute top-28 left-1/2 w-[clamp(15.6rem,21.5vw,19.4rem)] -translate-x-1/2 rotate-2 lg:top-20">
               <HomeScreen
                 locale={locale}
                 screen="today"
@@ -90,9 +91,9 @@ function HeroSection({ locale }: SectionProps) {
               />
             </Box>
             <CatFigure
-              pose="hi"
+              pose="yarn"
               sizes="(min-width: 1024px) 212px, 150px"
-              className="absolute -bottom-3.5 left-[4%] w-[clamp(9.4rem,14.5vw,13.25rem)]"
+              className="absolute bottom-3 left-[4%] w-[clamp(9rem,13.5vw,12.5rem)]"
             />
             <StickyNote
               tone="yellow"
@@ -106,7 +107,7 @@ function HeroSection({ locale }: SectionProps) {
       >
         <VStack align="start" className="gap-7">
           <Link
-            href={localizedPath(locale, latestHighlight?.path ?? '/patch-notes')}
+            href={localizedPath(locale, FEATURED_RELEASE_PATH)}
             prefetch={false}
             className={cn(
               buttonVariants({ variant: 'outline', size: 'sm' }),
@@ -192,28 +193,48 @@ function DaySection({ locale }: SectionProps) {
           }
           visual={
             <>
-              <HomeScreen
-                locale={locale}
-                screen="widgets"
-                alt={morning.screenAlt}
-                sizes={PHONE_SIZES}
-                className="mx-auto w-65 -rotate-3"
-              />
-              <StickyNote className="absolute top-[34%] right-0 z-3 rotate-4 lg:right-[4%]">
+              <Box
+                role="img"
+                aria-label={morning.screenAlt}
+                className="relative mx-auto h-full max-w-105"
+              >
+                <HomeWidget
+                  locale={locale}
+                  widget="calendar"
+                  alt=""
+                  sizes="260px"
+                  className="absolute top-4 left-0 w-[58%] -rotate-3 lg:top-2"
+                />
+                <HomeWidget
+                  locale={locale}
+                  widget="year"
+                  alt=""
+                  sizes="150px"
+                  className="absolute top-16 right-0 w-[34%] rotate-4"
+                />
+                <HomeWidget
+                  locale={locale}
+                  widget="today"
+                  alt=""
+                  sizes="320px"
+                  className="absolute right-0 bottom-16 w-[76%] rotate-2"
+                />
+              </Box>
+              <StickyNote className="absolute bottom-3 left-0 z-3 -rotate-4">
                 {morning.note}
               </StickyNote>
             </>
           }
           links={
             <>
+              <HomeGuideLink locale={locale} slug="widgets">
+                {morning.widgetsLink}
+              </HomeGuideLink>
               <HomeGuideLink locale={locale} slug="reminders">
                 {morning.remindersLink}
               </HomeGuideLink>
               <HomeGuideLink locale={locale} slug="weather">
                 {morning.weatherLink}
-              </HomeGuideLink>
-              <HomeGuideLink locale={locale} slug="todo-calendar">
-                {morning.calendarLink}
               </HomeGuideLink>
             </>
           }
@@ -233,13 +254,22 @@ function DaySection({ locale }: SectionProps) {
           }
           visualFirst
           visual={
-            <HomeScreen
-              locale={locale}
-              screen="ai-voice"
-              alt={noon.screenAlt}
-              sizes={PHONE_SIZES}
-              className="mx-auto w-65 rotate-2"
-            />
+            <Box className="relative mx-auto h-full max-w-115">
+              <HomeScreen
+                locale={locale}
+                screen="speak"
+                alt={noon.screenAlt}
+                sizes="230px"
+                className="absolute top-2 left-0 z-1 w-[48.5%] -rotate-2"
+              />
+              <HomeScreen
+                locale={locale}
+                screen="split"
+                alt={noon.splitAlt}
+                sizes="230px"
+                className="absolute top-10 right-0 w-[48.5%] rotate-2"
+              />
+            </Box>
           }
           links={
             <>
@@ -249,13 +279,17 @@ function DaySection({ locale }: SectionProps) {
               <HomeGuideLink locale={locale} slug="recurring-todo">
                 {noon.repeatLink}
               </HomeGuideLink>
-              <HomeGuideLink locale={locale} slug="memo">
-                {noon.memoLink}
+              <HomeGuideLink locale={locale} slug="voice-notes">
+                {noon.recordingLink}
               </HomeGuideLink>
             </>
           }
         >
-          <AiExamplePicker label={noon.exampleLabel} examples={noon.examples} />
+          <AiExamplePicker
+            title={noon.exampleTitle}
+            label={noon.exampleLabel}
+            examples={noon.examples}
+          />
         </DayScene>
         <DayScene
           tone="pink"
@@ -305,22 +339,22 @@ function DaySection({ locale }: SectionProps) {
           visualFirst
           visual={
             <>
-              <DeviceVideo
+              <HomeScreen
                 locale={locale}
-                video="comments-heart"
-                device="iphone"
-                label={evening.screenAlt}
+                screen="comments"
+                alt={evening.screenAlt}
+                sizes={PHONE_SIZES}
                 className="mx-auto w-65 -rotate-2"
               />
               <Doodle
                 name="heart"
                 fill="orange"
-                className="absolute top-[22%] right-[2%] w-20 rotate-10 max-sm:hidden"
+                className="absolute top-[22%] right-[2%] w-20 rotate-10 max-lg:hidden"
               />
               <Doodle
                 name="heart"
                 fill="pink"
-                className="absolute top-[42%] right-0 w-12 -rotate-8 max-sm:hidden"
+                className="absolute top-[42%] right-0 w-12 -rotate-8 max-lg:hidden"
               />
             </>
           }
@@ -387,6 +421,49 @@ function CircledTitle({ text, word }: { text: string; word: string }) {
       <Circled>{word}</Circled>
       {after}
     </>
+  );
+}
+
+function CalendarSection({ locale }: SectionProps) {
+  const { calendar } = getMessages(locale).home;
+  const { week, year } = calendar.views;
+  return (
+    <ReadableContent gutter="card">
+      <SketchCard
+        tone="purple"
+        render={<section aria-labelledby="calendar-title" />}
+        className="grid items-center gap-x-[clamp(2.25rem,6vw,5.5rem)] gap-y-9 px-inset py-[clamp(2.5rem,4.6vw,4.125rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]"
+      >
+        <VStack align="start" gap={5}>
+          <h2 id="calendar-title" className="text-display-md">
+            {calendar.title}
+          </h2>
+          <p className="max-w-lg">{calendar.description}</p>
+          <HStack wrap="wrap" className="gap-x-6 gap-y-1.5">
+            <HomeGuideLink locale={locale} slug="todo-calendar">
+              {calendar.guideLink}
+            </HomeGuideLink>
+            <TextLink locale={locale} path={FEATURED_RELEASE_PATH}>
+              {calendar.releaseLink}
+            </TextLink>
+          </HStack>
+          <CatFigure pose="yarn" sizes="200px" className="mt-4 hidden w-50 lg:block" />
+        </VStack>
+        <HStack justify="center" align="start" className="gap-4 sm:gap-10">
+          <ScreenFigure caption={week.label} className="w-full max-w-65 -rotate-2">
+            <HomeScreen locale={locale} screen="today" alt={week.screenAlt} sizes={PHONE_SIZES} />
+          </ScreenFigure>
+          <ScreenFigure caption={year.label} className="mt-8 w-full max-w-65 rotate-2 sm:mt-12">
+            <HomeScreen
+              locale={locale}
+              screen="calendar-year"
+              alt={year.screenAlt}
+              sizes={PHONE_SIZES}
+            />
+          </ScreenFigure>
+        </HStack>
+      </SketchCard>
+    </ReadableContent>
   );
 }
 
@@ -496,38 +573,42 @@ function DevicesSection({ locale }: SectionProps) {
       <SketchCard
         tone="mint"
         render={<section aria-labelledby="devices-title" />}
-        className="grid items-center gap-x-[clamp(2.25rem,6vw,5.5rem)] gap-y-9 px-inset py-[clamp(2.5rem,4.6vw,4.125rem)] lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+        className="px-inset py-[clamp(2.5rem,4.6vw,4.125rem)]"
       >
-        <HomeScreen
-          locale={locale}
-          screen="duo-open"
-          alt={devices.screenAlt}
-          sizes="(min-width: 1024px) 660px, 90vw"
-        />
-        <VStack gap={5}>
+        <VStack gap={3}>
           <h2 id="devices-title" className="text-display-md">
             {devices.title}
           </h2>
-          <dl>
-            <DeviceRow {...iphone} />
-            <DeviceRow {...android} />
-            <DeviceRow {...foldable} />
-            <DeviceRow {...tablet} />
-            <DeviceRow {...mac} />
-          </dl>
-          <p className="text-caption">{devices.note}</p>
+          <p className="max-w-2xl">{devices.description}</p>
         </VStack>
+        <Box className="mt-9 grid items-end gap-x-[clamp(1.5rem,3vw,3rem)] gap-y-7 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <HomeScreen
+            locale={locale}
+            screen="tablet"
+            alt={devices.tabletAlt}
+            sizes="(min-width: 768px) 50vw, 90vw"
+          />
+          <HomeScreen
+            locale={locale}
+            screen="duo-open"
+            alt={devices.foldableAlt}
+            sizes="(min-width: 768px) 40vw, 90vw"
+          />
+        </Box>
+        <dl
+          aria-label={devices.listLabel}
+          className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-3 lg:grid-cols-5"
+        >
+          {[iphone, android, foldable, tablet, mac].map(({ name, requirement }) => (
+            <Box key={name}>
+              <dt className="font-bold">{name}</dt>
+              <dd className="mt-1 text-label">{requirement}</dd>
+            </Box>
+          ))}
+        </dl>
+        <p className="mt-6 text-caption">{devices.note}</p>
       </SketchCard>
     </ReadableContent>
-  );
-}
-
-function DeviceRow({ name, requirement }: { name: string; requirement: string }) {
-  return (
-    <HStack justify="between" gap={4} className="sketch-rule py-3">
-      <dt className="font-bold">{name}</dt>
-      <dd className="text-right">{requirement}</dd>
-    </HStack>
   );
 }
 

@@ -1,7 +1,12 @@
 import Image from 'next/image';
 import type { ComponentProps } from 'react';
 
-import { getHomeScreen, type HomeScreenKey } from '@/components/media/data/home-screens';
+import {
+  getHomeScreen,
+  getHomeWidget,
+  type HomeScreenKey,
+  type HomeWidgetKey,
+} from '@/components/media/data/home-screens';
 import type { Locale } from '@/i18n/config';
 import { cn } from '@/lib/utils';
 
@@ -62,4 +67,25 @@ export type HomeScreenProps = Omit<DeviceScreenProps, 'device' | 'src' | 'width'
 /** 홈 카탈로그에 등록된 캡처를 언어에 맞춰 보여 준다. */
 export function HomeScreen({ locale, screen, ...props }: HomeScreenProps) {
   return <DeviceScreen {...getHomeScreen(locale, screen)} {...props} />;
+}
+
+export type HomeWidgetProps = Omit<
+  ComponentProps<typeof Image>,
+  'src' | 'width' | 'height' | 'fill' | 'overrideSrc'
+> & {
+  locale: Locale;
+  widget: HomeWidgetKey;
+};
+
+/** 실제 위젯을 오려 붙인 것처럼 보여 준다. */
+export function HomeWidget({ locale, widget, className, ...props }: HomeWidgetProps) {
+  const { src, ...size } = getHomeWidget(locale, widget);
+  return (
+    <Image
+      src={getScreenSource(src)}
+      className={cn('h-auto drop-shadow-lg', className)}
+      {...size}
+      {...props}
+    />
+  );
 }

@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 export const catImages = {
   hi: '/app-assets/cat-hi.webp',
   note: '/app-assets/cat-note.webp',
+  yarn: '/app-assets/cat-yarn.webp',
 } as const;
 
 export interface CatFigureProps extends Omit<
