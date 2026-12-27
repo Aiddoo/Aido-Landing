@@ -21,11 +21,3 @@ export const weatherSceneVideos = [
   { video: 'weather-hot', time: 'day' },
   { video: 'weather-frigid', time: 'day' },
 ] as const satisfies readonly { video: AppVideoKey; time: 'day' | 'night' }[];
-
-/** 댓글 가이드의 실제 녹화. 문구의 comments.story와 같은 순서다. */
-export const commentStoryVideos = [
-  'comments-replies',
-  'comments-reply-keyboard',
-  'comments-heart',
-  'comments-notification',
-] as const satisfies readonly AppVideoKey[];

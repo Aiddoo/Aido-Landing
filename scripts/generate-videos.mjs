@@ -42,64 +42,19 @@ const weatherScenes = {
 };
 
 /** key → 원본·자르기·길이. start/duration은 초, posterAt은 잘라 낸 영상 안의 초 */
-const recipes = {
-  ...Object.fromEntries(
-    Object.entries(weatherScenes).map(([key, name]) => [
-      key,
-      {
-        source: `날씨/mp4/${name}.mp4`,
-        ...weatherSky,
-        start: 0,
-        duration: 5,
-        posterAt: 1,
-        crf: { h264: 23, vp9: 33 },
-      },
-    ]),
-  ),
-  // Android 전체 화면. 아래쪽 DEV 배지(y≈2240)가 들어가지 않게 위 2200px만 쓴다.
-  'weather-phone-thunderstorms': {
-    source: '날씨/mp4/android-THUNDERSTORMS-night.mp4',
-    crop: '1080:2200:0:0',
-    width: 480,
-    start: 0,
-    duration: 4.3,
-    posterAt: 1.2,
-    crf: { h264: 23, vp9: 33 },
-  },
-  // 댓글 녹화(iOS, 개발용 표시 없음)는 홈 화면·앱 재실행 구간을 빼고 기능이 보이는 부분만 자른다.
-  'comments-heart': {
-    source: '댓글_하트/mp4/ios-double-tap-heart-light.mp4',
-    width: 480,
-    start: 33.6,
-    duration: 6.4,
-    posterAt: 0.5,
-    crf: { h264: 24, vp9: 34 },
-  },
-  'comments-replies': {
-    source: '댓글_하트/mp4/ios-expand-more-hide-light.mp4',
-    width: 480,
-    start: 26.9,
-    duration: 8.8,
-    posterAt: 4.3,
-    crf: { h264: 24, vp9: 34 },
-  },
-  'comments-reply-keyboard': {
-    source: '댓글_하트/mp4/ios-reply-keyboard-post-light.mp4',
-    width: 480,
-    start: 34,
-    duration: 4.05,
-    posterAt: 3.5,
-    crf: { h264: 24, vp9: 34 },
-  },
-  'comments-notification': {
-    source: '댓글_하트/mp4/ios-notification-anchor-highlight-light.mp4',
-    width: 480,
-    start: 30.7,
-    duration: 4.7,
-    posterAt: 1.0,
-    crf: { h264: 24, vp9: 34 },
-  },
-};
+const recipes = Object.fromEntries(
+  Object.entries(weatherScenes).map(([key, name]) => [
+    key,
+    {
+      source: `날씨/mp4/${name}.mp4`,
+      ...weatherSky,
+      start: 0,
+      duration: 5,
+      posterAt: 1,
+      crf: { h264: 23, vp9: 33 },
+    },
+  ]),
+);
 
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 12);
 const ffmpeg = (args) =>

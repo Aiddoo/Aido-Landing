@@ -4,10 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { appVideos } from '@/components/media/data/app-videos';
-import {
-  commentStoryVideos,
-  weatherSceneVideos,
-} from '@/features/feature-guides/data/guide-videos';
+import { weatherSceneVideos } from '@/features/feature-guides/data/guide-videos';
 import { getMessages } from '@/i18n/messages';
 
 const publicDir = path.join(process.cwd(), 'public');
@@ -54,9 +51,8 @@ describe('앱 녹화 영상 카탈로그', () => {
     // Given 두 언어의 가이드 문구
     for (const locale of ['ko', 'en'] as const) {
       const { guides } = getMessages(locale).featureGuides;
-      // Then 장면·이야기 영상마다 이름과 대체 텍스트가 있다
+      // Then 장면 영상마다 이름과 대체 텍스트가 있다
       expect(guides.weather.scenes).toHaveLength(weatherSceneVideos.length);
-      expect(guides.comments.story).toHaveLength(commentStoryVideos.length);
     }
   });
 });

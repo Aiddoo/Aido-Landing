@@ -1,143 +1,63 @@
 import type { DeviceKind } from '@/components/media/device-frame';
 import type { Locale } from '@/i18n/config';
 
-// 1.13.0 iPhone(6.3인치) 라이트 모드 실제 화면, 1.14.0 Android 날씨 화면, 1.14.1 댓글·기기별 날씨 화면,
-// 1.15.0 AI 할 일 화면(ai-*, 한국어 캡처를 영어 페이지에도 쓴다). voice-add·memo-ai는 1.15.0 소개 페이지의 이전 화면 비교에 남겨 둔다.
-// 원본은 ko/en 캡처를 640px(iPad는 1280px) WebP로 줄였다. 영어 캡처가 없는 하트·iPhone Duo·iPad는 한국어 화면을 함께 쓴다.
-// todo-home·todo-compose는 1.19.0 한영 화면이다.
-// AI 리포트 가이드(report-*·suggestion-rows)는 1.16.0 소개 페이지와 같은 iPhone SE 예시 화면이다(release-screens.ts).
+/** 기기 화면 캡처 또는 배경이 투명한 홈 화면 위젯 */
+export type CaptureKind = DeviceKind | 'widget';
+
+// 2.0.0 스토어 캡처(라이트 모드, 한영 예시 계정)를 640px(iPad·펼친 iPhone Duo·넓은 위젯은 1280px) WebP로 줄였다.
+// 위젯은 Android 위젯만 잘라 낸 투명 배경 캡처다. voice-add·memo-ai는 1.15.0 소개 페이지의 이전 화면 비교에만 쓴다.
 export const guideScreenFiles = {
-  'friend-feed': 'iphone',
-  'todo-nudge': 'iphone',
-  'repeat-edit': 'iphone',
-  'home-widgets': 'iphone',
-  'voice-add': 'iphone',
-  'memo-ai': 'iphone',
-  'ai-speak-review': 'iphone',
-  'ai-memo-split': 'iphone',
-  'ai-quota-info': 'iphone',
-  'ai-consent': 'iphone',
-  'invite-home': 'iphone',
-  'paw-board': 'iphone',
-  'invite-card': 'iphone',
-  'weather-briefing': 'android',
-  'weather-next-hour': 'android',
-  'weather-forecast': 'android',
-  'weather-rain-briefing': 'android',
-  'weather-rain-reschedule': 'android',
-  'weather-heat-briefing': 'android',
-  'weather-heat-reschedule': 'android',
-  'weather-clear-day': 'android',
-  'weather-abroad': 'android',
-  'weather-daily-detail': 'android',
-  'weather-detail-tiles': 'android',
-  'weather-sun-air': 'android',
-  'weather-offline': 'android',
-  'weather-alerts': 'android',
+  'todo-home': 'iphone',
+  'calendar-year': 'iphone',
+  'todo-ipad': 'ipad',
+  'todo-duo': 'duo-open',
+  'speak-listening': 'iphone',
+  'speak-review': 'iphone',
+  'recording-summary': 'iphone',
+  'recording-todos': 'android',
+  'widget-home': 'android',
+  'widget-calendar': 'widget',
+  'widget-today': 'widget',
+  'widget-year': 'widget',
+  'nudge-banner': 'iphone',
+  'friend-feed': 'android',
+  'friend-duo': 'duo-open',
+  'comments-thread': 'iphone',
+  'comments-duo': 'duo-open',
+  'weather-clear': 'iphone',
+  'weather-rain': 'iphone',
+  'weather-rain-android': 'android',
   'weather-duo': 'duo-open',
   'weather-ipad': 'ipad',
-  'comments-thread': 'iphone',
-  'comments-reply': 'iphone',
-  'comments-heart': 'iphone',
-  'todo-home': 'iphone',
-  'todo-compose': 'iphone',
-  'todo-month': 'iphone',
-  'todo-checklist': 'iphone',
-  'memo-list': 'iphone',
-  'memo-detail': 'iphone',
-  'memo-split': 'iphone',
-  'nudge-banner': 'iphone',
-  'nudge-send': 'iphone',
-  'nudge-received': 'iphone',
-  'reminder-inbox': 'iphone',
-  'reminder-times': 'iphone',
-  'reminder-weather': 'iphone',
-  'report-summary': 'iphone',
-  'report-charts': 'iphone',
-  'report-coach': 'iphone',
-  'suggestion-rows': 'iphone',
-  'customize-app-icon': 'iphone',
-  'customize-dark': 'iphone',
-  'customize-font': 'iphone',
-  'customize-badge': 'iphone',
-  'premium-usage': 'iphone',
-  'premium-friend-limit': 'iphone',
-  'premium-mypage': 'iphone',
-} as const satisfies Record<string, DeviceKind>;
+  'report-weekly': 'iphone',
+  'cat-badges': 'iphone',
+  'voice-add': 'iphone',
+  'memo-ai': 'iphone',
+} as const satisfies Record<string, CaptureKind>;
 
 export type GuideScreenKey = keyof typeof guideScreenFiles;
 
-/** 날씨 가이드의 상황별 화면. 문구의 weather.cases와 같은 순서다. */
-export const weatherCaseScreens = [
-  'weather-rain-briefing',
-  'weather-rain-reschedule',
-  'weather-heat-briefing',
-  'weather-heat-reschedule',
-  'weather-clear-day',
-  'weather-abroad',
-  'weather-daily-detail',
-  'weather-detail-tiles',
-  'weather-sun-air',
-  'weather-offline',
-  'weather-alerts',
-] as const satisfies readonly GuideScreenKey[];
-
-/** 날씨 가이드의 기기별 화면. 문구의 weather.devices와 같은 순서다. */
-export const weatherDeviceScreens = [
-  'weather-duo',
-  'weather-ipad',
-] as const satisfies readonly GuideScreenKey[];
-
 const guideScreenSizes = {
   iphone: { width: 640, height: 1391 },
-  android: { width: 640, height: 1422 },
-  'duo-open': { width: 640, height: 931 },
+  android: { width: 640, height: 1138 },
+  'duo-open': { width: 1280, height: 900 },
   ipad: { width: 1280, height: 1707 },
-} as const satisfies Record<DeviceKind, unknown>;
+  widget: { width: 640, height: 640 },
+} as const satisfies Record<CaptureKind, unknown>;
 
-/** 화면 위쪽만 잘라 쓴 캡처와 내비 헤더 아래부터 쓴 1.16.0 캡처의 실제 높이 */
-const croppedScreenHeights: Partial<Record<GuideScreenKey, number>> = {
-  'report-summary': 1062,
-  'report-charts': 1062,
-  'report-coach': 1062,
-  'suggestion-rows': 1062,
-  'weather-offline': 1126,
-  'weather-alerts': 711,
-  // 아래쪽 개발용 오류 알림을 뺀 iPhone Duo 화면, 위쪽 상태 막대·개발 버튼을 뺀 iPad 화면
-  'weather-duo': 806,
-  'weather-ipad': 552,
+/** 가로로 찍은 iPad, 긴 Android 홈 화면, 정사각형이 아닌 위젯의 실제 크기 */
+const ownScreenSizes: Partial<Record<GuideScreenKey, { width: number; height: number }>> = {
+  'todo-ipad': { width: 1280, height: 960 },
+  'widget-home': { width: 640, height: 1422 },
+  'widget-calendar': { width: 1280, height: 1366 },
+  'widget-today': { width: 1280, height: 618 },
 };
-
-/** 영어 캡처가 아직 없는 화면. 영어 캡처를 guides/en/에 넣으면 여기서 지운다. */
-const koreanOnlyScreens: ReadonlySet<GuideScreenKey> = new Set([
-  'todo-month',
-  'todo-checklist',
-  'memo-list',
-  'memo-detail',
-  'memo-split',
-  'nudge-banner',
-  'nudge-send',
-  'nudge-received',
-  'reminder-inbox',
-  'reminder-times',
-  'reminder-weather',
-  'customize-app-icon',
-  'customize-dark',
-  'customize-font',
-  'customize-badge',
-  'premium-usage',
-  'premium-friend-limit',
-  'premium-mypage',
-] satisfies GuideScreenKey[]);
 
 export function getGuideScreen(locale: Locale, key: GuideScreenKey) {
   const device = guideScreenFiles[key];
-  const size = guideScreenSizes[device];
-  const fileLocale = koreanOnlyScreens.has(key) ? 'ko' : locale;
   return {
     device,
-    src: `/app-assets/guides/${fileLocale}/${key}.webp`,
-    width: size.width,
-    height: croppedScreenHeights[key] ?? size.height,
+    src: `/app-assets/guides/${locale}/${key}.webp`,
+    ...(ownScreenSizes[key] ?? guideScreenSizes[device]),
   };
 }

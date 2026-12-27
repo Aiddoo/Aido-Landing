@@ -1,9 +1,8 @@
 import { zip } from 'es-toolkit';
 
-import { Section, SectionHeading } from '@/components/layout/section';
+import { Section } from '@/components/layout/section';
 import { AutoplayVideo } from '@/components/media/autoplay-video';
 import { appVideos } from '@/components/media/data/app-videos';
-import { DeviceVideo } from '@/components/media/device-video';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { StepNumber } from '@/components/sketch/step-number';
 import { Box, Grid, HStack, ReadableContent, VStack } from '@/components/ui/layout';
@@ -18,7 +17,6 @@ import {
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 
-import { weatherCaseScreens, weatherDeviceScreens } from '../data/guide-screens';
 import { weatherSceneVideos } from '../data/guide-videos';
 import { GuideScreen } from './guide-screen';
 
@@ -26,15 +24,13 @@ interface WeatherSectionProps {
   locale: Locale;
 }
 
-/** 날씨 가이드에만 있는 화면 구성·장면·상황·브리핑·기기 설명 */
+/** 날씨 가이드에만 있는 화면 구성·장면·브리핑 설명 */
 export function WeatherSections({ locale }: WeatherSectionProps) {
   return (
     <>
       <LayoutSection locale={locale} />
       <ScenesSection locale={locale} />
-      <CasesSection locale={locale} />
       <BriefingSection locale={locale} />
-      <DevicesSection locale={locale} />
     </>
   );
 }
@@ -76,11 +72,11 @@ function ScenesSection({ locale }: WeatherSectionProps) {
             <p className="max-w-3xl opacity-85">{labels.scenesDescription}</p>
           </VStack>
           <VStack render={<figure />} gap={3} className="mx-auto w-44">
-            <DeviceVideo
+            <GuideScreen
               locale={locale}
-              video="weather-phone-thunderstorms"
-              device="android"
-              label={scenePhone.alt}
+              screen="weather-rain-android"
+              alt={scenePhone.alt}
+              sizes="176px"
             />
             <figcaption className="text-center text-caption">{scenePhone.caption}</figcaption>
           </VStack>
@@ -117,36 +113,6 @@ function ScenesSection({ locale }: WeatherSectionProps) {
   );
 }
 
-function CasesSection({ locale }: WeatherSectionProps) {
-  const labels = getMessages(locale).featureGuides;
-  return (
-    <Section title={labels.casesTitle} description={labels.casesDescription}>
-      <Grid render={<ol />} className="gap-x-10 gap-y-9 md:grid-cols-2">
-        {zip(weatherCaseScreens, labels.guides.weather.cases).map(([screen, item], index) => (
-          <HStack key={screen} render={<li />} gap={5}>
-            <GuideScreen
-              locale={locale}
-              screen={screen}
-              alt={item.alt}
-              sizes="(min-width: 640px) 152px, 116px"
-              className={`w-29 shrink-0 sm:w-38 ${index % 2 === 0 ? '-rotate-1' : 'rotate-1'}`}
-            />
-            <VStack gap={2} className="min-w-0 text-label">
-              <h3 className="text-title">{item.title}</h3>
-              <p className="text-muted-foreground">{item.body}</p>
-              <ul className="list-disc space-y-1 pl-4.5 text-caption text-muted-foreground">
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </VStack>
-          </HStack>
-        ))}
-      </Grid>
-    </Section>
-  );
-}
-
 function BriefingSection({ locale }: WeatherSectionProps) {
   const labels = getMessages(locale).featureGuides;
   const { briefing } = labels.guides.weather;
@@ -178,46 +144,5 @@ function BriefingSection({ locale }: WeatherSectionProps) {
         <p className="text-caption text-muted-foreground">{briefing.note}</p>
       </VStack>
     </Section>
-  );
-}
-
-/** 좁은 iPhone Duo와 넓은 iPad를 한 줄에 나란히 둔다. */
-function DevicesSection({ locale }: WeatherSectionProps) {
-  const labels = getMessages(locale).featureGuides;
-  return (
-    <ReadableContent gutter="card">
-      <SketchCard
-        tone="yellow"
-        render={<section aria-labelledby="weather-devices-title" />}
-        className="flex flex-col gap-8 px-inset py-[clamp(2rem,4vw,3.375rem)]"
-      >
-        <SectionHeading
-          id="weather-devices-title"
-          title={labels.devicesTitle}
-          description={labels.devicesDescription}
-        />
-        <Grid
-          render={<ul />}
-          align="end"
-          className="gap-x-14 gap-y-9 md:grid-cols-[16rem_minmax(0,1fr)]"
-        >
-          {zip(weatherDeviceScreens, labels.guides.weather.devices).map(([screen, item]) => (
-            <VStack key={screen} render={<li />} gap={4}>
-              <GuideScreen
-                locale={locale}
-                screen={screen}
-                alt={item.alt}
-                sizes="(min-width: 768px) 60vw, 88vw"
-                className={screen === 'weather-duo' ? 'max-w-64' : undefined}
-              />
-              <VStack gap={1}>
-                <h3 className="text-title">{item.name}</h3>
-                <p className="text-label">{item.body}</p>
-              </VStack>
-            </VStack>
-          ))}
-        </Grid>
-      </SketchCard>
-    </ReadableContent>
   );
 }
