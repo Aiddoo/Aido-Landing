@@ -93,13 +93,12 @@ export type CommonMessages = {
 export const commonMessages: Localized<CommonMessages> = {
   ko: {
     meta: {
-      title: '아이두(Aido) | 친구와 함께 쓰는 AI 할\u00a0일 관리 앱',
+      title: '아이두(Aido) | 말로 적고 친구와 끝내는 AI 할\u00a0일 관리 앱',
       description:
-        '아이두는 말이나 메모를 할\u00a0일로 정리하는 AI 플래너예요. 주간·월간 캘린더에서 일정을 확인하고 원하는 일만 친구와 공유하세요. App\u00a0Store와 Google\u00a0Play에서 무료로 받아 보세요.',
+        '말하면 AI가 할\u00a0일로 나누고 날짜까지 채워요. 끝낸 날은 달력에 실타래로 감기고, 친구와 콕 찌르며 응원해요. 위젯과 회의 녹음 정리도 있어요. iPhone·iPad·Android에서 무료로 시작하세요.',
       openGraphTitle: '아이두 | 혼자 하면 미루고, 같이 하면 끝내요',
-      openGraphDescription:
-        '말하면 AI가 할\u00a0일로 정리하고, 친구가 콕 찔러 응원해요. 친구를 초대하면 발자국이\u00a0찍혀요.',
-      ogBadge: 'iPhone · Android 무료',
+      openGraphDescription: '말하면 할\u00a0일이 되고, 끝낸\u00a0날은 실타래로\u00a0감겨요.',
+      ogBadge: 'iPhone · iPad · Android 무료',
     },
     nav: {
       label: '주요 메뉴',
@@ -184,13 +183,13 @@ export const commonMessages: Localized<CommonMessages> = {
   },
   en: {
     meta: {
-      title: 'Aido | AI To-Do List App with Calendar and Task Sharing',
+      title: 'Aido | AI To-Do List App with Voice, Calendar and Friends',
       description:
-        'Aido turns speech and notes into tasks. Plan your week on a calendar and share selected tasks with friends. Download free on the App Store or Google Play.',
+        'Say it and AI adds it as to-dos with dates filled in. Finished days wind into yarn on your calendar, and friends nudge you along. Free on iPhone, iPad and Android.',
       openGraphTitle: 'Aido | Put it off alone. Get it done together.',
       openGraphDescription:
-        'Say it and AI turns it into a to-do. Friends nudge you along. Invite a friend and collect paw\u00a0prints.',
-      ogBadge: 'Free on iPhone & Android',
+        'Say it and it’s a to-do. Finish\u00a0it and your day winds into\u00a0yarn.',
+      ogBadge: 'Free on iPhone, iPad & Android',
     },
     nav: {
       label: 'Main navigation',
