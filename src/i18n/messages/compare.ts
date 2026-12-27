@@ -281,7 +281,7 @@ export const compareMessages: Localized<CompareMessages> = {
           },
           {
             feature: 'AI suggestions and\u00a0reports',
-            aido: 'Weekly and monthly reports, repeat suggestions\u00a0(Premium)',
+            aido: 'Weekly and monthly reports, repeat suggestions (Premium)',
             todomate: 'To-do suggestions from\u00a0history',
             ticktick: 'AI Assistant (Premium)',
             todoist: 'Todoist Assist',

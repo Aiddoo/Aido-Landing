@@ -98,7 +98,7 @@ export function ComparePage({ locale }: { locale: Locale }) {
                 ))}
               </HStack>
             </VStack>
-            <ScreenPeek className="h-80 md:h-110">
+            <ScreenPeek className="h-70 md:h-110">
               <HomeScreen
                 locale={locale}
                 screen="friend-feed"
