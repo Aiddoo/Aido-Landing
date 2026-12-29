@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 3217;
+const hostname = '127.0.0.1';
+const port = 3217;
+const baseURL = `http://${hostname}:${port}`;
 
 /** `pnpm build:production` 결과를 띄워 검사한다. */
 export default defineConfig({
@@ -12,12 +14,12 @@ export default defineConfig({
   reporter: 'list',
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: `http://localhost:${PORT}`,
+    baseURL,
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `pnpm start --port ${PORT}`,
-    url: `http://localhost:${PORT}/ko`,
+    command: `pnpm start --hostname ${hostname} --port ${port}`,
+    url: `${baseURL}/ko`,
     reuseExistingServer: false,
     env: {
       VERCEL_ENV: 'production',

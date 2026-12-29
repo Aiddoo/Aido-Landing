@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   typedRoutes: true,
   poweredByHeader: false,
+  // 127.0.0.1을 localhost로 바꾸면 언어 rewrite가 외부 요청으로 처리돼 no-store가 사라진다.
+  skipProxyUrlNormalize: true,
   // 보안 업데이트는 Dependabot이 알린다. 켜 두면 `next dev`가 AGENTS.md에 문단을 덧붙인다.
   experimental: { agentUpgrade: false },
   // 옛 서비스 둘러보기는 기능 소개로 합쳤다.

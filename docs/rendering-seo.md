@@ -16,6 +16,12 @@
 
 언어가 있는 주소에서는 URL을 우선합니다. 다른 언어로 이동할 때만 `NEXT_LOCALE` 쿠키를 갱신하고, 같은 언어 쿠키나 prefetch 요청은 Proxy를 건너뜁니다. 언어가 없는 주소는 유효한 쿠키, `Accept-Language`의 우선순위, 기본 언어 `ko` 순서입니다. [언어 선택](../src/i18n/request-locale.ts)은 가중치 0과 와일드카드도 구분합니다. 옛 `/services`와 `/features/memo`는 [리다이렉트 설정](../next.config.ts)이 `/features`와 `/features/voice-notes`로 영구 이동합니다.
 
+### 언어 선택과 캐시
+
+`/`와 `/privacy`는 같은 주소에서도 방문자에 따라 다른 문서를 반환합니다. [Proxy](../src/proxy.ts)가 설정한 `private, no-store`가 최종 HTML과 서버 컴포넌트 응답에 남아야 합니다. `/ko/privacy`와 `/en/privacy`처럼 언어가 고정된 공개 문서는 정적 캐시를 유지합니다.
+
+Next.js 16.5.3에서 `next start --hostname 127.0.0.1`로 실행하면 기본 URL 정규화가 내부 이동 주소를 `localhost`로 바꿔 공유 캐시 헤더가 남았습니다. [`skipProxyUrlNormalize`](https://nextjs.org/docs/app/api-reference/config/next-config-js/skipProxyUrlNormalize)로 요청과 이동 대상의 호스트를 유지합니다. [브라우저 검사](../tests/browser/navigation.spec.ts)가 이 조건에서 최종 응답을 확인합니다. 배포 후에는 [CDN이 Proxy보다 먼저 응답하지 않는지](https://nextjs.org/docs/app/guides/cdn-caching)와 같은 주소에서 언어를 바꿨을 때의 응답을 별도로 확인합니다.
+
 ## 친구 초대 링크
 
 1. `/i/{code}`는 `InvitePolicy`로 공백과 하이픈을 정리하고 대문자로 바꿉니다. 형식이 맞으면 언어별 코드 페이지, 틀리면 정적 안내로 보냅니다. 임의의 쿼리는 넘기지 않습니다.

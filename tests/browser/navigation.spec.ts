@@ -8,7 +8,16 @@ const PHONE = { width: 390, height: 844 };
 
 test('언어 없는 주소는 브라우저 언어로 같은 페이지를 열고 주소를 유지한다', async ({ request }) => {
   // Given
-  const paths = ['/', '/terms', '/privacy', '/account-deletion', '/patch-notes', '/features'];
+  const paths = [
+    '/',
+    '/terms',
+    '/privacy',
+    '/account-deletion',
+    '/patch-notes',
+    '/features',
+    '/features/widgets',
+    '/compare',
+  ];
 
   for (const path of paths) {
     // When
@@ -22,8 +31,23 @@ test('언어 없는 주소는 브라우저 언어로 같은 페이지를 열고 
     const html = await response.text();
     expect(html).toContain('<html lang="en"');
     expect(html).toContain(`rel="canonical" href="${SITE_URL}/en${path === '/' ? '' : path}"`);
-    expect(response.headers()['cache-control']).toContain('no-store');
+    expect(response.headers()['cache-control'], path).toBe('private, no-store');
   }
+});
+
+test('언어 없는 주소로 이동할 때 서버 컴포넌트 응답도 공유 캐시에 남기지 않는다', async ({
+  request,
+}) => {
+  // Given
+  const headers = { rsc: '1', 'accept-language': 'en' };
+
+  // When
+  const response = await request.get('/features/widgets?_rsc', { headers, maxRedirects: 0 });
+
+  // Then
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('text/x-component');
+  expect(response.headers()['cache-control']).toBe('private, no-store');
 });
 
 test('등록되지 않은 언어와 상세 주소는 404로 응답한다', async ({ request }) => {
