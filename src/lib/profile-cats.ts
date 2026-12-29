@@ -24,7 +24,3 @@ export const profileCats = {
   cream_cat: '/app-assets/cat-cream.webp',
   tuxedo_cat: '/app-assets/cat-tuxedo.webp',
 } as const satisfies Record<ProfileCatKey, string>;
-
-export function isProfileCatKey(value: string): value is ProfileCatKey {
-  return profileCatKeys.some((key) => key === value);
-}

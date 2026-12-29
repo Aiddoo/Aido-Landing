@@ -57,6 +57,29 @@ test('초대 링크는 친구 이름·코드·스토어 링크를 서버에서 �
   expect(errors).toEqual([]);
 });
 
+test('미등록 프로필 주소와 회원 식별값은 서버 응답과 브라우저에 전달하지 않는다', async ({
+  page,
+}) => {
+  // Given
+  const images: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'image') images.push(request.url());
+  });
+
+  // When
+  const response = await page.goto('/ko/invite/PCT234');
+  const html = await response?.text();
+
+  // Then
+  await expect(title(page)).toHaveText('하루님이 아이두에 초대했어요');
+  await expect(page.getByRole('img', { name: '하루님의 고양이 프로필' })).toHaveAttribute(
+    'src',
+    /cat-default/,
+  );
+  expect(html).not.toMatch(/PRIVATE-SAMPLE|untrusted-icon/);
+  expect(images.some((url) => url.includes('untrusted-icon'))).toBe(false);
+});
+
 test('한국어 브라우저에서도 영어 초대 페이지는 두 스토어를 영어로 연다', async ({ page }) => {
   // Given
   const appStore = page.locator('a[data-analytics*=app_store]:visible');

@@ -1,6 +1,5 @@
 'use client';
 
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { match } from 'ts-pattern';
 
 import { Button } from '@/components/ui/button';
@@ -9,9 +8,7 @@ import { track } from '@/features/analytics/apis/analytics-tracker';
 import { useCopyToClipboard } from '@/hooks/use-copy-to-clipboard';
 import type { MessageCatalog } from '@/i18n/messages';
 
-import { type InviteCode, InvitePolicy } from '../domains/invite.model';
-import { getInvitePreviewQueryOptions, inviteQueryKeys } from '../queries/invite-queries';
-import { InviteQueryBoundary } from './invite-query-boundary';
+import type { InviteCode } from '../domains/invite.model';
 
 const EMPTY_CODE = '······';
 
@@ -20,33 +17,7 @@ export interface InviteCodeCopyProps {
   code: InviteCode | null;
 }
 
-/** 초대 코드와 복사 버튼. 없거나 바뀐 링크의 코드는 숨기고 복사를 막는다. */
 export function InviteCodeCopy({ labels, code }: InviteCodeCopyProps) {
-  if (code === null) return <CodeField labels={labels} code={null} />;
-  return (
-    <InviteQueryBoundary
-      queryKey={inviteQueryKeys.preview(code)}
-      // 미리보기를 기다리는 동안에도 주소의 코드를 바로 복사할 수 있다.
-      pendingFallback={<CodeField labels={labels} code={code} />}
-      rejectedFallback={() => <CodeField labels={labels} code={null} />}
-    >
-      <InviteCodeCopy.Contents labels={labels} code={code} />
-    </InviteQueryBoundary>
-  );
-}
-
-InviteCodeCopy.Contents = function Contents({
-  labels,
-  code,
-}: {
-  labels: InviteCodeCopyProps['labels'];
-  code: InviteCode;
-}) {
-  const { data: preview } = useSuspenseQuery(getInvitePreviewQueryOptions(code));
-  return <CodeField labels={labels} code={InvitePolicy.shareableCode(preview, code)} />;
-};
-
-function CodeField({ labels, code }: InviteCodeCopyProps) {
   const [status, copy] = useCopyToClipboard();
   const hint = match(status)
     .with('idle', () => labels.codeHint)

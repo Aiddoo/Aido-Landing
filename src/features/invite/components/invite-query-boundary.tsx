@@ -1,14 +1,20 @@
-'use client';
-
-import { QueryErrorResetBoundary, type QueryKey, useQueryClient } from '@tanstack/react-query';
+import {
+  QueryErrorResetBoundary,
+  type QueryKey,
+  useQueryClient,
+  useSuspenseQuery,
+} from '@tanstack/react-query';
 import { type ReactNode, Suspense, useSyncExternalStore } from 'react';
 import { ErrorBoundary, type FallbackProps } from 'react-error-boundary';
 
+import type { InviteCode, InvitePreview } from '../domains/invite.model';
+import { getInvitePreviewQueryOptions, inviteQueryKeys } from '../queries/invite-queries';
+
 export interface InviteQueryBoundaryProps {
-  queryKey: QueryKey;
+  code: InviteCode;
   pendingFallback: ReactNode;
   rejectedFallback: (props: FallbackProps) => ReactNode;
-  children: ReactNode;
+  children: (preview: InvitePreview) => ReactNode;
 }
 
 /**
@@ -16,12 +22,12 @@ export interface InviteQueryBoundaryProps {
  * 여기 오지 않는다. 한 블록이 다시 조회해 성공하면 다른 블록의 경계도 함께 풀린다.
  */
 export function InviteQueryBoundary({
-  queryKey,
+  code,
   pendingFallback,
   rejectedFallback,
   children,
 }: InviteQueryBoundaryProps) {
-  const dataUpdatedAt = useQueryDataUpdatedAt(queryKey);
+  const dataUpdatedAt = useQueryDataUpdatedAt(inviteQueryKeys.preview(code));
   return (
     <QueryErrorResetBoundary>
       {({ reset }) => (
@@ -30,11 +36,18 @@ export function InviteQueryBoundary({
           resetKeys={[dataUpdatedAt]}
           fallbackRender={rejectedFallback}
         >
-          <Suspense fallback={pendingFallback}>{children}</Suspense>
+          <Suspense fallback={pendingFallback}>
+            <ResolvedPreview code={code}>{children}</ResolvedPreview>
+          </Suspense>
         </ErrorBoundary>
       )}
     </QueryErrorResetBoundary>
   );
+}
+
+function ResolvedPreview({ code, children }: Pick<InviteQueryBoundaryProps, 'code' | 'children'>) {
+  const { data } = useSuspenseQuery(getInvitePreviewQueryOptions(code));
+  return children(data);
 }
 
 function useQueryDataUpdatedAt(queryKey: QueryKey) {

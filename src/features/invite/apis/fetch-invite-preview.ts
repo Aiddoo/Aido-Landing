@@ -5,7 +5,6 @@ import { API_URL } from '@/lib/seo';
 
 import {
   type InviteCode,
-  InvitePolicy,
   type InvitePreview,
   type InvitePreviewFailure,
   inviterSchema,
@@ -15,8 +14,12 @@ const REQUEST_TIMEOUT_MS = 8_000;
 
 const previewResponseSchema = z.object({
   success: z.literal(true),
-  data: z.object({ inviter: inviterSchema }),
-  timestamp: z.number(),
+  data: z.object({
+    inviter: z.object({
+      name: inviterSchema.shape.name,
+      profileImage: z.catch(inviterSchema.shape.catKey, null),
+    }),
+  }),
 });
 
 const errorResponseSchema = z.object({ error: z.object({ code: z.string() }) });
@@ -36,8 +39,8 @@ export async function fetchInvitePreview(code: InviteCode): Promise<InvitePrevie
     const body: unknown = await response.json().catch(() => null);
     if (!response.ok) return { status: 'failed', failure: toFailure(response.status, body) };
 
-    const { data } = previewResponseSchema.parse(body);
-    return { status: 'ready', inviter: InvitePolicy.toPublicInviter(data.inviter) };
+    const { name, profileImage } = previewResponseSchema.parse(body).data.inviter;
+    return { status: 'ready', inviter: { name, catKey: profileImage } };
   } catch {
     return { status: 'failed', failure: 'unknown' };
   }

@@ -1,6 +1,5 @@
 'use client';
 
-import { useSuspenseQuery } from '@tanstack/react-query';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
@@ -11,8 +10,12 @@ import { Button } from '@/components/ui/button';
 import { Box, VStack } from '@/components/ui/layout';
 import type { MessageCatalog } from '@/i18n/messages';
 
-import { type InviteCode, type InviteFailure, InvitePolicy } from '../domains/invite.model';
-import { getInvitePreviewQueryOptions, inviteQueryKeys } from '../queries/invite-queries';
+import {
+  type InviteCode,
+  type InviteFailure,
+  InvitePolicy,
+  type InvitePreview,
+} from '../domains/invite.model';
 import { InviteQueryBoundary } from './invite-query-boundary';
 
 const AVATAR_SIZE = 128;
@@ -28,7 +31,7 @@ export function InviteGreeting({ labels, code }: InviteGreetingProps) {
   if (code === null) return <InviteGreeting.Error labels={labels} failure="invalidCode" />;
   return (
     <InviteQueryBoundary
-      queryKey={inviteQueryKeys.preview(code)}
+      code={code}
       pendingFallback={<InviteGreeting.Loading labels={labels} />}
       rejectedFallback={({ resetErrorBoundary }) => (
         <InviteGreeting.Error
@@ -38,19 +41,18 @@ export function InviteGreeting({ labels, code }: InviteGreetingProps) {
         />
       )}
     >
-      <InviteGreeting.Contents labels={labels} code={code} />
+      {(preview) => <GreetingContent labels={labels} preview={preview} />}
     </InviteQueryBoundary>
   );
 }
 
-InviteGreeting.Contents = function Contents({
+function GreetingContent({
   labels,
-  code,
+  preview,
 }: {
   labels: InviteGreetingProps['labels'];
-  code: InviteCode;
+  preview: InvitePreview;
 }) {
-  const { data: preview } = useSuspenseQuery(getInvitePreviewQueryOptions(code));
   if (preview.status === 'failed')
     return <InviteGreeting.Error labels={labels} failure={preview.failure} />;
   const { inviter } = preview;
@@ -71,7 +73,7 @@ InviteGreeting.Contents = function Contents({
       <CatFigure pose="hi" sizes="(min-width: 640px) 320px, 58vw" className={figureClass} />
     </GreetingCard>
   );
-};
+}
 
 InviteGreeting.Loading = function Loading({ labels }: { labels: InviteGreetingProps['labels'] }) {
   return (

@@ -11,6 +11,17 @@ const responses: Record<string, () => Response> = {
       data: { inviter: { name: '마루', userTag: 'MARU2026', profileImage: 'siamese' } },
       timestamp: 1,
     }),
+  PCT234: () =>
+    Response.json({
+      success: true,
+      data: {
+        inviter: {
+          name: '하루',
+          userTag: 'PRIVATE-SAMPLE',
+          profileImage: 'https://example.org/untrusted-icon.webp',
+        },
+      },
+    }),
   CHNGD2: () => Response.json({ success: false, error: { code: 'INVITE_2102' } }, { status: 410 }),
   NTFND2: () => Response.json({ success: false, error: { code: 'INVITE_2101' } }, { status: 404 }),
   DWN555: () => new Response('', { status: 503 }),

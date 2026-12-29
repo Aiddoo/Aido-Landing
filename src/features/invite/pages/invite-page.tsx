@@ -6,11 +6,10 @@ import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
 
-import { InviteCodeCopy } from '../components/invite-code-copy';
+import { InviteActions } from '../components/invite-actions';
 import { InviteGreeting } from '../components/invite-greeting';
 import { InviteLayout } from '../components/invite-layout';
 import { InviteReceipt } from '../components/invite-receipt';
-import { InviteStoreLinks } from '../components/invite-store-links';
 import type { InviteCode } from '../domains/invite.model';
 
 export interface InvitePageProps {
@@ -46,9 +45,7 @@ export function InvitePage({ locale, code }: InvitePageProps) {
             </Link>
           </p>
           <InviteReceipt.Divider />
-          <InviteCodeCopy labels={invite} code={code} />
-          <InviteReceipt.Divider />
-          <InviteStoreLinks locale={locale} content={storeButtons} code={code} />
+          <InviteActions locale={locale} labels={invite} storeButtons={storeButtons} code={code} />
         </InviteReceipt>
         <p className="px-2 text-caption text-muted-foreground">{invite.outdatedNote}</p>
       </InviteLayout>

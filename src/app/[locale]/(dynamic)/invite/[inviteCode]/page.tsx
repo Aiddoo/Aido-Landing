@@ -22,9 +22,11 @@ export default async function Page({ params }: Props) {
   const { locale: localeParam, inviteCode } = await params;
   const locale = resolveLocale(localeParam);
   const code = InvitePolicy.parseCode(inviteCode);
+  if (code === null) return <InvitePage locale={locale} code={null} />;
+
   const queryClient = getQueryClient();
   // 기다리지 않는다. 화면 틀을 먼저 보내고, 조회가 끝나면 같은 응답 안에서 이어 채운다.
-  if (code !== null) void queryClient.prefetchQuery(getInvitePreviewQueryOptions(code));
+  void queryClient.prefetchQuery(getInvitePreviewQueryOptions(code));
   return (
     <InviteQueryProvider>
       <HydrationBoundary state={dehydrate(queryClient)}>

@@ -2,7 +2,7 @@ import * as z from 'zod/mini';
 
 import type { Locale } from '@/i18n/config';
 import { INVITE_LINK_PATTERN } from '@/lib/invite-link';
-import { isProfileCatKey, profileCats } from '@/lib/profile-cats';
+import { profileCatKeys, profileCats } from '@/lib/profile-cats';
 import { getDownloadLinks, type StoreLinks } from '@/lib/seo';
 
 /** 서버 계약(@aido/api INVITE_CODE)과 같다. 랜딩은 별도 저장소라 값을 복제하고 테스트로 고정한다. */
@@ -17,11 +17,11 @@ export const inviteCodeSchema = z
 
 export const inviterSchema = z.object({
   name: z.nullable(z.string()),
-  profileImage: z.nullable(z.string()),
+  catKey: z.nullable(z.enum(profileCatKeys)),
 });
 
 export type InviteCode = z.infer<typeof inviteCodeSchema>;
-type Inviter = z.infer<typeof inviterSchema>;
+export type Inviter = z.infer<typeof inviterSchema>;
 
 /** API가 알려 준 실패. 값은 문구 `invite.errors`의 키와 같다. */
 export type InvitePreviewFailure = 'notFound' | 'changed' | 'unavailable' | 'unknown';
@@ -31,17 +31,9 @@ export type InvitePreview =
   | { status: 'ready'; inviter: Inviter }
   | { status: 'failed'; failure: InvitePreviewFailure };
 
-export const InvitePolicy = {
-  parseCode: parseInviteCode,
-  parseCodeFromPathname: parseInviteCodeFromPathname,
-  shareableCode: getShareableCode,
-  storeLinks: getInviteStoreLinks,
-  toPublicInviter,
-  inviterCat: getInviterCat,
-  fillInviterName,
-} as const;
+export type InvitePreviewState = InvitePreview | { status: 'pending' | 'renderError' };
 
-function parseInviteCode(segment: string): InviteCode | null {
+export function parseInviteCode(segment: string): InviteCode | null {
   const decoded = decodeSegment(segment);
   if (decoded === null) return null;
   const result = inviteCodeSchema.safeParse(decoded.replaceAll(/[\s-]/g, '').toUpperCase());
@@ -56,18 +48,19 @@ function decodeSegment(segment: string) {
   }
 }
 
-function parseInviteCodeFromPathname(pathname: string): InviteCode | null {
+export function parseInviteCodeFromPathname(pathname: string): InviteCode | null {
   const segment = INVITE_LINK_PATTERN.exec(pathname)?.[1];
   return segment === undefined ? null : parseInviteCode(segment);
 }
 
 /** 화면에 보이고 스토어로 넘겨도 되는 코드. 조회만 실패한 코드는 아직 유효할 수 있어 그대로 쓴다. */
-function getShareableCode(preview: InvitePreview, code: InviteCode): InviteCode | null {
-  if (preview.status === 'ready' || preview.failure === 'unknown') return code;
+export function getShareableCode(preview: InvitePreviewState, code: InviteCode): InviteCode | null {
+  if (preview.status === 'pending' || preview.status === 'ready') return code;
+  if (preview.status === 'failed' && preview.failure === 'unknown') return code;
   return null;
 }
 
-function getInviteStoreLinks(locale: Locale, code: InviteCode | null): StoreLinks {
+export function getInviteStoreLinks(code: InviteCode | null, locale: Locale): StoreLinks {
   const links = getDownloadLinks(locale);
   const appStore = new URL(links.appStore);
   appStore.searchParams.set('ppid', INVITE_PRODUCT_PAGE_ID);
@@ -84,17 +77,20 @@ function getInviteStoreLinks(locale: Locale, code: InviteCode | null): StoreLink
   return { appStore: appStore.href, googlePlay: googlePlay.href };
 }
 
-/** 외부 이미지 주소와 추가 필드는 브라우저로 내려보내지 않는다. */
-function toPublicInviter({ name, profileImage }: Inviter): Inviter {
-  const isKnownCat = profileImage !== null && isProfileCatKey(profileImage);
-  return { name, profileImage: isKnownCat ? profileImage : null };
+export function getInviterCat(inviter: Inviter | null) {
+  return profileCats[inviter?.catKey ?? 'default'];
 }
 
-function getInviterCat(inviter: Inviter | null) {
-  const key = inviter?.profileImage ?? 'default';
-  return isProfileCatKey(key) ? profileCats[key] : profileCats.default;
+export function fillInviterName(inviter: Inviter, template: string, fallback: string) {
+  const { name } = inviter;
+  return name === null ? fallback : template.replace('{name}', () => name);
 }
 
-function fillInviterName(inviter: Inviter, template: string, fallback: string) {
-  return inviter.name === null ? fallback : template.replace('{name}', () => inviter.name ?? '');
-}
+export const InvitePolicy = {
+  parseCode: parseInviteCode,
+  parseCodeFromPathname: parseInviteCodeFromPathname,
+  shareableCode: getShareableCode,
+  storeLinks: getInviteStoreLinks,
+  inviterCat: getInviterCat,
+  fillInviterName,
+};

@@ -6,6 +6,7 @@ import { ANDROID_APP_ID, APP_STORE_ID } from '@/lib/seo';
 import {
   INVITE_CODE_ALPHABET,
   inviteCodeSchema,
+  inviterSchema,
   InvitePolicy,
   type InvitePreview,
 } from './invite.model';
@@ -41,7 +42,7 @@ describe('초대 코드 읽기', () => {
 describe.each(locales)('%s 초대 스토어 링크', (locale) => {
   it('Google Play Install Referrer에 앱이 읽는 키로 코드를 싣는다', () => {
     // Given
-    const links = InvitePolicy.storeLinks(locale, code);
+    const links = InvitePolicy.storeLinks(code, locale);
 
     // When
     const url = new URL(links.googlePlay);
@@ -57,7 +58,7 @@ describe.each(locales)('%s 초대 스토어 링크', (locale) => {
 
   it('코드가 없어도 초대 등록정보로 보내고 referrer는 싣지 않는다', () => {
     // Given
-    const links = InvitePolicy.storeLinks(locale, null);
+    const links = InvitePolicy.storeLinks(null, locale);
 
     // When
     const url = new URL(links.googlePlay);
@@ -70,7 +71,7 @@ describe.each(locales)('%s 초대 스토어 링크', (locale) => {
 
   it('App Store는 초대 코드 없이 같은 언어의 맞춤형 제품 페이지로 보낸다', () => {
     // Given
-    const links = InvitePolicy.storeLinks(locale, code);
+    const links = InvitePolicy.storeLinks(code, locale);
 
     // When
     const url = new URL(links.appStore);
@@ -85,7 +86,20 @@ describe.each(locales)('%s 초대 스토어 링크', (locale) => {
 });
 
 describe('보여도 되는 코드', () => {
-  const ready: InvitePreview = { status: 'ready', inviter: { name: '마루', profileImage: null } };
+  const ready: InvitePreview = { status: 'ready', inviter: { name: '마루', catKey: null } };
+
+  it('응답을 기다릴 때는 복사를 허용하고 화면 오류가 나면 차단한다', () => {
+    // Given
+    const valid = inviteCodeSchema.parse('BCD234');
+
+    // When
+    const pending = InvitePolicy.shareableCode({ status: 'pending' }, valid);
+    const rejected = InvitePolicy.shareableCode({ status: 'renderError' }, valid);
+
+    // Then
+    expect(pending).toBe(valid);
+    expect(rejected).toBeNull();
+  });
 
   it('조회에 성공했거나 조회만 실패했으면 그대로 쓴다', () => {
     expect(InvitePolicy.shareableCode(ready, code)).toBe('BCD234');
@@ -100,28 +114,34 @@ describe('보여도 되는 코드', () => {
 });
 
 describe('초대한 친구', () => {
+  it('외부 필드는 버리고 잘못된 고양이 키를 모델에 들이지 않는다', () => {
+    // Given
+    const inviter = {
+      name: '마루',
+      catKey: 'siamese',
+      userTag: 'private',
+      profileImage: 'private',
+    };
+
+    // When
+    const parsed = inviterSchema.parse(inviter);
+    const unknown = inviterSchema.safeParse({ ...inviter, catKey: 'constructor' });
+
+    // Then
+    expect(parsed).toEqual({ name: '마루', catKey: 'siamese' });
+    expect(unknown.success).toBe(false);
+  });
+
   it('아는 고양이 키만 그림으로 바꾼다', () => {
-    expect(InvitePolicy.inviterCat({ name: null, profileImage: 'siamese' })).toBe(
+    expect(InvitePolicy.inviterCat({ name: null, catKey: 'siamese' })).toBe(
       '/app-assets/cat-siamese.webp',
     );
     expect(InvitePolicy.inviterCat(null)).toBe('/app-assets/cat-default.webp');
   });
 
-  it.each(['https://example.org/avatar', '__proto__', 'constructor', 'toString'])(
-    '허용하지 않은 프로필 값 %s는 버리고 기본 고양이를 쓴다',
-    (profileImage) => {
-      // When
-      const inviter = InvitePolicy.toPublicInviter({ name: '마루', profileImage });
-
-      // Then
-      expect(inviter).toEqual({ name: '마루', profileImage: null });
-      expect(InvitePolicy.inviterCat(inviter)).toBe('/app-assets/cat-default.webp');
-    },
-  );
-
   it('이름이 없으면 이름 없는 문장을 쓰고, 이름의 특수 문자는 그대로 보여 준다', () => {
     const fill = (name: string | null) =>
-      InvitePolicy.fillInviterName({ name, profileImage: null }, '{name}님이 초대했어요', '친구');
+      InvitePolicy.fillInviterName({ name, catKey: null }, '{name}님이 초대했어요', '친구');
     expect(fill(null)).toBe('친구');
     expect(fill('마루')).toBe('마루님이 초대했어요');
     expect(fill('$&')).toBe('$&님이 초대했어요');
