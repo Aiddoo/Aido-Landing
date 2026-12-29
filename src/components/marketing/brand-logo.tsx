@@ -1,5 +1,5 @@
-import Image from 'next/image';
-
+import { getArtSource } from '@/components/media/image-source';
+import { ResponsiveImage } from '@/components/media/responsive-image';
 import { HStack, type HStackProps } from '@/components/ui/layout';
 import type { Locale } from '@/i18n/config';
 import { brandNames } from '@/lib/seo';
@@ -13,8 +13,8 @@ export type BrandLogoProps = Omit<HStackProps, 'children'> & {
 export function BrandLogo({ locale, className, ...props }: BrandLogoProps) {
   return (
     <HStack align="center" gap={2} className={cn('shrink-0', className)} {...props}>
-      <Image
-        src="/logo-small.webp"
+      <ResponsiveImage
+        source={getArtSource('/logo-small.webp')}
         alt=""
         width={40}
         height={40}

@@ -7,7 +7,6 @@ import path from 'node:path';
 
 import sharp from 'sharp';
 
-// next.config.ts의 imageSizes와 deviceSizes
 const WIDTHS = [48, 96, 160, 240, 320, 480, 640, 960, 1280];
 const OUTPUT_DIR = 'public/responsive';
 const DATA_DIR = 'src/components/media/data';

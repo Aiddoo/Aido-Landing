@@ -1,6 +1,6 @@
 import type { AppVideoKey } from '@/components/media/data/app-videos';
 
-/** 날씨 18가지 장면. 문구의 weather.scenes와 같은 순서이며, 앱의 날씨 상태(condition) 순서를 따른다. */
+/** 앱의 날씨 상태 순서로 보여 준다. 설명은 영상 키로 연결한다. */
 export const weatherSceneVideos = [
   { video: 'weather-clear-night', time: 'night' },
   { video: 'weather-mostly-clear', time: 'day' },
@@ -21,3 +21,5 @@ export const weatherSceneVideos = [
   { video: 'weather-hot', time: 'day' },
   { video: 'weather-frigid', time: 'day' },
 ] as const satisfies readonly { video: AppVideoKey; time: 'day' | 'night' }[];
+
+export type WeatherSceneKey = (typeof weatherSceneVideos)[number]['video'];

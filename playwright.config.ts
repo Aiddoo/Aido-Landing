@@ -1,23 +1,25 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 3217;
+const hostname = '127.0.0.1';
+const port = 3217;
+const baseURL = `http://${hostname}:${port}`;
 
 /** `pnpm build:production` 결과를 띄워 검사한다. */
 export default defineConfig({
   testDir: './tests/browser',
-  fullyParallel: true,
+  fullyParallel: Boolean(process.env.CI),
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : 4,
+  workers: process.env.CI ? 2 : 1,
   reporter: 'list',
   use: {
     ...devices['Desktop Chrome'],
-    baseURL: `http://localhost:${PORT}`,
+    baseURL,
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `pnpm start --port ${PORT}`,
-    url: `http://localhost:${PORT}/ko`,
+    command: `pnpm start --hostname ${hostname} --port ${port}`,
+    url: `${baseURL}/ko`,
     reuseExistingServer: false,
     env: {
       VERCEL_ENV: 'production',

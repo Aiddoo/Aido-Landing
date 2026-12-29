@@ -24,22 +24,8 @@ import { groupTones } from '../components/group-tones';
 import { GuideSummaryLink } from '../components/guide-link';
 import { GuideScreen } from '../components/guide-screen';
 import { ServiceTabs } from '../components/service-tabs';
-import {
-  type FeatureGroupId,
-  featureGuides,
-  featuresHubUpdatedAt,
-  getFeatureGroups,
-  getFeatureGuide,
-} from '../data/feature-guides';
-
-/** 묶음을 대표하는 가이드. 그 가이드의 첫 화면을 카드에 보여 준다. */
-const groupLeads = {
-  plan: 'todo-calendar',
-  voice: 'ai-todo',
-  friends: 'nudge',
-  daily: 'weather',
-  me: 'customize',
-} as const satisfies Record<FeatureGroupId, string>;
+import { featureGuides, featuresHubUpdatedAt } from '../data/feature-guides';
+import { type FeatureGroup, FeatureGuidePolicy } from '../domains/feature-guide.model';
 
 /** 요약 문구(featureHub.summary)와 같은 순서 */
 const summaryIcons: LucideIcon[] = [Mic, Users, Bell];
@@ -108,7 +94,7 @@ export function FeaturesHubPage({ locale }: { locale: Locale }) {
       </Section>
 
       <ReadableContent gutter="card" className="grid gap-8">
-        {getFeatureGroups().map((group, index) => (
+        {FeatureGuidePolicy.groups(featureGuides).map((group, index) => (
           <FeatureGroupCard
             key={group.id}
             locale={locale}
@@ -151,7 +137,7 @@ export function FeaturesHubPage({ locale }: { locale: Locale }) {
 
 interface FeatureGroupCardProps {
   locale: Locale;
-  group: ReturnType<typeof getFeatureGroups>[number];
+  group: FeatureGroup;
   /** 넓은 화면에서 앱 화면을 왼쪽에 둔다. */
   screenFirst: boolean;
 }
@@ -159,7 +145,8 @@ interface FeatureGroupCardProps {
 function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps) {
   const { featureHub: hub, featureGuides: labels } = getMessages(locale);
   const text = hub.groups[group.id];
-  const lead = getFeatureGuide(groupLeads[group.id]);
+  const { lead } = group;
+  const { hero } = FeatureGuidePolicy.screens(lead, labels.guides[lead.slug]);
   const titleId = `group-${group.id}-title`;
   return (
     <SketchCard
@@ -188,8 +175,8 @@ function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps)
       <ScreenPeek className={cn('h-80 self-end md:h-105', screenFirst && 'md:order-first')}>
         <GuideScreen
           locale={locale}
-          screen={lead.screens[0]}
-          alt={labels.guides[lead.slug].screens[0].alt}
+          screen={hero.screen}
+          alt={hero.alt}
           sizes="240px"
           className={cn('w-64', screenFirst ? '-rotate-2' : 'rotate-2')}
         />

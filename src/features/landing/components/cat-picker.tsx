@@ -1,8 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import { type ReactNode, useState } from 'react';
 
+import { getArtSource } from '@/components/media/image-source';
+import { ResponsiveImage } from '@/components/media/responsive-image';
 import { Doodle } from '@/components/sketch/doodle';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { Tape } from '@/components/sketch/tape';
@@ -29,9 +30,9 @@ export function CatPicker({ content, heading, footnote }: CatPickerProps) {
         {heading}
         <SketchCard className="flex w-full max-w-md items-center gap-5 px-6 py-6">
           <Tape />
-          <Image
+          <ResponsiveImage
             key={cat}
-            src={profileCats[cat]}
+            source={getArtSource(profileCats[cat])}
             alt=""
             width={124}
             height={124}
@@ -68,8 +69,8 @@ export function CatPicker({ content, heading, footnote }: CatPickerProps) {
               className="group/cat flex flex-col items-center gap-2 text-center text-micro font-semibold sm:text-caption"
             >
               <span className="sketch-frame block w-full transition-[rotate,translate] duration-150 sketch-frame-sm group-hover/cat:-translate-y-0.5 group-hover/cat:-rotate-2 group-data-checked/cat:bg-brand">
-                <Image
-                  src={profileCats[key]}
+                <ResponsiveImage
+                  source={getArtSource(profileCats[key])}
                   alt=""
                   width={180}
                   height={145}

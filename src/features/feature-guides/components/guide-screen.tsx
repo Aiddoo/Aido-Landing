@@ -1,6 +1,5 @@
-import Image from 'next/image';
-
 import { DeviceScreen, type DeviceScreenProps } from '@/components/media/device-screen';
+import { ResponsiveImage } from '@/components/media/responsive-image';
 import { getScreenSource } from '@/components/media/screen-source.server';
 import type { Locale } from '@/i18n/config';
 import { cn } from '@/lib/utils';
@@ -23,8 +22,8 @@ export function GuideScreen({ locale, screen, className, ...props }: GuideScreen
   }
 
   return (
-    <Image
-      src={getScreenSource(src)}
+    <ResponsiveImage
+      source={getScreenSource(src)}
       {...size}
       className={cn('h-auto w-full', className)}
       {...props}

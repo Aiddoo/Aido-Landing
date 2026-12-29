@@ -1,13 +1,10 @@
 import { withCn } from 'cn/next';
 import type { NextConfig } from 'next';
 
-import { API_URL } from './src/lib/seo';
-
 const isDev = process.env.NODE_ENV === 'development';
 
 // 공개 페이지는 SSG라 요청마다 nonce를 넣을 수 없다(Next 공식 CSP 가이드 "Without Nonces").
-// Next 부트스트랩·next-themes 인라인 스크립트 때문에 'unsafe-inline'은 남기고,
-// 외부 출처는 GA4(Consent Mode 동의 뒤 로드)와 초대 API만 허용한다.
+// Next 부트스트랩·next-themes 인라인 스크립트 때문에 'unsafe-inline'은 남긴다.
 // Vercel Analytics는 같은 출처(/_vercel/insights)라 'self'로 충분하다.
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -16,7 +13,7 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self'",
   "media-src 'self'",
-  `connect-src 'self' ${API_URL} https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${isDev ? ' ws:' : ''}`,
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${isDev ? ' ws:' : ''}`,
   "frame-src 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -48,6 +45,8 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   typedRoutes: true,
   poweredByHeader: false,
+  // 127.0.0.1을 localhost로 바꾸면 언어 rewrite가 외부 요청으로 처리돼 no-store가 사라진다.
+  skipProxyUrlNormalize: true,
   // 보안 업데이트는 Dependabot이 알린다. 켜 두면 `next dev`가 AGENTS.md에 문단을 덧붙인다.
   experimental: { agentUpgrade: false },
   // 옛 서비스 둘러보기는 기능 소개로 합쳤다.
@@ -86,18 +85,10 @@ const nextConfig: NextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=3600' },
         ],
       },
-      // 코드가 담긴 초대 주소는 색인하지 않는다(페이지 metadata와 함께 적용).
-      {
-        source: '/i/:inviteCode',
-        headers: inviteHeaders,
-      },
-      // 언어가 빠진 주소도 proxy가 로케일을 붙이기 전에 보호한다.
-      { source: '/invite/:inviteCode', headers: inviteHeaders },
-      // proxy가 rewrite하는 실제 경로도 직접 열면 같은 정책을 쓴다.
-      {
-        source: '/:locale(ko|en)/invite/:inviteCode',
-        headers: inviteHeaders,
-      },
+      // 형식이 틀린 링크는 코드가 없는 정적 안내 페이지로 rewrite된다.
+      { source: '/i/:inviteCode', headers: inviteHeaders },
+      { source: '/invite/:inviteCode?', headers: inviteHeaders },
+      { source: '/:locale(ko|en)/invite/:inviteCode?', headers: inviteHeaders },
       {
         source: '/responsive/:path*',
         headers: [
@@ -128,12 +119,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  images: {
-    loader: 'custom',
-    loaderFile: './src/components/media/static-image-loader.ts',
-    deviceSizes: [320, 480, 640, 960, 1280],
-    imageSizes: [48, 96, 160, 240],
-  },
+  images: { unoptimized: true },
 };
 
 // cn의 병합 표를 실제로 쓰는 클래스만으로 빌드 때 만들어 브라우저 JavaScript를 줄인다.

@@ -58,7 +58,7 @@
   },
   "overrides": [
     {
-      "files": ["src/lib/og-image.tsx"],
+      "files": ["src/lib/og-image.tsx", "src/components/media/responsive-image.tsx"],
       "rules": {
         "nextjs/no-img-element": "off"
       }
@@ -73,16 +73,45 @@
               {
                 "group": [
                   "react",
+                  "react/*",
                   "react-dom",
+                  "react-dom/*",
                   "next",
                   "next/*",
                   "@tanstack/*",
+                  "node:*",
+                  "**/apis/**",
+                  "!**/apis/__fixtures__",
+                  "!**/apis/__fixtures__/**",
+                  "**/hooks/**",
+                  "**/queries/**",
+                  "**/pages/**",
                   "**/components/**"
                 ],
-                "message": "domains는 화면과 프레임워크를 모르는 순수 규칙만 둔다."
+                "message": "모델에는 계산할 값을 전달하고 화면과 입출력은 호출부에서 처리합니다."
               }
             ]
           }
+        ],
+        "no-restricted-globals": [
+          "error",
+          {
+            "globals": [
+              "fetch",
+              "window",
+              "document",
+              "navigator",
+              "localStorage",
+              "sessionStorage",
+              "process"
+            ],
+            "checkGlobalObject": true
+          }
+        ],
+        "no-restricted-properties": [
+          "error",
+          { "object": "Date", "property": "now", "message": "현재 시각을 인자로 받으세요." },
+          { "object": "Math", "property": "random", "message": "난수를 인자로 받으세요." }
         ]
       }
     }

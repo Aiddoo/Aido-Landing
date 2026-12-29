@@ -5,16 +5,14 @@ type LegalSection = {
   body: string;
 };
 
-type LegalContent = {
+export type LegalContent = {
   /** 시행일과 이번 개정에서 달라진 점 */
   preface: string;
   sections: LegalSection[];
 };
 
-export const LegalDocumentPolicy = { parse } as const;
-
 /** `# 제목`은 페이지 제목과 겹쳐 버리고, `## 조항`마다 한 덩어리로 나눈다. */
-function parse(markdown: string): LegalContent {
+export function parseLegalDocument(markdown: string): LegalContent {
   const [head = '', ...articles] = markdown.split(/^## /mu);
   return {
     preface: removeRules(head.replace(/^# .*$/mu, '')),
@@ -29,3 +27,5 @@ function parse(markdown: string): LegalContent {
 function removeRules(markdown: string) {
   return markdown.replaceAll(/^---$/gmu, '').trim();
 }
+
+export const LegalDocumentPolicy = { parse: parseLegalDocument } as const;

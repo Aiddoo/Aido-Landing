@@ -1,10 +1,11 @@
+@import './assets/grid.css';
+
 /* 손그림 선·종이·색연필 결. 색이 있는 선은 라이트·다크 SVG 한 쌍을 변수로 바꾸고, 한 색 선은 mask로 칠한다. */
 :root {
   --sketch-frame: url('./assets/frame.svg');
   --sketch-button: url('./assets/button.svg');
   --sketch-phone: url('./assets/phone.svg');
   --sketch-spiral: url('./assets/spiral.svg');
-  --sketch-grid: url('./assets/grid.svg');
 }
 
 .dark {
@@ -12,7 +13,6 @@
   --sketch-button: url('./assets/button-dark.svg');
   --sketch-phone: url('./assets/phone-dark.svg');
   --sketch-spiral: url('./assets/spiral-dark.svg');
-  --sketch-grid: url('./assets/grid-dark.svg');
 }
 
 @utility sketch-frame {

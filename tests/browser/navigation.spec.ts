@@ -1,8 +1,67 @@
 import { expect, type Page } from '@playwright/test';
 
+import { SITE_URL } from '@/lib/seo';
+
 import { collectErrors, test } from './support/visitor';
 
 const PHONE = { width: 390, height: 844 };
+
+test('언어 없는 주소는 브라우저 언어로 같은 페이지를 열고 주소를 유지한다', async ({ request }) => {
+  // Given
+  const paths = [
+    '/',
+    '/terms',
+    '/privacy',
+    '/account-deletion',
+    '/patch-notes',
+    '/features',
+    '/features/widgets',
+    '/compare',
+  ];
+
+  for (const path of paths) {
+    // When
+    const response = await request.get(`${path}?utm_source=test`, {
+      headers: { 'accept-language': 'en-US,ko;q=0.7' },
+      maxRedirects: 0,
+    });
+
+    // Then
+    expect(response.status(), path).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('<html lang="en"');
+    expect(html).toContain(`rel="canonical" href="${SITE_URL}/en${path === '/' ? '' : path}"`);
+    expect(response.headers()['cache-control'], path).toBe('private, no-store');
+  }
+});
+
+test('언어 없는 주소로 이동할 때 서버 컴포넌트 응답도 공유 캐시에 남기지 않는다', async ({
+  request,
+}) => {
+  // Given
+  const headers = { rsc: '1', 'accept-language': 'en' };
+
+  // When
+  const response = await request.get('/features/widgets?_rsc', { headers, maxRedirects: 0 });
+
+  // Then
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('text/x-component');
+  expect(response.headers()['cache-control']).toBe('private, no-store');
+});
+
+test('등록되지 않은 언어와 상세 주소는 404로 응답한다', async ({ request }) => {
+  // Given
+  const paths = ['/fr', '/ko/features/unknown', '/en/patch-notes/unknown'];
+
+  for (const path of paths) {
+    // When
+    const response = await request.get(path);
+
+    // Then
+    expect(response.status(), path).toBe(404);
+  }
+});
 
 const mainNavigation = (page: Page) => page.getByRole('navigation', { name: '주요 메뉴' });
 
@@ -87,6 +146,21 @@ test('다른 페이지의 앵커로 오면 그 섹션 제목이 머리글 아래
   await page.goto('/ko#faq');
   await expect(page.locator('#faq h2')).toBeFocused();
   await expectBelowHeader(page, '#faq');
+});
+
+test('잘린 앵커로 들어와도 페이지를 읽고 다운로드로 이동할 수 있다', async ({ page }) => {
+  // Given
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  // When
+  await page.goto('/ko#download%');
+  await expect(page.locator('h1 button')).toBeEnabled();
+  await page.locator('header').getByRole('link', { name: '앱 다운로드' }).click();
+
+  // Then
+  await expect(page.locator('#download-title')).toBeFocused();
+  expect(errors).toEqual([]);
 });
 
 test('주요 메뉴는 새로고침 없이 이동하고 현재 위치를 알려요', async ({ page }) => {

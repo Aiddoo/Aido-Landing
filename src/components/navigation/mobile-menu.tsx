@@ -1,11 +1,20 @@
 'use client';
 
 import { Menu } from 'lucide-react';
-import { type ComponentType, useEffect, useId, useRef, useState } from 'react';
+import {
+  type ComponentType,
+  type Ref,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/button-variants';
 import { Box } from '@/components/ui/layout';
+import { DOWNLOAD_ID } from '@/lib/public-routes';
 import { cn } from '@/lib/utils';
 
 import { MobileMenuLinks, type MobileMenuLinksProps } from './mobile-menu-links';
@@ -14,22 +23,39 @@ import type { MobileMenuSheetProps } from './mobile-menu-sheet';
 export type MobileMenuProps = Omit<MobileMenuLinksProps, 'onNavigate'> &
   Pick<MobileMenuSheetProps, 'themeLabels'>;
 
-/** 시트 코드는 처음 열 때 불러온다. 불러오지 못하면 기본 details 메뉴로 대신한다. */
 export function MobileMenu(props: MobileMenuProps) {
+  const [enhanced, setEnhanced] = useState(false);
+  const restoreFocus = useRef(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    if (enhanced && restoreFocus.current) trigger.current?.focus({ preventScroll: true });
+  }, [enhanced]);
+
   return (
     <Box data-slot="mobile-menu" className="relative lg:hidden">
-      <Box data-slot="mobile-menu-enhanced">
-        <LazyMenu {...props} />
-      </Box>
-      <noscript>
-        <style>{'[data-slot=mobile-menu-enhanced]{display:none}'}</style>
-        <StaticMenu {...props} />
-      </noscript>
+      {enhanced ? (
+        <Box data-slot="mobile-menu-enhanced">
+          <LazyMenu {...props} ref={trigger} />
+        </Box>
+      ) : (
+        <StaticMenu
+          {...props}
+          onReadyForSheet={(focused) => {
+            restoreFocus.current = focused;
+            setEnhanced(true);
+          }}
+        />
+      )}
     </Box>
   );
 }
 
-function LazyMenu({ themeLabels, ...props }: MobileMenuProps) {
+function LazyMenu({
+  themeLabels,
+  ref,
+  ...props
+}: MobileMenuProps & { ref: Ref<HTMLButtonElement> }) {
   const triggerId = useId();
   const [open, setOpen] = useState(false);
   const [SheetMenu, loadFailed] = useSheetMenu(open);
@@ -39,6 +65,7 @@ function LazyMenu({ themeLabels, ...props }: MobileMenuProps) {
   if (SheetMenu === null)
     return (
       <Button
+        ref={ref}
         id={triggerId}
         variant="outline"
         size="icon"
@@ -91,9 +118,41 @@ function useSheetMenu(requested: boolean) {
   return [SheetMenu, failed] as const;
 }
 
-function StaticMenu({ open = false, ...props }: MobileMenuLinksProps & { open?: boolean }) {
+interface StaticMenuProps extends MobileMenuLinksProps {
+  open?: boolean;
+  onReadyForSheet?: (focused: boolean) => void;
+}
+
+function StaticMenu({ open, onReadyForSheet, ...props }: StaticMenuProps) {
+  const menu = useRef<HTMLDetailsElement>(null);
+
+  useLayoutEffect(() => {
+    const details = menu.current;
+    if (!details) return;
+
+    const checkNavigation = () => {
+      const focused = details.matches(':focus-within');
+      const reachedDownload = !focused && window.location.hash === `#${DOWNLOAD_ID}`;
+      if (!details.open || reachedDownload) onReadyForSheet?.(focused);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !details.open) return;
+      details.querySelector('summary')?.focus({ preventScroll: true });
+      details.open = false;
+    };
+
+    checkNavigation();
+    details.addEventListener('toggle', checkNavigation);
+    details.addEventListener('keydown', closeOnEscape);
+    return () => {
+      details.removeEventListener('toggle', checkNavigation);
+      details.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [onReadyForSheet]);
+
+  // 스크립트가 도착하기 전에 사용자가 열면 브라우저가 open 속성을 바꾼다.
   return (
-    <details open={open} data-slot="mobile-menu-static">
+    <details ref={menu} open={open} suppressHydrationWarning data-slot="mobile-menu-static">
       <summary
         aria-label={props.labels.open}
         className={cn(buttonVariants({ variant: 'outline', size: 'icon' }))}
@@ -101,7 +160,12 @@ function StaticMenu({ open = false, ...props }: MobileMenuLinksProps & { open?: 
         <Menu aria-hidden="true" />
       </summary>
       <Box className="sketch-frame absolute top-14 right-0 max-h-[calc(100dvh-5rem)] w-[min(22rem,calc(100vw-1.5rem))] overflow-y-auto bg-popover p-5 shadow-popover">
-        <MobileMenuLinks {...props} />
+        <MobileMenuLinks
+          {...props}
+          onNavigate={() => {
+            if (menu.current) menu.current.open = false;
+          }}
+        />
       </Box>
     </details>
   );

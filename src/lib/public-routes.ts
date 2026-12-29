@@ -1,8 +1,11 @@
-import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import {
+  featureGuidePath,
+  featureGuideSlugs,
+} from '@/features/feature-guides/data/feature-guide-routes';
 import { releaseHighlightPaths } from '@/features/updates/data/release-highlight-paths';
 import type { Locale } from '@/i18n/config';
 
-import { INVITE_LINK_PATTERN, LOCALIZED_INVITE_CODE_PATTERN } from './invite-link';
+import { INVITE_LINK_PATTERN, INVITE_CODE_PATH_PATTERN } from './invite-link';
 
 export const publicPaths = [
   '',
@@ -13,15 +16,15 @@ export const publicPaths = [
   '/privacy',
   '/account-deletion',
   '/invite',
-  ...featureGuides.map((guide) => guide.path),
+  ...featureGuideSlugs.map(featureGuidePath),
   ...releaseHighlightPaths,
 ] as const;
 
 export type PublicPath = (typeof publicPaths)[number];
+export type IndexablePath = Exclude<PublicPath, '/invite'>;
 
-// 초대 링크 /i/{코드}와 그 실제 경로 /{locale}/invite/{코드}는 코드를 버리고 /invite 한 경로로만 집계한다.
 export function getPublicPath(pathname: string): PublicPath | null {
-  if (INVITE_LINK_PATTERN.test(pathname) || LOCALIZED_INVITE_CODE_PATTERN.test(pathname))
+  if (INVITE_LINK_PATTERN.test(pathname) || INVITE_CODE_PATH_PATTERN.test(pathname))
     return '/invite';
   const path = pathname.replace(/^\/(ko|en)(?=\/|$)/, '').replace(/\/$/, '');
   return publicPaths.find((item) => item === path) ?? null;

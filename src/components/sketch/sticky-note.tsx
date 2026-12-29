@@ -1,5 +1,5 @@
-import Image from 'next/image';
-
+import { getArtSource } from '@/components/media/image-source';
+import { ResponsiveImage } from '@/components/media/responsive-image';
 import { HStack, VStack, type VStackProps } from '@/components/ui/layout';
 import { type ProfileCatKey, profileCats } from '@/lib/profile-cats';
 import { cn } from '@/lib/utils';
@@ -31,8 +31,8 @@ export function StickyNote({
     >
       {sender && (
         <HStack align="center" gap={2} className="font-sans text-micro font-bold">
-          <Image
-            src={profileCats[sender.cat]}
+          <ResponsiveImage
+            source={getArtSource(profileCats[sender.cat])}
             alt=""
             width={26}
             height={26}

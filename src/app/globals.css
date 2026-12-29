@@ -283,6 +283,14 @@
   }
 }
 
+/* WebKit에서 같은 앵커를 다시 누르면 초점이 도착하기 전에 머리글을 옮길 때 스크롤이 멈춘다. */
+body:has(#download:target:focus-within)
+  [data-slot='site-header']:has([data-slot='mobile-menu-static'][open]) {
+  @variant max-lg {
+    position: relative;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { appVideos } from '@/components/media/data/app-videos';
 import { weatherSceneVideos } from '@/features/feature-guides/data/guide-videos';
+import { locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 
 const publicDir = path.join(process.cwd(), 'public');
@@ -47,12 +48,18 @@ describe('앱 녹화 영상 카탈로그', () => {
     expect(files.toSorted()).toEqual(used.toSorted());
   });
 
-  it('가이드 영상 순서와 한영 문구 개수가 같다', () => {
-    // Given 두 언어의 가이드 문구
-    for (const locale of ['ko', 'en'] as const) {
-      const { guides } = getMessages(locale).featureGuides;
-      // Then 장면 영상마다 이름과 대체 텍스트가 있다
-      expect(guides.weather.scenes).toHaveLength(weatherSceneVideos.length);
+  it.each(locales)('%s에서 각 날씨 영상 키에 맞는 이름과 대체 텍스트를 제공한다', (locale) => {
+    // Given
+    const { scenes } = getMessages(locale).featureGuides.guides.weather;
+
+    // When
+    const videos = weatherSceneVideos.map(({ video }) => video);
+
+    // Then
+    expect(Object.keys(scenes).toSorted()).toEqual(videos.toSorted());
+    for (const video of videos) {
+      expect(scenes[video].name, video).not.toBe('');
+      expect(scenes[video].alt, video).not.toBe('');
     }
   });
 });

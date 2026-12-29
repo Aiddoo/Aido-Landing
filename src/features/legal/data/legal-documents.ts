@@ -1,7 +1,7 @@
-import type { PublicPath } from '@/lib/public-routes';
+import type { IndexablePath } from '@/lib/public-routes';
 
 type LegalDocument = {
-  path: PublicPath;
+  path: IndexablePath;
   /** src/content/legal/{file}.md와 {file}.en.md */
   file: string;
   /** 문서 끝에서 이어 보여 줄 문서 */

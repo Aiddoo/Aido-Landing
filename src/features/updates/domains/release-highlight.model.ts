@@ -3,6 +3,7 @@ import type { Localized } from '@/i18n/config';
 
 import type { releaseHighlightPaths } from '../data/release-highlight-paths';
 import type { ReleaseScreenKey } from '../data/release-screens';
+import type { ReleaseNote, UpdateNote } from './update.model';
 
 type LocalizedText = Localized<string>;
 
@@ -58,7 +59,7 @@ export type HighlightSection = {
   comparison?: HighlightComparison;
 };
 
-export type ReleaseHighlightContent = {
+export type ReleaseHighlight = {
   version: string;
   slug: string;
   path: (typeof releaseHighlightPaths)[number];
@@ -78,19 +79,37 @@ export type ReleaseHighlightContent = {
 
 const PREVIEW_SCREENS = 2;
 
-export const ReleaseHighlightPolicy = { previewScreens, neighbors };
+export function findBySlug(highlights: readonly ReleaseHighlight[], slug: string) {
+  return highlights.find((item) => item.slug === slug);
+}
 
-/** 최신순으로 정리한 소개 글 사이를 이동한다. 소개 글이 없는 패치 버전은 건너뛴다. */
-function neighbors(highlights: readonly ReleaseHighlightContent[], version: string) {
-  const index = highlights.findIndex((highlight) => highlight.version === version);
-  if (index < 0) {
-    return { older: undefined, newer: undefined };
-  }
+export function findByVersion(highlights: readonly ReleaseHighlight[], version: string) {
+  return highlights.find((item) => item.version === version);
+}
 
+export function forUpdate(update: UpdateNote, highlights: readonly ReleaseHighlight[]) {
+  return update.kind === 'app' ? findByVersion(highlights, update.version) : undefined;
+}
+
+export function releaseForHighlight(highlight: ReleaseHighlight, releases: readonly ReleaseNote[]) {
+  return releases.find((release) => release.version === highlight.version);
+}
+
+export function neighbors(highlight: ReleaseHighlight, highlights: readonly ReleaseHighlight[]) {
+  const index = highlights.findIndex((item) => item.version === highlight.version);
+  if (index < 0) return { older: undefined, newer: undefined };
   return { older: highlights[index + 1], newer: highlights[index - 1] };
 }
 
-/** 패치노트 목록에 미리 보여 줄 화면. 앞선 소식부터 첫 화면을 하나씩 고른다. */
-function previewScreens(sections: readonly HighlightSection[]) {
-  return sections.flatMap((section) => section.screens.slice(0, 1)).slice(0, PREVIEW_SCREENS);
+export function previewScreens(highlight: ReleaseHighlight) {
+  return highlight.sections.flatMap(({ screens }) => screens.slice(0, 1)).slice(0, PREVIEW_SCREENS);
 }
+
+export const ReleaseHighlightPolicy = {
+  findBySlug,
+  findByVersion,
+  forUpdate,
+  release: releaseForHighlight,
+  neighbors,
+  previewScreens,
+};

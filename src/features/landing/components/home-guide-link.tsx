@@ -2,8 +2,8 @@ import { TextLink, type TextLinkProps } from '@/components/navigation/text-link'
 import { AnalyticsPolicy } from '@/features/analytics/domains/analytics.model';
 import {
   type FeatureGuideSlug,
-  getFeatureGuide,
-} from '@/features/feature-guides/data/feature-guides';
+  featureGuidePath,
+} from '@/features/feature-guides/data/feature-guide-routes';
 
 export type HomeGuideLinkProps = Omit<TextLinkProps, 'path'> & {
   slug: FeatureGuideSlug;
@@ -13,7 +13,7 @@ export type HomeGuideLinkProps = Omit<TextLinkProps, 'path'> & {
 export function HomeGuideLink({ slug, ...props }: HomeGuideLinkProps) {
   return (
     <TextLink
-      path={getFeatureGuide(slug).path}
+      path={featureGuidePath(slug)}
       {...AnalyticsPolicy.toAttributes({
         name: 'select_content',
         content_type: 'feature_guide',

@@ -1,4 +1,3 @@
-import { zip } from 'es-toolkit';
 import { match } from 'ts-pattern';
 
 import { MarketingLayout } from '@/components/layout/marketing-layout';
@@ -26,7 +25,12 @@ import { GuideScreen } from '../components/guide-screen';
 import { PremiumComparisonSection } from '../components/premium-comparison-section';
 import { WeatherSections } from '../components/weather-sections';
 import { WideScreensSection } from '../components/wide-screens-section';
-import { type FeatureGuide, getRelatedGuides } from '../data/feature-guides';
+import { featureGuides } from '../data/feature-guides';
+import {
+  type FeatureGuide,
+  FeatureGuidePolicy,
+  type GuideScreens,
+} from '../domains/feature-guide.model';
 
 export interface FeatureGuidePageProps {
   locale: Locale;
@@ -36,6 +40,7 @@ export interface FeatureGuidePageProps {
 export function FeatureGuidePage({ locale, guide }: FeatureGuidePageProps) {
   const labels = getMessages(locale).featureGuides;
   const content = labels.guides[guide.slug];
+  const { hero, examples, wide } = FeatureGuidePolicy.screens(guide, content);
   return (
     <MarketingLayout locale={locale} path={guide.path}>
       <WebPageData
@@ -53,18 +58,18 @@ export function FeatureGuidePage({ locale, guide }: FeatureGuidePageProps) {
         title={content.title}
         description={content.summary}
         sceneTone={groupTones[guide.group]}
-        scene={<GuideScene locale={locale} guide={guide} />}
+        scene={<GuideScene locale={locale} guide={guide} hero={hero} />}
       >
         <UpdatedAt locale={locale} label={labels.updatedLabel} date={guide.updatedAt} />
       </PageHero>
       <StepsSection locale={locale} guide={guide} />
-      <ExampleSection locale={locale} guide={guide} />
+      <ExampleSection locale={locale} guide={guide} examples={examples} />
       {match(guide.slug)
         .with('friend-invite', () => <FriendInviteRewardsSection locale={locale} />)
         .with('weather', () => <WeatherSections locale={locale} />)
         .with('premium', () => <PremiumComparisonSection locale={locale} />)
         .otherwise(() => null)}
-      <WideScreensSection locale={locale} guide={guide} />
+      {wide.length > 0 && <WideScreensSection locale={locale} screens={wide} />}
       {'plans' in content && <PlansSection locale={locale} plans={content.plans} />}
       <DetailsSection locale={locale} guide={guide} />
       <FaqSection locale={locale} title={labels.faqTitle} items={content.faq} />
@@ -100,11 +105,13 @@ function StepsSection({ locale, guide }: FeatureGuidePageProps) {
 const SCREEN_TILTS = ['-rotate-2', 'rotate-2', '-rotate-1'];
 
 /** 예시를 적은 쪽지와 머리에 쓰지 않은 나머지 화면 */
-function ExampleSection({ locale, guide }: FeatureGuidePageProps) {
+function ExampleSection({
+  locale,
+  guide,
+  examples,
+}: FeatureGuidePageProps & Pick<GuideScreens, 'examples'>) {
   const labels = getMessages(locale).featureGuides;
-  const { example, screens } = labels.guides[guide.slug];
-  const [, ...remainingScreens] = guide.screens;
-  const [, ...remainingTexts] = screens;
+  const { example } = labels.guides[guide.slug];
   return (
     <ReadableContent gutter="card">
       <SketchCard
@@ -121,20 +128,20 @@ function ExampleSection({ locale, guide }: FeatureGuidePageProps) {
           <PawCheckList items={example.items} />
           <p className="text-caption text-muted-foreground">{example.note}</p>
         </SketchCard>
-        {remainingScreens.length > 0 && (
+        {examples.length > 0 && (
           <HStack
             render={<ul aria-label={labels.screenNote} />}
             justify="center"
             className="flex-[1.2_1_18rem] gap-3 sm:gap-7"
           >
-            {zip(remainingScreens, remainingTexts).map(([screen, text], index) => (
+            {examples.map(({ screen, alt, caption }, index) => (
               <li key={screen} className="max-w-56 min-w-0 flex-1">
-                <ScreenFigure caption={text.caption}>
+                <ScreenFigure caption={caption}>
                   <GuideScreen
                     locale={locale}
                     screen={screen}
-                    alt={text.alt}
-                    sizes={remainingScreens.length > 1 ? '(min-width: 640px) 224px, 27vw' : '224px'}
+                    alt={alt}
+                    sizes={examples.length > 1 ? '(min-width: 640px) 224px, 27vw' : '224px'}
                     className={SCREEN_TILTS[index % SCREEN_TILTS.length]}
                   />
                 </ScreenFigure>
@@ -201,7 +208,7 @@ function RelatedGuidesSection({ locale, guide }: FeatureGuidePageProps) {
       }
     >
       <Grid render={<ul />} className="gap-x-6 sm:grid-cols-3">
-        {getRelatedGuides(guide.slug).map((related) => (
+        {FeatureGuidePolicy.related(guide, featureGuides).map((related) => (
           <li key={related.slug}>
             <GuideSummaryLink locale={locale} guide={related} placement="related_guides" />
           </li>

@@ -4,8 +4,11 @@ import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
 
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import { homeUpdatedAt } from '@/features/landing/data/home';
+import { latestRelease, patchNotesUpdatedAt } from '@/features/updates/data/patch-notes';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { defaultLocale, locales } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
 import {
   ANDROID_APP_ID,
@@ -67,23 +70,78 @@ describe('검색 엔진과 AI가 읽는 파일', () => {
       }
   });
 
+  it('llms.txt의 링크 목록은 한영 색인 주소와 공식 스토어를 한 번씩만 포함한다', async () => {
+    // Given
+    const llms = await readBuild('server/app/llms.txt.body');
+    const expectedLinks = locales.flatMap((locale) => [
+      ...indexedPaths.map((path) => SITE_URL + localizedPath(locale, path)),
+      ...Object.values(getStoreLinks(locale)),
+    ]);
+
+    // When
+    const links = Array.from(llms.matchAll(/\]\((https?:\/\/[^)]+)\)/g), ([, url]) => url);
+
+    // Then
+    expect(llms).toMatch(/^# .+\n\n> /);
+    expect(llms).not.toMatch(/\/invite\b|\/i\/|pcampaignid=|utm_/i);
+    expect(links.toSorted()).toEqual(expectedLinks.toSorted());
+    expect(llms).toContain(`${latestRelease.version} (${latestRelease.date})`);
+  });
+
   it.each(locales)(
-    'llms.txt는 %s 공개 페이지로, 피드는 각 기능 가이드로 이어진다',
+    'llms.txt의 %s AI 동의 안내와 요금제 한도는 공개 문구와 일치한다',
     async (locale) => {
-      const [llms, feed] = await Promise.all([
-        readBuild('server/app/llms.txt.body'),
-        readBuild(`server/app/${locale}/feed.xml.body`),
-      ]);
-      const { appStore, googlePlay } = getStoreLinks(locale);
-      expect(llms).toContain(`(${appStore})`);
-      expect(llms).toContain(`(${googlePlay})`);
+      // Given
+      const { faq, featureGuides } = getMessages(locale);
+      const consent = faq.items.find(({ answer }) => answer.includes('OpenAI'));
+      const { rows } = featureGuides.guides.premium.comparison;
+
+      // When
+      const llms = await readBuild('server/app/llms.txt.body');
+
+      // Then
+      expect(consent).toBeDefined();
+      expect(llms).toContain(consent?.answer.replaceAll('\u00a0', ' '));
+      for (const { feature, free, premium } of rows) {
+        expect(llms).toContain(`${feature} ${free}`.replaceAll('\u00a0', ' '));
+        expect(llms).toContain(`${feature} ${premium}`.replaceAll('\u00a0', ' '));
+      }
+    },
+  );
+
+  it.each(locales)(
+    '%s RSS는 모든 가이드와 버전 소개를 중복 없이 최신 순으로 싣는다',
+    async (locale) => {
+      // Given
+      const feed = await readBuild(`server/app/${locale}/feed.xml.body`);
+      const pages = [...featureGuides, ...releaseHighlights];
+      const latestDate = [
+        homeUpdatedAt,
+        patchNotesUpdatedAt,
+        ...pages.map(({ updatedAt }) => updatedAt),
+      ]
+        .toSorted()
+        .at(-1);
+
+      // When
+      const items = feed.match(/<item>[\s\S]*?<\/item>/g) ?? [];
+      const links = items.map((item) => item.match(/<link>([^<]+)<\/link>/)?.[1]);
+      const dates = items.map((item) =>
+        Date.parse(item.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1] ?? ''),
+      );
+
+      // Then
       expect(feed).toMatch(/^<\?xml[^>]*\?>\s*<rss version="2\.0"/);
-      for (const path of indexedPaths) {
-        expect(llms).toContain(`(${SITE_URL}${localizedPath(locale, path)})`);
-      }
-      for (const { path } of [...featureGuides, ...releaseHighlights]) {
-        expect(feed).toContain(`<link>${SITE_URL}${localizedPath(locale, path)}</link>`);
-      }
+      expect(feed).toContain(
+        `<lastBuildDate>${new Date(`${latestDate}T00:00:00+09:00`).toUTCString()}</lastBuildDate>`,
+      );
+      expect(feed).not.toMatch(/\/invite\b|\/i\//);
+      expect(dates.every(Number.isFinite)).toBe(true);
+      expect(dates).toEqual(dates.toSorted((a, b) => b - a));
+      expect(new Set(links).size).toBe(items.length);
+      for (const { path } of pages) expect(links).toContain(SITE_URL + localizedPath(locale, path));
+      for (const [index, item] of items.entries())
+        expect(item).toContain(`<guid isPermaLink="true">${links[index]}</guid>`);
     },
   );
 

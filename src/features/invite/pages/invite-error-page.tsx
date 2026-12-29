@@ -8,16 +8,16 @@ import { InviteStoreLinks } from '../components/invite-store-links';
 
 /** 초대 화면을 그리다 예상 밖 오류가 났을 때. 확인하지 못한 코드는 스토어 링크에 싣지 않는다. */
 export function InviteErrorPage({ onRetry }: { onRetry: () => void }) {
-  const { locale, invite, storeButtons, accessibility } = useInviteErrorContent();
+  const { header, receiptLabel, storeButtons, message, retryLabel } = useInviteErrorContent();
   return (
     <InviteLayout
-      locale={locale}
-      brandLabel={invite.brandLabel}
-      skipLabel={accessibility.skip}
-      greeting={<InviteGreeting.Error labels={invite} failure="renderError" onRetry={onRetry} />}
+      {...header}
+      greeting={
+        <InviteGreeting.Error message={message} retry={{ label: retryLabel, onClick: onRetry }} />
+      }
     >
-      <InviteReceipt label={invite.receiptLabel}>
-        <InviteStoreLinks locale={locale} content={storeButtons} code={null} />
+      <InviteReceipt label={receiptLabel}>
+        <InviteStoreLinks locale={header.locale} content={storeButtons} code={null} />
       </InviteReceipt>
     </InviteLayout>
   );

@@ -45,8 +45,25 @@ describe('친구 초대', () => {
     expect(missingTexts(page, [getMessages(locale).invite.errors.invalidCode.title])).toEqual([]);
     expect(page.meta('robots')).toMatch(/noindex/);
     expect(page.link('[rel="canonical"]')).toBe('');
+    expect(page.link('[hreflang]')).toBe('');
+    expect(page.link('[rel="describedby"]')).toBe('');
+    expect(page.link('[type="application/rss+xml"]')).toBe('');
     for (const name of ['og:image', 'twitter:image'])
       expect(page.meta(name)).toBe(`${SITE_URL}/images/${shareImageFiles[locale]}`);
+  });
+
+  it.each(locales)('%s 초대 카드의 대체 문구는 공개된 그림의 문구와 같다', async (locale) => {
+    // Given
+    const { shareImage } = getMessages(locale).invite;
+    const page = await readPage(locale, '/invite');
+
+    // When
+    const alt = page.meta('og:image:alt');
+
+    // Then
+    expect(alt).toContain(shareImage.title.replaceAll('\n', ' '));
+    expect(alt).toContain(shareImage.description);
+    expect(page.meta('twitter:image:alt')).toBe(alt);
   });
 
   it.each(locales)('%s 카카오톡 초대 이미지는 앱이 알리는 크기의 PNG다', async (locale) => {
@@ -54,23 +71,19 @@ describe('친구 초대', () => {
     expect(image).toMatchObject({ format: 'png', ...shareImageSize });
   });
 
-  it('TanStack Query는 초대 화면에서만 내려받는다', async () => {
+  it('초대 조회 주소가 브라우저 JavaScript에 포함되지 않는다', async () => {
     // Given
-    const chunks: string[] = [];
-    for await (const file of glob('.next/static/chunks/**/*.js'))
-      if ((await readBuild(file.replace('.next/', ''))).includes('No QueryClient set'))
-        chunks.push(file.replace('.next', '/_next'));
+    const chunks = await Array.fromAsync(glob('.next/static/chunks/**/*.js'));
 
     // When
     const leaks: string[] = [];
-    for await (const file of glob('.next/server/app/{ko,en}{,/**/*}.html')) {
-      const html = await readBuild(file.replace('.next/', ''));
-      if (!file.endsWith('/invite.html') && chunks.some((chunk) => html.includes(chunk)))
-        leaks.push(file);
+    for (const file of chunks) {
+      const script = await readBuild(file.replace('.next/', ''));
+      if (script.includes('/v1/invites/')) leaks.push(file);
     }
 
     // Then
-    expect(chunks).not.toHaveLength(0);
+    expect(chunks.length).toBeGreaterThan(0);
     expect(leaks).toEqual([]);
   });
 });

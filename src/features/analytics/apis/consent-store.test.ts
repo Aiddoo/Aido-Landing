@@ -9,11 +9,18 @@ function createPlatform(overrides: Partial<ConsentPlatform> = {}): ConsentPlatfo
     write: (next) => {
       value = next;
     },
+    remove: () => {
+      value = null;
+    },
     now: () => 1_000,
     privacyOptOut: () => false,
     subscribe: () => () => {},
     ...overrides,
   };
+}
+
+function blockStorage() {
+  throw new Error('blocked');
 }
 
 describe('createConsentStore', () => {
@@ -49,24 +56,57 @@ describe('createConsentStore', () => {
     expect(unsubscribe).toHaveBeenCalledTimes(1);
   });
 
-  it('저장이 막히면 이전 동의를 쓰지 않고 구독자에게 알린다', () => {
+  it('거부를 저장하지 못하면 새 저장소에서도 이전 동의를 되살리지 않는다', () => {
     // Given
     const platform = createPlatform();
     const store = createConsentStore(platform);
     const callback = vi.fn();
     store.subscribe(callback);
     store.choose('accepted');
+    expect(createConsentStore(platform).getSnapshot()).toBe('accepted');
 
     // When
-    platform.write = () => {
-      throw new Error('blocked');
-    };
+    platform.write = blockStorage;
     const isSaved = store.choose('rejected');
 
     // Then
     expect(isSaved).toBe(false);
     expect(store.getSnapshot()).toBe('pending');
+    expect(createConsentStore(platform).getSnapshot()).toBe('pending');
     expect(callback).toHaveBeenCalledTimes(2);
+  });
+
+  it('거부 저장과 이전 동의 삭제가 모두 막혀도 현재 저장소는 pending을 유지한다', () => {
+    // Given
+    const platform = createPlatform();
+    createConsentStore(platform).choose('accepted');
+    const store = createConsentStore(platform);
+    const callback = vi.fn();
+    store.subscribe(callback);
+    platform.write = blockStorage;
+    platform.remove = blockStorage;
+
+    // When
+    const isSaved = store.choose('rejected');
+
+    // Then
+    expect(isSaved).toBe(false);
+    expect(store.getSnapshot()).toBe('pending');
+    expect(callback).toHaveBeenCalledTimes(1);
+  });
+
+  it('허용을 저장하지 못해도 이전 거부는 지우지 않는다', () => {
+    // Given
+    const platform = createPlatform();
+    createConsentStore(platform).choose('rejected');
+    platform.write = blockStorage;
+
+    // When
+    const isSaved = createConsentStore(platform).choose('accepted');
+
+    // Then
+    expect(isSaved).toBe(false);
+    expect(createConsentStore(platform).getSnapshot()).toBe('rejected');
   });
 
   it('DNT·GPC를 켠 방문자는 저장된 동의가 있어도 거부로 본다', () => {

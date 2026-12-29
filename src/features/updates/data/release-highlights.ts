@@ -1,4 +1,4 @@
-import type { ReleaseHighlightContent } from '../domains/release-highlight.model.ts';
+import type { ReleaseHighlight } from '../domains/release-highlight.model.ts';
 import { V2_RELEASED_ON } from './patch-notes.ts';
 
 /**
@@ -1602,14 +1602,4 @@ export const releaseHighlights = [
       },
     },
   },
-] as const satisfies readonly ReleaseHighlightContent[];
-
-export type ReleaseHighlight = (typeof releaseHighlights)[number];
-
-export function getReleaseHighlight(slug: string) {
-  return releaseHighlights.find((highlight) => highlight.slug === slug);
-}
-
-export function getReleaseHighlightByVersion(version: string) {
-  return releaseHighlights.find((highlight) => highlight.version === version);
-}
+] as const satisfies readonly ReleaseHighlight[];

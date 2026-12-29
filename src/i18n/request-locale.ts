@@ -1,36 +1,38 @@
-import { defaultLocale, isLocale, type Locale } from './config';
+import { defaultLocale, isLocale, type Locale, locales } from './config';
 
-function normalizeTag(tag: string): string {
-  return tag.toLowerCase().split('-')[0]?.trim() ?? '';
+type LanguagePreference = { language: Locale | '*'; quality: number };
+
+function parseLanguageRange(range: string): LanguagePreference[] {
+  const [tag = '', weight = 'q=1', ...extra] = range
+    .trim()
+    .toLowerCase()
+    .split(/\s*;\s*/);
+  if (extra.length || !/^q=(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.test(weight)) return [];
+  const language = tag.split('-')[0] ?? '';
+  const quality = Number(weight.slice(2));
+  if (tag === '*') return [{ language: '*', quality }];
+  return isLocale(language) ? [{ language, quality }] : [];
 }
 
-function localeFromAcceptLanguage(acceptLanguage: string | null | undefined): Locale | null {
-  if (!acceptLanguage) {
-    return null;
+function localeFromAcceptLanguage(header: string): Locale | undefined {
+  const preferences = header.split(',').flatMap(parseLanguageRange);
+  const wildcard = locales.find(
+    (locale) => !preferences.some(({ language }) => language === locale),
+  );
+
+  for (const { language, quality } of preferences.toSorted((a, b) => b.quality - a.quality)) {
+    if (quality === 0) break;
+    if (language !== '*') return language;
+    if (wildcard) return wildcard;
   }
-
-  const parts = acceptLanguage.split(',').map((item) => item.trim());
-
-  for (const part of parts) {
-    const [languageTag] = part.split(';');
-    const normalized = normalizeTag(languageTag ?? '');
-
-    if (isLocale(normalized)) {
-      return normalized;
-    }
-  }
-
-  return null;
+  return undefined;
 }
 
 export function getPreferredLocale(input: {
-  cookieLocale?: string | null | undefined;
-  acceptLanguage?: string | null | undefined;
+  cookieLocale: string | undefined;
+  acceptLanguage: string | null;
 }): Locale {
   const cookieLocale = input.cookieLocale?.toLowerCase() ?? '';
-  if (isLocale(cookieLocale)) {
-    return cookieLocale;
-  }
-
-  return localeFromAcceptLanguage(input.acceptLanguage) ?? defaultLocale;
+  if (isLocale(cookieLocale)) return cookieLocale;
+  return localeFromAcceptLanguage(input.acceptLanguage ?? '') ?? defaultLocale;
 }

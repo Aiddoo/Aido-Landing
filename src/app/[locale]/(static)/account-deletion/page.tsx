@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { LegalPage } from '@/features/legal/pages/legal-page';
 import { getMessages } from '@/i18n/messages';
 import { resolveLocale } from '@/i18n/resolve-locale';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata } from '@/lib/page-metadata';
 
 type Props = PageProps<'/[locale]/account-deletion'>;
 

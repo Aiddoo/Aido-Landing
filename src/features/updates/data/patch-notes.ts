@@ -1,3 +1,4 @@
+import { latestContentDate } from '../../../lib/content-date.ts';
 import {
   type ReleaseNote,
   type ReviewSubmission,
@@ -3381,9 +3382,11 @@ export const serviceUpdates: ServiceUpdate[] = [
   },
 ];
 
+export const [latestRelease] = releaseNotes;
+
 export const updateNotes: UpdateNote[] = UpdatePolicy.toTimeline(releaseNotes, serviceUpdates);
 
-export const patchNotesUpdatedAt = UpdatePolicy.lastChangedOn([
+export const patchNotesUpdatedAt = latestContentDate([
   PATCH_NOTES_EDITED_AT,
   ...reviewSubmissions.map(({ submittedOn }) => submittedOn),
   ...updateNotes.map(({ date }) => date),

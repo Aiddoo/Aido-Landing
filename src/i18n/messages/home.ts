@@ -3,7 +3,7 @@ import type { ProfileCatKey } from '@/lib/profile-cats';
 import type { Localized } from '../config';
 
 /** 하루의 한 장면. time은 시각, moment는 그때의 상황이다. */
-type DayScene = {
+export type DaySceneContent = {
   time: string;
   moment: string;
   title: string;
@@ -60,13 +60,13 @@ export type HomeMessages = {
       titleLineTwo: string;
       /** 제목에서 색연필로 동그라미 칠 낱말. 제목 안에 그대로 있어야 한다. */
       circledWord: string;
-      morning: DayScene & {
+      morning: DaySceneContent & {
         note: string;
         widgetsLink: string;
         remindersLink: string;
         weatherLink: string;
       };
-      noon: DayScene & {
+      noon: DaySceneContent & {
         /** 말한 내용을 나눈 화면. screenAlt는 말하는 중인 화면이다. */
         splitAlt: string;
         exampleTitle: string;
@@ -76,9 +76,13 @@ export type HomeMessages = {
         repeatLink: string;
         recordingLink: string;
       };
-      afternoon: DayScene & { nudge: NudgeDemoContent; nudgeLink: string; shareLink: string };
-      evening: DayScene & { commentsLink: string };
-      night: DayScene & { premiumNote: string; reportLink: string };
+      afternoon: DaySceneContent & {
+        nudge: NudgeDemoContent;
+        nudgeLink: string;
+        shareLink: string;
+      };
+      evening: DaySceneContent & { commentsLink: string };
+      night: DaySceneContent & { premiumNote: string; reportLink: string };
     };
     calendar: {
       title: string;
@@ -124,6 +128,11 @@ export type HomeMessages = {
     title: string;
     items: { question: string; answer: string }[];
   };
+};
+
+export const aiDataUse: Localized<string> = {
+  ko: 'AI 기능에 동의했을 때만 입력하거나 말한 글을 Anthropic·Google·OpenAI로 보내 처리해요. 음성을 글자로 바꿀 때는 Apple이나 Google의 음성 인식을 쓸 수 있어요. 녹음 파일은 아이두 서버로 보내지 않아요. 동의는 앱에서 언제든 철회할 수\u00a0있어요.',
+  en: 'Only if you agree to AI features, the text you type or say is sent to Anthropic, Google and OpenAI for processing. Apple or Google speech recognition may turn your voice into text. Recordings are never sent to Aido’s servers, and you can withdraw consent in the app\u00a0anytime.',
 };
 
 export const homeMessages: Localized<HomeMessages> = {
@@ -289,7 +298,7 @@ export const homeMessages: Localized<HomeMessages> = {
         conditionNote:
           '친구가 가입하고 14일 안에 끝낸 날만 세고, 하루에 여러 개를 끝내도 1일이에요. 보상은 30일마다 최대 30일, 모두 합쳐 90일까지예요.',
         boardTitle: '발자국 판',
-        boardSummary: '12칸 중 5칸에 발자국이 찍혔어요',
+        boardSummary: '{capacity}칸 중 {stamped}칸에 발자국이 찍혔어요',
         boardHint: '12칸을 다 채우면 새 판이 열려요',
         guideLink: '친구 초대 자세히 보기',
       },
@@ -382,8 +391,7 @@ export const homeMessages: Localized<HomeMessages> = {
         },
         {
           question: '내가 말한 내용은 어디로 보내져요?',
-          answer:
-            'AI 기능에 동의했을 때만 입력하거나 말한 글을 Anthropic·Google·OpenAI로 보내 처리해요. 음성을 글자로 바꿀 때는 Apple이나 Google의 음성 인식을 쓸 수 있어요. 녹음 파일은 아이두 서버로 보내지 않아요. 동의는 앱에서 언제든 철회할 수\u00a0있어요.',
+          answer: aiDataUse.ko,
         },
         {
           question: '친구를 초대하면 뭘 받아요?',
@@ -565,7 +573,7 @@ export const homeMessages: Localized<HomeMessages> = {
         conditionNote:
           'Only days within 14\u00a0days of joining count, and several to-dos on the same day are 1\u00a0day. You can earn up to 30\u00a0days of Premium every 30\u00a0days, and 90\u00a0days in\u00a0total.',
         boardTitle: 'Paw print board',
-        boardSummary: '5 of 12 paw prints added',
+        boardSummary: '{stamped} of {capacity} paw prints added',
         boardHint: 'Fill all 12 and a new board opens',
         guideLink: 'How friend invites work',
       },
@@ -658,8 +666,7 @@ export const homeMessages: Localized<HomeMessages> = {
         },
         {
           question: 'Where does what I say get sent?',
-          answer:
-            'Only if you agree to AI features, the text you type or say is sent to Anthropic, Google and OpenAI for processing. Apple or Google speech recognition may turn your voice into text. Recordings are never sent to Aido’s servers, and you can withdraw consent in the app\u00a0anytime.',
+          answer: aiDataUse.en,
         },
         {
           question: 'What do I get for inviting friends?',

@@ -3,6 +3,8 @@
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 
+import { decodeUrlComponent } from '@/lib/decode-url-component';
+
 const MAX_WAIT_FRAMES = 90;
 const RESTORE_INSTANT_MS = 1500;
 
@@ -16,7 +18,9 @@ function findFocusTarget(target: Element) {
 
 function focusHashTarget(hash: string) {
   if (hash.length < 2) return;
-  const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+  const targetId = decodeUrlComponent(hash.slice(1));
+  if (targetId === null) return;
+  const target = document.getElementById(targetId);
   if (target == null) return;
   const focusable = findFocusTarget(target);
   if (focusable.getAttribute('tabindex') == null) {

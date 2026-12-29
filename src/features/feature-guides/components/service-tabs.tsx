@@ -1,5 +1,3 @@
-import { zip } from 'es-toolkit';
-
 import { PawCheckList } from '@/components/marketing/paw-check-list';
 import { getAppScreenshot } from '@/components/media/data/app-screenshots';
 import { DeviceScreen } from '@/components/media/device-screen';
@@ -42,27 +40,26 @@ export function ServiceTabs({ locale }: { locale: Locale }) {
                 <PawCheckList items={text.details} />
               </VStack>
               <HStack justify="center" className="flex-[1.2_1_20rem] gap-3 sm:gap-7">
-                {zip([...feature.screenshots], text.captions).map(
-                  ([screenshot, caption], index) => {
-                    const { platform, ...screen } = getAppScreenshot(locale, screenshot);
-                    const platformLabel =
-                      platform === 'ios' ? services.iosLabel : services.androidLabel;
-                    return (
-                      <ScreenFigure
-                        key={screenshot}
-                        caption={caption}
-                        className="max-w-55 min-w-0 flex-1"
-                      >
-                        <DeviceScreen
-                          {...screen}
-                          alt={`${platformLabel} · ${caption}`}
-                          sizes="(min-width: 640px) 220px, 45vw"
-                          className={SCREEN_TILTS[index]}
-                        />
-                      </ScreenFigure>
-                    );
-                  },
-                )}
+                {feature.screenshots.map((screenshot, index) => {
+                  const { platform, ...screen } = getAppScreenshot(locale, screenshot);
+                  const caption = services.captions[screenshot];
+                  const platformLabel =
+                    platform === 'ios' ? services.iosLabel : services.androidLabel;
+                  return (
+                    <ScreenFigure
+                      key={screenshot}
+                      caption={caption}
+                      className="max-w-55 min-w-0 flex-1"
+                    >
+                      <DeviceScreen
+                        {...screen}
+                        alt={`${platformLabel} · ${caption}`}
+                        sizes="(min-width: 640px) 220px, 45vw"
+                        className={SCREEN_TILTS[index]}
+                      />
+                    </ScreenFigure>
+                  );
+                })}
               </HStack>
             </SketchCard>
           </TabsContent>
