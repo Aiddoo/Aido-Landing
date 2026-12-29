@@ -45,6 +45,9 @@ describe('친구 초대', () => {
     expect(missingTexts(page, [getMessages(locale).invite.errors.invalidCode.title])).toEqual([]);
     expect(page.meta('robots')).toMatch(/noindex/);
     expect(page.link('[rel="canonical"]')).toBe('');
+    expect(page.link('[hreflang]')).toBe('');
+    expect(page.link('[rel="describedby"]')).toBe('');
+    expect(page.link('[type="application/rss+xml"]')).toBe('');
     for (const name of ['og:image', 'twitter:image'])
       expect(page.meta(name)).toBe(`${SITE_URL}/images/${shareImageFiles[locale]}`);
   });

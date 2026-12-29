@@ -77,12 +77,10 @@ export function createConsentStore(platform: ConsentPlatform) {
     };
   }
 
-  function removePreviousConsent() {
+  function tryRemovePreviousConsent() {
     try {
       platform.remove();
-    } catch {
-      // 삭제도 막힌 경우 현재 탭에서는 hasStorageFailed가 이전 동의를 차단한다.
-    }
+    } catch {}
   }
 
   /** 저장했으면 true. 저장소가 막히면 이전 동의도 쓰지 않는다. */
@@ -93,7 +91,7 @@ export function createConsentStore(platform: ConsentPlatform) {
       hasStorageFailed = false;
     } catch {
       hasStorageFailed = true;
-      if (choice === 'rejected') removePreviousConsent();
+      if (choice === 'rejected') tryRemovePreviousConsent();
     }
     notify();
     return !hasStorageFailed;

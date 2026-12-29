@@ -177,10 +177,18 @@ describe.each(pages)('$route', ({ locale, path, route, page }) => {
   });
 
   it('정적 HTML에서 검색 도구용 안내와 언어별 RSS를 찾을 수 있다', () => {
-    expect(page.link('[rel="describedby"]')).toBe('/llms.txt');
-    expect(page.link('[rel="alternate"][type="application/rss+xml"]')).toBe(
+    // Given
+    const head = page.document.head;
+
+    // When
+    const indexes = head.querySelectorAll('link[rel="describedby"]');
+    const feeds = head.querySelectorAll('link[rel="alternate"][type="application/rss+xml"]');
+
+    // Then
+    expect([...indexes].map((link) => link.getAttribute('href'))).toEqual(['/llms.txt']);
+    expect([...feeds].map((link) => link.getAttribute('href'))).toEqual([
       `${SITE_URL}/${locale}/feed.xml`,
-    );
+    ]);
   });
 
   it('모든 다운로드 버튼이 본문 언어로 아이두 스토어를 연다', () => {

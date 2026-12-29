@@ -16,7 +16,6 @@ export interface WebPageDataProps {
   datePublished?: string;
 }
 
-/** 색인할 페이지의 설명과 수정일을 검색 엔진에 알린다. */
 export function WebPageData({
   locale,
   path,

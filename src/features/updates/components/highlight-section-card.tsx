@@ -99,10 +99,8 @@ export function HighlightSectionCard({
   );
 }
 
-/** 화면이 이만큼이면 나란한 예시가 아니라 이어지는 순서로 보여 준다. */
 const FLOW_MIN_SCREENS = 3;
 
-/** 폰보다 넓어 카드 한 줄을 다 쓰는 화면 */
 function isWideScreen(key: ReleaseScreenKey) {
   const device = releaseScreenFiles[key];
   return device === 'duo-open' || device === 'ipad';

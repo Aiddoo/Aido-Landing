@@ -15,7 +15,6 @@ import { APP_STORE_ID, SEARCH_ROBOTS, SITE_NAME, SITE_URL } from '@/lib/seo';
 import '../globals.css';
 
 export const viewport = {
-  // 머리글 배경(--card)과 같은 색
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: '#ffffff' },
     { media: '(prefers-color-scheme: dark)', color: '#282138' },

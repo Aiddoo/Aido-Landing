@@ -39,7 +39,6 @@ export function getLlmsText() {
   return `${body.replaceAll('\u00a0', ' ')}\n`;
 }
 
-/** 한도는 무료와 프리미엄 가이드의 비교 표에서 가져와 숫자를 한 곳에서만 고친다. */
 function formatFacts(locale: Locale) {
   const { featureGuides: guideLabels, footer, home } = getMessages(locale);
   const fact = discoveryMessages[locale];

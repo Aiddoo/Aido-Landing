@@ -33,7 +33,6 @@ export interface ReleaseHighlightsPageProps extends HighlightProps {
   release: ReleaseNote;
 }
 
-/** 큰 앱 업데이트를 실제 화면과 함께 소개한다. 전체 변경 목록은 패치노트가 맡는다. */
 export function ReleaseHighlightsPage({ locale, highlight, release }: ReleaseHighlightsPageProps) {
   const { releaseHighlights: labels, patchNotes } = getMessages(locale);
   const { older, newer } = ReleaseHighlightPolicy.neighbors(highlight, releaseHighlights);

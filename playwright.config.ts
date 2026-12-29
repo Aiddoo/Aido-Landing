@@ -8,7 +8,6 @@ export default defineConfig({
   fullyParallel: Boolean(process.env.CI),
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  // 로컬에서는 모든 시나리오가 Chromium 한 인스턴스를 재사용한다.
   workers: process.env.CI ? 2 : 1,
   reporter: 'list',
   use: {
