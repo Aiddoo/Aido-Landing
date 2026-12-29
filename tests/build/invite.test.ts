@@ -52,6 +52,20 @@ describe('친구 초대', () => {
       expect(page.meta(name)).toBe(`${SITE_URL}/images/${shareImageFiles[locale]}`);
   });
 
+  it.each(locales)('%s 초대 카드의 대체 문구는 공개된 그림의 문구와 같다', async (locale) => {
+    // Given
+    const { shareImage } = getMessages(locale).invite;
+    const page = await readPage(locale, '/invite');
+
+    // When
+    const alt = page.meta('og:image:alt');
+
+    // Then
+    expect(alt).toContain(shareImage.title.replaceAll('\n', ' '));
+    expect(alt).toContain(shareImage.description);
+    expect(page.meta('twitter:image:alt')).toBe(alt);
+  });
+
   it.each(locales)('%s 카카오톡 초대 이미지는 앱이 알리는 크기의 PNG다', async (locale) => {
     const image = await sharp(`.next/server/app/images/${shareImageFiles[locale]}.body`).metadata();
     expect(image).toMatchObject({ format: 'png', ...shareImageSize });

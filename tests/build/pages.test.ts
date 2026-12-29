@@ -136,26 +136,36 @@ describe('렌더링 방식', () => {
     expect([...candidates].filter((candidate) => !imageCandidates.has(candidate))).toEqual([]);
   });
 
-  it('기능과 버전별 공유 카드의 대체 문구에 해당 언어의 표지 제목이 있다', () => {
+  it.each(locales)('%s 공유 카드의 대체 문구는 해당 언어의 표지 제목을 담는다', (locale) => {
     // Given
-    const covers = pages.flatMap(({ locale, path, page, route }) => {
-      const guide = featureGuides.find((item) => item.path === path);
-      const release = releaseHighlights.find((item) => item.path === path);
-      if (guide)
-        return [{ page, route, title: getMessages(locale).featureGuides.guides[guide.slug].title }];
-      if (release) return [{ page, route, title: release.title[locale] }];
-      return [];
-    });
+    const { featureGuides: guides, featureHub, compare, patchNotes, meta } = getMessages(locale);
+    const titles = new Map<PublicPath, string>([
+      ['/features', featureHub.title],
+      ['/compare', compare.title],
+      ['/patch-notes', patchNotes.title],
+    ]);
+    for (const path of sharesHomeImage) titles.set(path, meta.openGraphTitle);
+    for (const guide of featureGuides) titles.set(guide.path, guides.guides[guide.slug].title);
+    for (const release of releaseHighlights) titles.set(release.path, release.title[locale]);
 
     // When
-    const missing = covers.filter(({ page, title }) => {
+    const localizedPages = pages.filter((entry) => entry.locale === locale);
+    const incorrect = localizedPages.filter(({ path, page }) => {
       const alt = page.meta('og:image:alt');
-      return !alt.includes(title) || alt !== page.meta('twitter:image:alt');
+      const title = titles.get(path);
+      return (
+        !title ||
+        !alt.includes(title) ||
+        alt !== page.meta('twitter:image:alt') ||
+        (locale === 'en' && /[가-힣]/.test(alt))
+      );
     });
 
     // Then
-    expect(covers).toHaveLength(locales.length * (featureGuides.length + releaseHighlights.length));
-    expect(missing.map(({ route }) => route)).toEqual([]);
+    expect(localizedPages).toHaveLength(titles.size);
+    expect(incorrect.map(({ route }) => route)).toEqual([]);
+    const homeCards = localizedPages.filter(({ path }) => sharesHomeImage.has(path));
+    expect(new Set(homeCards.map(({ page }) => page.meta('og:image:alt'))).size).toBe(1);
   });
 
   it('앱 화면 목록과 가이드·패치노트 본문을 브라우저 JavaScript에 싣지 않는다', async () => {
