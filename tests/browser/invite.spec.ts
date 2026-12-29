@@ -1,5 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 
+import { getMessages } from '@/i18n/messages';
+
 import { collectErrors, test } from './support/visitor';
 
 // 서버가 부르는 API는 support/mock-invite-api.ts가 대신 답한다.
@@ -42,6 +44,9 @@ test('초대 링크는 친구 이름·코드·스토어 링크를 서버에서 �
   const html = (await response?.text()) ?? '';
   expect(html).toContain('마루님이 아이두에 초대했어요');
   expect(html, '화면에 쓰지 않는 회원 정보').not.toContain('MARU2026');
+  expect(html, '정상 초대에 쓰지 않는 오류 문구').not.toContain(
+    getMessages('ko').invite.errors.changed.title,
+  );
 
   await expect(page).toHaveURL(/\/i\/BCD234$/);
   await expect(title(page)).toHaveText('마루님이 아이두에 초대했어요');
