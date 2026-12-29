@@ -48,6 +48,14 @@ async function vercelEvents(page: Page) {
   );
 }
 
+async function openTrackedHome(page: Page) {
+  await mockVendors(page);
+  await storeConsent(page, 'accepted');
+  await page.goto('/ko');
+  await expect.poll(async () => (await gaEvents(page, 'page_view')).length).toBe(1);
+  await expect.poll(async () => (await vercelEvents(page)).length).toBe(1);
+}
+
 test('동의하기 전에는 쿠키 없이 세고, 허용하면 분석 저장만 켠다', async ({ page }) => {
   await mockVendors(page);
   await page.goto('/ko?utm_source=instagram&email=private%40example.com');
@@ -173,6 +181,61 @@ test('이동마다 한 번씩 세고, 정해 둔 클릭만 두 도구에 보낸�
   await expect
     .poll(async () => (await vercelEvents(page)).map((event) => event.name ?? event.type))
     .toEqual(['pageview', 'download_click', 'select_content', 'pageview']);
+});
+
+test('비공개 주소로 바뀐 직후의 클릭은 직전 공개 페이지의 이벤트로 보내지 않는다', async ({
+  page,
+}) => {
+  // Given
+  await openTrackedHome(page);
+  const download = page.locator('[data-analytics*=download_click]').first();
+
+  // When
+  await download.evaluate((link) => {
+    link.addEventListener('click', (event) => event.preventDefault());
+    window.history.pushState(null, '', '/ko/private-id?utm_source=hidden');
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  });
+  await expect(page.getByRole('link', { name: 'English', exact: true })).toHaveAttribute(
+    'href',
+    '/en?utm_source=hidden',
+  );
+  await download.click();
+
+  // Then
+  expect(await gaEvents(page, 'download_click')).toEqual([]);
+  expect(await gaEvents(page, 'page_view')).toHaveLength(1);
+  expect(await vercelEvents(page)).toEqual([
+    { type: 'pageview', url: 'https://aido.kr/ko', name: null },
+  ]);
+});
+
+test('비공개 주소를 거쳐 같은 공개 페이지로 돌아오면 두 도구 모두 한 번씩 더 센다', async ({
+  page,
+}) => {
+  // Given
+  await openTrackedHome(page);
+
+  // When
+  await page.evaluate(() => window.history.pushState(null, '', '/ko/private-id?utm_source=hidden'));
+  await expect(page.getByRole('link', { name: 'English', exact: true })).toHaveAttribute(
+    'href',
+    '/en?utm_source=hidden',
+  );
+  await page.goBack();
+
+  // Then
+  await expect.poll(async () => (await gaEvents(page, 'page_view')).length).toBe(2);
+  expect((await gaEvents(page, 'page_view'))[1]?.[2]).toMatchObject({
+    page_location: 'https://aido.kr/ko',
+    page_referrer: '',
+  });
+  await expect
+    .poll(() => vercelEvents(page))
+    .toEqual([
+      { type: 'pageview', url: 'https://aido.kr/ko', name: null },
+      { type: 'pageview', url: 'https://aido.kr/ko', name: null },
+    ]);
 });
 
 test('저장에 실패하면 알리고 분석 저장을 막아 둔다', async ({ page }) => {

@@ -14,6 +14,7 @@ declare global {
 export interface ConsentPlatform {
   read(): string | null;
   write(value: string): void;
+  remove(): void;
   now(): number;
   privacyOptOut(): boolean;
   subscribe(callback: () => void): () => void;
@@ -24,6 +25,7 @@ const EXPIRY_CHECK_MS = 60_000;
 export const browserConsentPlatform: ConsentPlatform = {
   read: () => localStorage.getItem(CONSENT_KEY),
   write: (value) => localStorage.setItem(CONSENT_KEY, value),
+  remove: () => localStorage.removeItem(CONSENT_KEY),
   now: Date.now,
   privacyOptOut,
   subscribe(callback) {
@@ -75,6 +77,14 @@ export function createConsentStore(platform: ConsentPlatform) {
     };
   }
 
+  function removePreviousConsent() {
+    try {
+      platform.remove();
+    } catch {
+      // 삭제도 막힌 경우 현재 탭에서는 hasStorageFailed가 이전 동의를 차단한다.
+    }
+  }
+
   /** 저장했으면 true. 저장소가 막히면 이전 동의도 쓰지 않는다. */
   function choose(choice: ConsentChoice) {
     if (choice === 'accepted' && platform.privacyOptOut()) return false;
@@ -83,6 +93,7 @@ export function createConsentStore(platform: ConsentPlatform) {
       hasStorageFailed = false;
     } catch {
       hasStorageFailed = true;
+      if (choice === 'rejected') removePreviousConsent();
     }
     notify();
     return !hasStorageFailed;

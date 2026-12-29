@@ -22,27 +22,27 @@ export const googleConsentDefault = {
   wait_for_update: 500,
 } as const;
 
-export const ConsentPolicy = {
-  toRecord,
-  parseRecord,
-  toGoogleUpdate,
-} as const;
-
-function toRecord(choice: ConsentChoice, now: number): ConsentRecord {
+export function toRecord(choice: ConsentChoice, now: number): ConsentRecord {
   return { choice, expiresAt: now + CONSENT_MAX_AGE };
 }
 
 /** 깨졌거나 만료됐거나 180일보다 먼 저장값은 동의로 보지 않는다. */
-function parseRecord(value: string | null, now: number): AnalyticsConsent {
+export function parseRecord(value: string | null, now: number): AnalyticsConsent {
   try {
     const input: unknown = JSON.parse(value ?? 'null');
     const { choice, expiresAt } = consentRecordSchema.parse(input);
-    return expiresAt > now && expiresAt <= now + CONSENT_MAX_AGE ? choice : 'pending';
+    return now < expiresAt && expiresAt <= now + CONSENT_MAX_AGE ? choice : 'pending';
   } catch {
     return 'pending';
   }
 }
 
-function toGoogleUpdate(consent: AnalyticsConsent): GoogleConsentUpdate {
+export function toGoogleUpdate(consent: AnalyticsConsent): GoogleConsentUpdate {
   return { analytics_storage: consent === 'accepted' ? 'granted' : 'denied' };
 }
+
+export const ConsentPolicy = {
+  toRecord,
+  parseRecord,
+  toGoogleUpdate,
+};

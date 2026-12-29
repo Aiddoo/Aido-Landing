@@ -53,11 +53,15 @@ describe('AnalyticsPolicy.parseAttributes', () => {
     const analytics = AnalyticsPolicy.toAttributes(event)['data-analytics'];
 
     // Then
-    expect(AnalyticsPolicy.parseAttributes({ analytics })).toEqual(event);
+    expect(AnalyticsPolicy.parseAttributes(analytics)).toEqual(event);
   });
 
-  it.each([{ analytics: '{bad json' }, {}])('읽을 수 없는 속성은 버린다 (%#)', (dataset) => {
-    expect(AnalyticsPolicy.parseAttributes(dataset)).toBeNull();
+  it.each([
+    '{bad json',
+    undefined,
+    '{"name":"invite_code_copy","copy_result":"manual","code":"BCD234"}',
+  ])('읽을 수 없는 속성은 버린다 (%#)', (attribute) => {
+    expect(AnalyticsPolicy.parseAttributes(attribute)).toBeNull();
   });
 });
 
@@ -129,7 +133,7 @@ describe('AnalyticsPolicy.toPage', () => {
   });
 
   it.each(['ko', 'en'] as const)('초대 코드는 어디에도 남기지 않는다 (%s)', (locale) => {
-    for (const path of ['i/BCD234', `${locale}/invite/BCD234`]) {
+    for (const path of ['i/BCD234', 'invite/BCD234', `${locale}/invite/BCD234`]) {
       // When
       const page = AnalyticsPolicy.toPage(
         `https://aido.kr/${path}?utm_content=BCD234&token=secret#private`,
@@ -144,6 +148,28 @@ describe('AnalyticsPolicy.toPage', () => {
         locale,
       });
     }
+  });
+});
+
+describe('페이지별 분석 이벤트', () => {
+  it('현재 언어를 다시 고른 경우와 허용하지 않은 속성은 전송하지 않는다', () => {
+    // Given
+    const page = AnalyticsPolicy.toPage('/ko', 'ko');
+    if (!page) throw new Error('한국어 홈을 찾지 못했습니다.');
+    const switchLanguage = { name: 'language_switch', target_locale: 'en' } as const;
+
+    // When
+    const changed = AnalyticsPolicy.eventForPage(page, switchLanguage);
+    const same = AnalyticsPolicy.eventForPage(page, { ...switchLanguage, target_locale: 'ko' });
+    const withMemberId = AnalyticsPolicy.eventForPage(page, {
+      ...switchLanguage,
+      memberId: 'private',
+    });
+
+    // Then
+    expect(changed).toEqual(switchLanguage);
+    expect(same).toBeNull();
+    expect(withMemberId).toBeNull();
   });
 });
 

@@ -10,7 +10,6 @@ import {
   type AnalyticsEvent,
   type AnalyticsPage,
   AnalyticsPolicy,
-  analyticsEventSchema,
   type VercelAnalyticsConfig,
 } from '../domains/analytics.model';
 import {
@@ -19,11 +18,11 @@ import {
   googleConsentDefault,
 } from '../domains/consent.model';
 import { clearAnalyticsCookies, getGoogleTag, googlePageParameters } from './google-tag';
-import { createVercelBeforeSend } from './vercel-before-send';
+import { createVercelPageFilter } from './vercel-page-filter';
 
 let googleStarted = false;
 let googleConsent: AnalyticsConsent = 'pending';
-let vercelStarted = false;
+let vercelFilter: ReturnType<typeof createVercelPageFilter> | undefined;
 let currentPage: AnalyticsPage | undefined;
 let previousLocation = '';
 
@@ -62,18 +61,24 @@ export function updateGoogleConsent(consent: AnalyticsConsent) {
 }
 
 export function startVercelAnalytics(config: VercelAnalyticsConfig, locale: Locale) {
-  if (vercelStarted) return;
-  vercelStarted = true;
+  if (vercelFilter) return;
+  vercelFilter = createVercelPageFilter(locale);
   injectVercelAnalytics(
     {
       framework: 'next',
       mode: 'production',
       disableAutoTrack: true,
-      beforeSend: createVercelBeforeSend(locale),
+      beforeSend: vercelFilter.beforeSend,
       ...(config.basePath ? { basePath: config.basePath } : {}),
     },
     config.configuration,
   );
+}
+
+export function clearTrackedPage() {
+  currentPage = undefined;
+  previousLocation = '';
+  vercelFilter?.reset();
 }
 
 export function trackPageView(page: AnalyticsPage) {
@@ -96,11 +101,18 @@ export function trackPageView(page: AnalyticsPage) {
 }
 
 export function track(event: AnalyticsEvent) {
-  const parsed = analyticsEventSchema.safeParse(event);
-  if (!parsed.success || currentPage === undefined) return;
-  if (parsed.data.name === 'language_switch' && parsed.data.target_locale === currentPage.locale)
+  if (!currentPage) return;
+  // pushState 직후에는 주소창이 usePathname보다 먼저 바뀐다.
+  const livePage = AnalyticsPolicy.toPage(window.location.href, currentPage.locale);
+  if (!livePage) {
+    clearTrackedPage();
     return;
-  const { name, ...params } = parsed.data;
+  }
+  if (livePage.location !== currentPage.location) return;
+
+  const allowed = AnalyticsPolicy.eventForPage(currentPage, event);
+  if (!allowed) return;
+  const { name, ...params } = allowed;
   window.gtag?.('event', name, {
     ...googlePageParameters(currentPage),
     ...params,

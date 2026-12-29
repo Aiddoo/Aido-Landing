@@ -7,6 +7,7 @@ import { match } from 'ts-pattern';
 import type { Locale } from '@/i18n/config';
 
 import {
+  clearTrackedPage,
   startGoogleAnalytics,
   startVercelAnalytics,
   track,
@@ -24,7 +25,10 @@ export function useAnalyticsRuntime(config: AnalyticsConfig, locale: Locale, sto
 
   useEffect(() => {
     const page = AnalyticsPolicy.toPage(search === '' ? pathname : `${pathname}?${search}`, locale);
-    if (page === null) return;
+    if (page === null) {
+      clearTrackedPage();
+      return;
+    }
     for (const provider of config.providers)
       match(provider)
         .with({ id: 'ga4' }, ({ measurementId }) => {
@@ -50,6 +54,6 @@ export function useAnalyticsRuntime(config: AnalyticsConfig, locale: Locale, sto
 function trackAttributedClick(event: MouseEvent) {
   if (!(event.target instanceof Element)) return;
   const link = event.target.closest<HTMLElement>('[data-analytics]');
-  const action = link && AnalyticsPolicy.parseAttributes(link.dataset);
+  const action = AnalyticsPolicy.parseAttributes(link?.dataset.analytics);
   if (action) track(action);
 }
