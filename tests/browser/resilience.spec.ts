@@ -159,16 +159,21 @@ test.describe('자바스크립트가 꺼져 있을 때', () => {
     reducedMotion: 'reduce',
   });
 
-  test('다운로드로 바로 이동한 후에도 본문에서 메뉴를 열 수 있다', async ({ page }) => {
+  test('다운로드 주소로 들어와 본문을 읽다가 메뉴로 다시 다운로드에 갈 수 있다', async ({
+    page,
+  }) => {
     // Given
     await page.goto('/ko#download');
     await expect(page.locator('#download-title')).toBeInViewport();
 
     // When
     const menu = await openMenuWhileReading(page);
+    await expect(menu.getByRole('link', { name: '기능 소개', exact: true })).toBeInViewport();
+    await menu.getByRole('link', { name: '앱 다운로드' }).click();
 
     // Then
-    await expect(menu.getByRole('link', { name: '기능 소개', exact: true })).toBeInViewport();
+    await expect(page.locator('#download')).toBeFocused();
+    await expect(page.locator('#download-title')).toBeInViewport();
   });
 
   test('태블릿 머리글에서 다운로드로 이동한 후에도 본문에서 메뉴를 열 수 있다', async ({

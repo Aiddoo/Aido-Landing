@@ -59,7 +59,7 @@ tests/                      assets, build, browser 검증
 
 - `page.tsx`는 언어·슬러그 확인, 정적 경로, 메타데이터, 요청에 필요한 데이터 준비를 맡습니다. `generateMetadata`와 공유 이미지가 같은 입력 검사를 쓰면 해당 경로 옆에 해석 함수를 둡니다. 페이지마다 별도 컨테이너나 공통 페이지 팩토리를 만들 필요는 없습니다.
 - 본문은 Server Component에서 만듭니다. FAQ와 보관함은 `<details>`, 패치노트 분류는 라디오와 `:has()`로 동작합니다. 상태·구독·브라우저 API가 필요한 가장 작은 경계에 `'use client'`를 둡니다. 데이터 전체를 props로 전달하지 않습니다.
-- [모바일 메뉴](../src/components/navigation/mobile-menu.tsx)는 첫 HTML의 `<details>`로 바로 열립니다. 스크립트가 연결되기 전에 연 메뉴는 닫거나 다운로드로 이동할 때까지 유지합니다. 기본 메뉴에서 `#download`로 이동할 때만 머리글 고정을 풀어 두 스토어 버튼이 보이게 합니다. 시트 코드는 처음 열 때 불러옵니다.
+- [모바일 메뉴](../src/components/navigation/mobile-menu.tsx)는 첫 HTML의 `<details>`로 바로 열립니다. 스크립트가 연결되기 전에 연 메뉴는 닫거나 다운로드로 이동할 때까지 유지합니다. 메뉴가 열린 채 [다운로드 영역](../src/components/marketing/download-section.tsx)으로 초점이 이동하면 머리글 고정을 풀어 두 스토어 버튼이 보이게 합니다. 메뉴가 닫혀 있으면 `#download` 주소로 들어와도 머리글은 고정됩니다. 시트 코드는 처음 열 때 불러옵니다.
 - 초대 경로는 검증한 코드와 서버 조회 결과를 `Invitation`으로 묶습니다. [InvitePage](../src/features/invite/pages/invite-page.tsx)는 이 결과로 인사말을 보여 주고 `InvitePolicy.shareableCode(invitation)`을 한 번 호출합니다. 복사와 설치 링크가 같은 값을 씁니다. 복사 버튼에는 `invite.code`를, 오류 경계에는 다시 시도할 때 필요한 문구만 전달합니다. 실패 종류와 보호 헤더는 [초대 링크](rendering-seo.md#친구-초대-링크)에 정리했습니다.
 - React Compiler가 켜져 있습니다. 렌더링 비용을 측정한 뒤 필요한 최적화만 적용합니다. [빌드 테스트](../tests/build/pages.test.ts)가 브라우저에 공개 본문 카탈로그가 섞이는지 검사합니다.
 

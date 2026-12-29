@@ -14,6 +14,7 @@ export function DownloadSection({ locale }: { locale: Locale }) {
   return (
     <Grid
       id={DOWNLOAD_ID}
+      tabIndex={-1}
       render={<section aria-labelledby="download-title" />}
       align="center"
       className="gap-x-[clamp(2.5rem,6vw,6rem)] gap-y-8 sm:grid-cols-[13.5rem_minmax(0,1fr)]"
