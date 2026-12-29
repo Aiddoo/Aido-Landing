@@ -13,16 +13,16 @@ import type { InviteCode } from '../domains/invite.model';
 const EMPTY_CODE = '······';
 
 export interface InviteCodeCopyProps {
-  labels: MessageCatalog['invite'];
+  labels: MessageCatalog['invite']['code'];
   code: InviteCode | null;
 }
 
 export function InviteCodeCopy({ labels, code }: InviteCodeCopyProps) {
   const [status, copy] = useCopyToClipboard();
   const hint = match(status)
-    .with('idle', () => labels.codeHint)
-    .with('copied', () => labels.codeCopiedStatus)
-    .with('manual', () => labels.codeManualStatus)
+    .with('idle', () => labels.hint)
+    .with('copied', () => labels.copiedStatus)
+    .with('manual', () => labels.manualStatus)
     .exhaustive();
 
   async function copyCode() {
@@ -33,7 +33,7 @@ export function InviteCodeCopy({ labels, code }: InviteCodeCopyProps) {
 
   return (
     <VStack gap={1}>
-      <p className="text-label font-bold">{labels.codeLabel}</p>
+      <p className="text-label font-bold">{labels.label}</p>
       <HStack align="center" justify="between" gap={3}>
         <span
           data-slot="invite-code"
@@ -46,9 +46,9 @@ export function InviteCodeCopy({ labels, code }: InviteCodeCopyProps) {
           variant="accent"
           onClick={copyCode}
           disabled={code === null}
-          aria-label={labels.codeCopyAria}
+          aria-label={labels.copyAria}
         >
-          {status === 'copied' ? labels.codeCopied : labels.codeCopy}
+          {status === 'copied' ? labels.copied : labels.copy}
         </Button>
       </HStack>
       <p role="status" className="min-h-[2lh] text-caption text-muted-foreground">

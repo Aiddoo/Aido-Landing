@@ -69,7 +69,12 @@ describe('서버에서 그리는 초대 인사말', () => {
     const root = createRoot(container);
     try {
       act(() => {
-        root.render(<InviteGreeting.Error labels={invite} failure="renderError" onRetry={retry} />);
+        root.render(
+          <InviteGreeting.Error
+            message={invite.errors.renderError}
+            retry={{ label: invite.retry, onClick: retry }}
+          />,
+        );
       });
 
       // When

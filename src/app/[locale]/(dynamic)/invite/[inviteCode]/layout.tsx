@@ -8,9 +8,12 @@ export default async function InviteCodeLayout({
 }: LayoutProps<'/[locale]/invite/[inviteCode]'>) {
   const locale = resolveLocale((await params).locale);
   const { invite, storeButtons, accessibility } = getMessages(locale);
-  return (
-    <InviteErrorContentProvider value={{ locale, invite, storeButtons, accessibility }}>
-      {children}
-    </InviteErrorContentProvider>
-  );
+  const errorContent = {
+    header: { locale, brandLabel: invite.brandLabel, skipLabel: accessibility.skip },
+    receiptLabel: invite.receiptLabel,
+    storeButtons,
+    message: invite.errors.renderError,
+    retryLabel: invite.retry,
+  };
+  return <InviteErrorContentProvider value={errorContent}>{children}</InviteErrorContentProvider>;
 }

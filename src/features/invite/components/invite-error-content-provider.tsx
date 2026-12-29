@@ -2,13 +2,17 @@
 
 import { createContext, type ReactNode, use } from 'react';
 
-import type { Locale } from '@/i18n/config';
 import type { MessageCatalog } from '@/i18n/messages';
 
-export type InviteErrorContent = { locale: Locale } & Pick<
-  MessageCatalog,
-  'invite' | 'storeButtons' | 'accessibility'
->;
+import type { InviteHeaderProps } from './invite-header';
+
+export interface InviteErrorContent {
+  header: InviteHeaderProps;
+  receiptLabel: string;
+  storeButtons: MessageCatalog['storeButtons'];
+  message: MessageCatalog['invite']['errors']['renderError'];
+  retryLabel: string;
+}
 
 const InviteErrorContentContext = createContext<InviteErrorContent | null>(null);
 

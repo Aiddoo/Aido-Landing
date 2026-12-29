@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Box, VStack } from '@/components/ui/layout';
 import type { MessageCatalog } from '@/i18n/messages';
 
-import { type InviteFailure, InvitePolicy, type InvitePreview } from '../domains/invite.model';
+import { InvitePolicy, type InvitePreview } from '../domains/invite.model';
 
 const AVATAR_SIZE = 128;
 
@@ -19,9 +19,9 @@ export interface InviteGreetingProps {
 }
 
 export function InviteGreeting({ labels, preview }: InviteGreetingProps) {
-  if (preview === null) return <InviteGreeting.Error labels={labels} failure="invalidCode" />;
+  if (preview === null) return <InviteGreeting.Error message={labels.errors.invalidCode} />;
   if (preview.status === 'failed')
-    return <InviteGreeting.Error labels={labels} failure={preview.failure} />;
+    return <InviteGreeting.Error message={labels.errors[preview.failure]} />;
 
   const { inviter } = preview;
   return (
@@ -44,24 +44,21 @@ export function InviteGreeting({ labels, preview }: InviteGreetingProps) {
 }
 
 InviteGreeting.Error = function Error({
-  labels,
-  failure,
-  onRetry,
+  message,
+  retry,
 }: {
-  labels: InviteGreetingProps['labels'];
-  failure: InviteFailure;
-  onRetry?: () => void;
+  message: { title: string; description: string };
+  retry?: { label: string; onClick: () => void };
 }) {
-  const { title, description } = labels.errors[failure];
   return (
     <GreetingCard
       tone="pink"
-      title={title}
-      description={description}
+      title={message.title}
+      description={message.description}
       action={
-        onRetry && (
-          <Button variant="outline" onClick={onRetry}>
-            {labels.retry}
+        retry && (
+          <Button variant="outline" onClick={retry.onClick}>
+            {retry.label}
           </Button>
         )
       }

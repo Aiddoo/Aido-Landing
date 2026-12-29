@@ -25,7 +25,6 @@ export type Inviter = z.infer<typeof inviterSchema>;
 
 /** API가 알려 준 실패. 값은 문구 `invite.errors`의 키와 같다. */
 export type InvitePreviewFailure = 'notFound' | 'changed' | 'unavailable' | 'unknown';
-export type InviteFailure = InvitePreviewFailure | 'invalidCode' | 'renderError';
 
 export type InvitePreview =
   | { status: 'ready'; inviter: Inviter }

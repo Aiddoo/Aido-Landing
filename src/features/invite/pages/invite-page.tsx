@@ -47,7 +47,7 @@ export function InvitePage({ locale, invitation }: InvitePageProps) {
             </Link>
           </p>
           <InviteReceipt.Divider />
-          <InviteCodeCopy labels={invite} code={shareableCode} />
+          <InviteCodeCopy labels={invite.code} code={shareableCode} />
           <InviteReceipt.Divider />
           <InviteStoreLinks locale={locale} content={storeButtons} code={shareableCode} />
         </InviteReceipt>
