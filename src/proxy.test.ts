@@ -22,7 +22,7 @@ describe('초대 링크', () => {
     },
   );
 
-  it.each(['/i/AEIOU2', '/i/BCD2%', '/i/BCD2345'])(
+  it.each(['/i/AEIOU2', '/i/BCD2%', '/i/BCD2345', '/i/BC%C3%9F23'])(
     '형식이 틀린 %s는 정적 초대 페이지로 보낸다',
     (path) => {
       expect(rewriteTarget(path)).toBe('/ko/invite');

@@ -8,34 +8,69 @@ import {
   inviteCodeSchema,
   inviterSchema,
   InvitePolicy,
-  type InvitePreview,
 } from './invite.model';
 
 const code = inviteCodeSchema.parse('BCD234');
 
 describe('초대 코드 읽기', () => {
-  it('서버와 같은 27자 알파벳만 쓴다', () => {
-    expect(INVITE_CODE_ALPHABET).toHaveLength(27);
-    // 헷갈리는 0·1·I·L·O·U·Y와 모음 A·E는 없다.
-    expect(INVITE_CODE_ALPHABET).not.toMatch(/[01ILOUYAE]/);
+  it('서버가 발급한 27개 문자만 코드로 읽는다', () => {
+    // Given
+    const alphabet = '23456789BCDFGHJKMNPQRSTVWXZ';
+
+    // When
+    const allowed = Array.from(alphabet, (character) =>
+      InvitePolicy.parseCode(character.repeat(6)),
+    );
+
+    // Then
+    expect(INVITE_CODE_ALPHABET).toBe(alphabet);
+    expect(allowed).toEqual(Array.from(alphabet, (character) => character.repeat(6)));
   });
 
-  it.each(['BCD234', ' bcd-234 ', 'bcd%2D234', 'BCD%20234'])('%s를 BCD234로 읽는다', (segment) => {
-    expect(InvitePolicy.parseCode(segment)).toBe('BCD234');
-  });
-
-  it.each(['', 'BCD23', 'BCD2345', 'BCDEF0', 'AEIOU2', 'BCD2%', '../../x', '<script>'])(
-    '형식이 틀린 "%s"는 읽지 않는다',
+  // Given
+  it.each(['BCD234', ' bcd-234 ', 'bcd%2D234', 'BCD%20234'])(
+    '%s에서 공백과 하이픈을 빼고 대문자로 읽는다',
     (segment) => {
-      expect(InvitePolicy.parseCode(segment)).toBeNull();
+      // When
+      const parsed = InvitePolicy.parseCode(segment);
+
+      // Then
+      expect(parsed).toBe('BCD234');
     },
   );
 
-  it('/i/{코드} 주소에서만 읽는다', () => {
-    expect(InvitePolicy.parseCodeFromPathname('/i/bcd-234')).toBe('BCD234');
-    expect(InvitePolicy.parseCodeFromPathname('/i/BCD234/')).toBe('BCD234');
-    expect(InvitePolicy.parseCodeFromPathname('/ko/invite')).toBeNull();
-    expect(InvitePolicy.parseCodeFromPathname('/i/BCD/234')).toBeNull();
+  // Given
+  it.each([
+    '',
+    'BCD23',
+    'BCD2345',
+    'BCDEF0',
+    'AEIOU2',
+    'BCD2%',
+    '../../x',
+    '<script>',
+    'BCß23',
+    'BCD23ſ',
+  ])('허용한 여섯 글자로 이루어지지 않은 "%s"는 거부한다', (segment) => {
+    // When
+    const parsed = InvitePolicy.parseCode(segment);
+
+    // Then
+    expect(parsed).toBeNull();
+  });
+
+  // Given
+  it.each([
+    ['/i/bcd-234', 'BCD234'],
+    ['/i/BCD234/', 'BCD234'],
+    ['/ko/invite', null],
+    ['/i/BCD/234', null],
+  ] as const)('짧은 초대 경로만 해석한다 (%s)', (pathname, expected) => {
+    // When
+    const parsed = InvitePolicy.parseCodeFromPathname(pathname);
+
+    // Then
+    expect(parsed).toBe(expected);
   });
 });
 
@@ -86,30 +121,38 @@ describe.each(locales)('%s 초대 스토어 링크', (locale) => {
 });
 
 describe('보여도 되는 코드', () => {
-  const ready: InvitePreview = { status: 'ready', inviter: { name: '마루', catKey: null } };
-
-  it('응답을 기다릴 때는 복사를 허용하고 화면 오류가 나면 차단한다', () => {
+  it.each([
+    { situation: '조회 중에는', preview: { status: 'pending' } },
+    {
+      situation: '정상 응답이면',
+      preview: { status: 'ready', inviter: { name: '마루', catKey: null } },
+    },
+    { situation: '유효 여부를 알 수 없으면', preview: { status: 'failed', failure: 'unknown' } },
+  ] as const)('$situation 복사와 스토어 전달에 쓸 코드를 유지한다', ({ preview }) => {
     // Given
-    const valid = inviteCodeSchema.parse('BCD234');
+    const validCode = inviteCodeSchema.parse('BCD234');
 
     // When
-    const pending = InvitePolicy.shareableCode({ status: 'pending' }, valid);
-    const rejected = InvitePolicy.shareableCode({ status: 'renderError' }, valid);
+    const result = InvitePolicy.shareableCode(preview, validCode);
 
     // Then
-    expect(pending).toBe(valid);
-    expect(rejected).toBeNull();
+    expect(result).toBe(validCode);
   });
 
-  it('조회에 성공했거나 조회만 실패했으면 그대로 쓴다', () => {
-    expect(InvitePolicy.shareableCode(ready, code)).toBe('BCD234');
-    expect(InvitePolicy.shareableCode({ status: 'failed', failure: 'unknown' }, code)).toBe(
-      'BCD234',
-    );
-  });
+  it.each([
+    { situation: '없는 링크', preview: { status: 'failed', failure: 'notFound' } },
+    { situation: '바뀐 코드', preview: { status: 'failed', failure: 'changed' } },
+    { situation: '사용 불가', preview: { status: 'failed', failure: 'unavailable' } },
+    { situation: '화면 오류', preview: { status: 'renderError' } },
+  ] as const)('$situation 상태에서는 복사와 스토어 전달을 모두 막는다', ({ preview }) => {
+    // Given
+    const validCode = inviteCodeSchema.parse('BCD234');
 
-  it.each(['notFound', 'changed', 'unavailable'] as const)('%s 링크의 코드는 숨긴다', (failure) => {
-    expect(InvitePolicy.shareableCode({ status: 'failed', failure }, code)).toBeNull();
+    // When
+    const result = InvitePolicy.shareableCode(preview, validCode);
+
+    // Then
+    expect(result).toBeNull();
   });
 });
 
@@ -133,17 +176,33 @@ describe('초대한 친구', () => {
   });
 
   it('아는 고양이 키만 그림으로 바꾼다', () => {
-    expect(InvitePolicy.inviterCat({ name: null, catKey: 'siamese' })).toBe(
-      '/app-assets/cat-siamese.webp',
-    );
-    expect(InvitePolicy.inviterCat(null)).toBe('/app-assets/cat-default.webp');
+    // Given
+    const inviter = inviterSchema.parse({ name: null, catKey: 'siamese' });
+
+    // When
+    const image = InvitePolicy.inviterCat(inviter);
+    const fallback = InvitePolicy.inviterCat(null);
+
+    // Then
+    expect(image).toBe('/app-assets/cat-siamese.webp');
+    expect(fallback).toBe('/app-assets/cat-default.webp');
   });
 
-  it('이름이 없으면 이름 없는 문장을 쓰고, 이름의 특수 문자는 그대로 보여 준다', () => {
-    const fill = (name: string | null) =>
-      InvitePolicy.fillInviterName({ name, catKey: null }, '{name}님이 초대했어요', '친구');
-    expect(fill(null)).toBe('친구');
-    expect(fill('마루')).toBe('마루님이 초대했어요');
-    expect(fill('$&')).toBe('$&님이 초대했어요');
-  });
+  it.each([
+    [null, '친구'],
+    ['마루', '마루님이 초대했어요'],
+    ['$&', '$&님이 초대했어요'],
+  ] as const)(
+    '친구 이름 %s의 특수 문자를 보존하고, 이름이 없으면 기본 문장을 쓴다',
+    (name, expected) => {
+      // Given
+      const inviter = { name, catKey: null };
+
+      // When
+      const greeting = InvitePolicy.fillInviterName(inviter, '{name}님이 초대했어요', '친구');
+
+      // Then
+      expect(greeting).toBe(expected);
+    },
+  );
 });
