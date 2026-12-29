@@ -146,14 +146,19 @@ test('메뉴 코드를 못 받으면 기본 메뉴로 대신한다', async ({ pa
 test.describe('자바스크립트가 꺼져 있을 때', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test('기본 메뉴에서 앱 다운로드로 이동해 두 스토어 링크를 누를 수 있다', async ({ page }) => {
+  test('본문을 읽다가 고정 메뉴에서 앱 다운로드로 이동해 두 스토어 링크를 누를 수 있다', async ({
+    page,
+  }) => {
     // Given
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/ko');
     const menu = page.locator('[data-slot=mobile-menu]');
+    const trigger = menu.locator('summary');
 
     // When
-    await menu.locator('summary').click();
+    await page.evaluate(() => window.scrollBy(0, window.innerHeight));
+    await expect(trigger).toBeInViewport({ ratio: 1 });
+    await trigger.click();
     await menu.getByRole('link', { name: '앱 다운로드' }).click();
 
     // Then
