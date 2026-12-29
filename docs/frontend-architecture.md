@@ -1,113 +1,77 @@
 # 프론트엔드 아키텍처
 
-구조·컴포넌트·상태를 바꿀 때 참고합니다. 렌더링 전략과 라우팅은 [렌더링과 SEO](rendering-seo.md)에서 관리합니다.
+기능을 바꿀 때는 해당 `pages/`에서 화면 순서를 읽고, 판단이 필요한 줄에서 `XxxPolicy`를 따라가면 됩니다. 기능 가이드를 예로 들면 [경로](../src/app/%5Blocale%5D/%28static%29/features/%5Bslug%5D/page.tsx)에서 언어와 가이드를 확인하고 [화면](../src/features/feature-guides/pages/feature-guide-page.tsx)에서 섹션을 조립합니다. 대표 화면 선택과 설명 개수 검증은 [가이드 모델](../src/features/feature-guides/domains/feature-guide.model.ts)이 맡습니다.
 
-## 폴더
+## 폴더와 의존 방향
+
+`src/app/`이 기능을 조립합니다. 기능마다 필요한 폴더만 두고 한 번 쓰는 짧은 조각은 호출부 가까이에 둡니다.
 
 ```text
 src/
-  app/                    # 라우트. params 검증·metadata·static params만 맡고 화면은 features에서 가져온다
-    [locale]/(static)/    # 공개 페이지(SSG)
-    [locale]/(dynamic)/   # 초대 코드 페이지(요청마다 SSR)
-  features/{기능}/
-    domains/              # {이름}.model.ts — Zod 스키마·z.infer 타입·순수 함수·XxxPolicy
-    apis/                 # 외부 API·파일·저장소·SDK와 만나는 곳
-    queries/              # TanStack Query 키와 queryOptions
-    hooks/                # 그 기능만 쓰는 React 훅
-    components/           # 그 기능만 쓰는 UI
-    pages/                # 화면. 위에서 아래로 읽힌다
-    data/                 # Git으로 관리하는 콘텐츠 목록
-  components/
-    ui/                   # Base UI를 감싼 기본 컴포넌트, ui/layout은 레이아웃 원시 컴포넌트
-    sketch/               # 손그림 테두리·낙서·테이프·메모지 같은 그림 재료
-    layout/               # 머리글·바닥글·섹션 틀
-    marketing/            # 두 기능 이상이 쓰는 랜딩 UI
-    media/                # 기기 틀·앱 화면·영상과 이미지 loader
-    navigation/ theme/ seo/ fonts/
-  hooks/                  # 두 기능 이상이 쓰는 훅
-  i18n/                   # 언어 설정, messages/{영역}.ts에 ko/en을 함께 둔다
-  content/legal/          # 약관·개인정보처리방침 한영 Markdown
-  lib/                    # 도메인·스토어 상수, 공개 경로, 날짜 같은 작은 도구
-tests/
-  assets/                 # 커밋한 이미지·영상·폰트 파일
-  build/                  # 빌드 결과(HTML·사이트맵·llms.txt)
-  browser/                # Playwright
+  app/[locale]/             Next.js 레이아웃, 경로, metadata, Route Handler
+  features/<기능>/
+    pages/                  페이지에 나오는 순서대로 섹션과 데이터를 조립
+    components/             해당 기능의 화면과 상호작용
+    domains/                모델, 순수 함수, Policy, 바로 옆의 단위 테스트
+    data/                   Git 콘텐츠와 공개 문서 구성
+    apis/                   API, 파일, 저장소, 분석 SDK와의 입출력
+    queries/                초대 쿼리 키와 조회 수명
+    hooks/                  기능에 필요한 React 상태와 구독
+  components/               공용 UI, 레이아웃, 손그림, 미디어, 내비게이션, SEO
+  hooks/                    여러 기능에서 쓰는 훅
+  i18n/messages/            기능별 한국어와 영어
+  content/legal/            법적 문서의 한영 Markdown
+  lib/                      사이트 주소, 공개 경로, 날짜와 문자열 처리
+tests/                      assets, build, browser 검증
 ```
 
-- 가까운 곳에 둡니다. 한 화면만 쓰는 컴포넌트는 그 페이지 파일 아래에, 한 기능만 쓰면 그 기능 폴더에, 두 기능 이상이 쓸 때 `src/components`로 올립니다.
-- 단위 테스트는 대상 옆에 `*.test.ts`로 둡니다. 특정 소스 하나에 속하지 않는 검사만 `tests/`에 둡니다.
-- 폴더 사이 순환 참조와 `domains/`가 React·Next·TanStack Query·컴포넌트를 가져오는 것은 oxlint가 막습니다.
+[Frontend Fundamentals](https://frontend-fundamentals.com/code-quality/code/)의 네 기준으로 경계를 정합니다.
+
+| 기준 | 아이두에서 적용하는 방법 |
+|---|---|
+| 가독성 | [홈](../src/features/landing/pages/landing-page.tsx)은 섹션 이름만 읽어도 화면 순서가 보입니다. 하루 예시의 각 장면은 `landing/components/day/`에 모읍니다. |
+| 예측 가능성 | `findBySlug`는 없으면 `undefined`를 돌려주고 `requireBySlug`는 잘못된 콘텐츠 참조를 오류로 알립니다. 조회와 분석 전송을 같은 함수에 넣지 않습니다. |
+| 응집도 | 한도는 현재 요금제 표 한 곳에서 고칩니다. 홈 미리보기와 전체 표, `llms.txt`가 `PlanComparisonPolicy`를 함께 씁니다. 과거 버전 소개는 출시 당시 값으로 남깁니다. |
+| 결합도 | 브라우저에서 경로만 필요하면 `feature-guide-routes.ts`와 `release-highlight-paths.ts`를 읽습니다. 앱 화면 목록이나 릴리스 본문을 함께 가져오지 않습니다. |
 
 ## 도메인과 Policy
 
-업무 규칙은 `domains/{이름}.model.ts` 한 곳에 모읍니다. 스키마가 타입의 원본이고, 바깥에서는 `XxxPolicy`만 부릅니다.
+`domains/<이름>.model.ts`의 위쪽에 클라이언트가 사용하는 모델을 선언하고, 그 아래에 이름 있는 순수 함수와 조합한 `XxxPolicy`를 둡니다. 모델이 있으면 첫 인자로 받고, 언어·현재 시각·목표 값 등 필요한 입력만 뒤에 받습니다. 입력을 바꾸지 않고 계산 결과를 반환합니다. 화면은 Policy를 호출합니다.
 
-| Policy | 맡는 규칙 |
+- 네트워크와 저장소에서 읽은 값은 `unknown`으로 다룹니다. [초대 API](../src/features/invite/apis/fetch-invite-preview.ts)는 응답 모양을 검증하고 `profileImage`를 `catKey`로 바꿉니다. [초대 모델](../src/features/invite/domains/invite.model.ts)은 `Inviter`의 이름과 허용된 고양이 키만 사용합니다. 새 응답 필드가 추가돼도 클라이언트에 자동으로 넘어가지 않습니다.
+- 런타임 검증이 필요한 모델은 Zod 스키마와 `z.infer`를 함께 둡니다. Git에 적은 정적 자료는 `interface`, 판별 가능한 유니온, `satisfies`로 검사합니다. 언어별 설명 개수나 실제 파일의 존재 여부는 별도로 테스트합니다.
+- 도메인은 React, Next.js, TanStack Query, 화면 컴포넌트에 의존하지 않습니다. 순환 참조와 금지된 import는 [oxlint 설정](../.oxlintrc.json)에서 검사합니다. 타입 좁히기와 `as const`를 활용하고 `as SomeType`, non-null 단언, `any`를 사용하지 않습니다.
+
+| 변경하려는 동작 | 먼저 볼 모델 |
 |---|---|
-| `InvitePolicy` | 초대 코드 검증·정규화, 화면과 스토어 링크에 실어도 되는 코드, 공개해도 되는 초대자 정보 |
-| `AnalyticsPolicy` | 집계해도 되는 주소와 이벤트, `data-analytics` 변환 |
-| `ConsentPolicy` | 동의 기록의 유효 기간, Consent Mode 값 |
-| `UpdatePolicy` · `ReleaseHighlightPolicy` | 업데이트 제목·앵커·변경일·스토어 문안, 미리 보일 화면 |
-| `LegalDocumentPolicy` | 약관 Markdown의 조항과 고정 앵커 |
+| 기능별 묶음·대표·관련 가이드와 캡처 | [FeatureGuidePolicy](../src/features/feature-guides/domains/feature-guide.model.ts) |
+| 요금제별 한도와 앱 비교표의 열 순서 | [PlanComparisonPolicy](../src/features/feature-guides/domains/plan-comparison.model.ts), [ComparePolicy](../src/features/compare/domains/compare.model.ts) |
+| 출시·서비스 기록의 월별 목록과 버전별 소개 | [UpdatePolicy](../src/features/updates/domains/update.model.ts), [ReleaseHighlightPolicy](../src/features/updates/domains/release-highlight.model.ts) |
+| RSS 항목 선택과 수정일 | [FeedPolicy](../src/features/discovery/domains/feed.model.ts) |
+| 초대 코드 검증·복사·스토어 전달 | [InvitePolicy](../src/features/invite/domains/invite.model.ts) |
+| 공개 경로·이벤트 검증과 동의 만료 | [AnalyticsPolicy](../src/features/analytics/domains/analytics.model.ts), [ConsentPolicy](../src/features/analytics/domains/consent.model.ts) |
+| 약관 조항과 고정 앵커 | [LegalDocumentPolicy](../src/features/legal/domains/legal-document.model.ts) |
 
-규칙을 바꾸면 같은 폴더의 테스트를 먼저 고칩니다. 테스트 이름은 한국어로 결과를 적고, 준비가 길면 `// Given` `// When` `// Then`으로 나눕니다.
+### 테스트
+
+`*.model.test.ts`에 어떤 상황에서 어떤 결과가 필요한지 한국어로 적습니다. `// Given`은 최소 입력, `// When`은 순수 함수나 화면이 부르는 Policy 실행, `// Then`은 사용자가 관찰할 수 있는 결과입니다. 예를 들어 [피드 테스트](../src/features/discovery/domains/feed.model.test.ts)는 기록이 늘어도 가이드 링크가 사라지지 않는지 확인합니다. [초대 테스트](../src/features/invite/domains/invite.model.test.ts)는 없는 코드와 일시적인 조회 실패를 구별합니다. 시간은 인자로 주고 입출력은 경계에서 대역으로 교체합니다.
 
 ## 서버와 클라이언트
 
-페이지와 화면은 Server Component입니다. `'use client'`는 눌러서 바뀌는 가장 작은 조각에만 둡니다(첫 화면 발도장, 고양이 고르기, 콕 찌르기, AI 예시, 복사, 언어 전환, 메뉴, 화면 모드, 동의 카드). 전체 문구를 클라이언트로 보내지 않고 필요한 문구만 props로 넘깁니다.
-
-- 자바스크립트 없이 되는 것은 HTML과 CSS로 합니다. FAQ와 지난 업데이트는 `<details>`, 패치노트 종류 고르기는 라디오와 `:has()`입니다.
-- 모바일 메뉴와 화면 모드 메뉴 코드는 처음 열 때 불러옵니다. 모바일 메뉴는 코드를 못 받거나 자바스크립트가 꺼져 있으면 `<details>` 메뉴로 대신합니다.
-- React Compiler를 켜 두었으므로 `useMemo`·`useCallback`을 손으로 넣지 않습니다.
-- 콘텐츠가 Git에 있어 공개 페이지에는 조회 라이브러리를 쓰지 않습니다. TanStack Query는 초대 코드 페이지에만 있고, 다른 페이지 번들에 들어가지 않는지 `tests/build/invite.test.ts`가 확인합니다.
-
-### 초대 코드 페이지
-
-`page.tsx`가 요청마다 새 `QueryClient`를 만들어 조회를 시작하고 기다리지 않습니다. 진행 중인 조회까지 `dehydrate`해 `HydrationBoundary`로 내려보내므로 화면 틀이 먼저 나가고, 같은 응답 안에서 친구 이름이 채워지며, 브라우저는 다시 요청하지 않습니다.
-
-- 블록(`InviteGreeting`, `InviteCodeCopy`, `InviteStoreLinks`)은 검증한 코드만 받고, `X.Contents`가 `useSuspenseQuery(getInvitePreviewQueryOptions(code))`로 같은 결과를 나눠 씁니다. 로딩과 오류 모양은 `X.Loading`·`X.Error`에 둡니다.
-- 없는 코드·바뀐 링크·네트워크 오류는 예외가 아니라 `failed` 결과입니다. 예상 밖 오류만 `InviteQueryBoundary`(`QueryErrorResetBoundary` + `ErrorBoundary` + `Suspense`)와 라우트의 `error.tsx`가 받습니다.
-- 링크·캐시·개인정보 규칙은 [친구 초대 링크](rendering-seo.md#친구-초대-링크-i코드)에 있습니다.
-
-## 레이아웃 컴포넌트
-
-`@/components/ui/layout`에서 가져옵니다. Base UI와 같은 `render` 계약을 따라 `render={<section />}`처럼 의미 있는 태그로 바꿉니다. `useRender`는 훅이라 서버에서 쓸 수 없어, 배치만 하는 이 컴포넌트들은 훅 없는 `renderLayoutElement`로 같은 규칙을 구현합니다.
-
-| 컴포넌트 | 역할 |
-|---|---|
-| `Box` | 의미 있는 태그로 감싸는 가장 작은 블록 |
-| `HStack` / `VStack` | 가로 / 세로 배치. `gap`(1 = 4px, `section`은 큰 묶음 사이), `align`, `justify`, `wrap` |
-| `Grid` | 격자. `columns`는 가장 넓은 화면의 열 수 |
-| `Centered` | 가로·세로 가운데 |
-| `ReadableContent` | 최대 폭과 화면 여백. `gutter`는 카드(`card`)와 본문(`text`)의 왼쪽 선을 맞춘다 |
-
-페이지는 `MarketingLayout` 안에 `PageHero`, `Section`(제목 아래 내용), `SplitSection`(왼쪽 제목·오른쪽 내용), `SketchCard`를 쌓습니다. 섹션 사이 간격은 `MarketingLayout`이 정합니다.
+- `page.tsx`는 언어·슬러그 확인, 정적 경로, 메타데이터, 요청에 필요한 데이터 준비를 맡습니다. `generateMetadata`와 공유 이미지가 같은 입력 검사를 쓰면 해당 경로 옆에 해석 함수를 둡니다. 페이지마다 별도 컨테이너나 공통 페이지 팩토리를 만들 필요는 없습니다.
+- 본문은 Server Component에서 만듭니다. FAQ와 보관함은 `<details>`, 패치노트 분류는 라디오와 `:has()`로 동작합니다. 상태·구독·브라우저 API가 필요한 가장 작은 경계에 `'use client'`를 둡니다. 데이터 전체를 props로 전달하지 않습니다.
+- 초대 코드가 유효하면 요청별 QueryClient로 조회를 시작하고 진행 중인 결과도 `dehydrate`합니다. `InviteGreeting`과 `InviteActions`는 `InviteQueryBoundary`로 같은 결과를 읽습니다. 복사와 스토어 버튼은 `InvitePolicy.shareableCode`로 한 번 판정한 값을 공유합니다. 실패 종류와 보호 헤더는 [초대 링크](rendering-seo.md#친구-초대-링크)에 정리했습니다.
+- React Compiler가 켜져 있습니다. 렌더링 비용을 측정한 뒤 필요한 최적화만 적용합니다. [빌드 테스트](../tests/build/pages.test.ts)가 브라우저에 공개 본문 카탈로그가 섞이는지 검사합니다.
 
 ## 컴포넌트 규칙
 
-- **바깥 배치를 모릅니다.** 컴포넌트는 자기 margin·위치를 정하지 않고 부모가 `className`이나 레이아웃 컴포넌트로 정합니다.
-- **원본 props를 지킵니다.** `ComponentProps<typeof 원본>`에서 바꿀 것만 `Omit`하고 나머지는 그대로 넘깁니다. 값은 `value`/`onValueChange`, 열림은 `open`/`onOpenChange`처럼 원본 이름을 씁니다.
-- **데이터는 쓰는 곳에서 읽습니다.** 여러 단계로 내려보내지 않습니다.
-- **역할이 있을 때만 나눕니다.** `XxxContainer`·`XxxView` 같은 이름뿐인 래퍼를 만들지 않습니다.
-- **분기와 목록 처리**는 ts-pattern `match().exhaustive()`와 es-toolkit을 씁니다. 타입 단언(`as`)과 `!`는 lint가 막습니다(`as const`는 됩니다).
-- **주석**은 코드로 알 수 없는 외부 제약과 이유만 적습니다.
-- 경로는 `localizedPath()`로 만들어 `typedRoutes`가 검사하게 합니다.
+1. [기본 UI](../src/components/ui/)에서 버튼·탭·표·메뉴·시트 등을 먼저 찾습니다. 추가할 때는 [shadcn의 Base UI 구현](https://ui.shadcn.com/docs/components/base/button)과 [프로젝트 설정](../components.json)을 기준으로 접근성, 키보드 동작, `data-slot`, 기존 토큰을 확인합니다.
+2. `ComponentProps<typeof 원본>`에서 바꾸는 값만 `Omit`합니다. 원본이 `open/onOpenChange`, `value/onValueChange`를 쓰면 그 이름을 유지합니다. 링크는 `Link`에 `buttonVariants`를 적용해 이동 의미를 살립니다.
+3. `MarketingLayout`이 섹션 간격을 정하고 `PageHero`, `Section`, `SplitSection`, `SketchCard`가 내용을 그립니다. 부모가 바깥 여백과 위치를 정합니다. `ui/layout`의 `HStack`, `VStack`, `Grid`, `Centered`, `ReadableContent`는 서버에서도 쓸 수 있고 `render={<section />}`처럼 태그를 고릅니다.
+4. 내부 경로는 `localizedPath`와 `Link`, 같은 페이지는 `<a href="#…">`를 씁니다. `HashFocus`가 도착한 제목으로 포커스를 옮깁니다. 새 창은 `rel="noopener noreferrer"`와 새 창 안내를 함께 둡니다.
 
-새 기본 컴포넌트는 Base UI로 만들고 `ui/`에 둡니다. shadcn 레지스트리의 구현이 필요하면 `components.json` 설정으로 `pnpm dlx shadcn@latest add <이름>`을 실행한 뒤 아래 토큰과 손그림 테두리에 맞춥니다.
+### 디자인 토큰
 
-## 디자인 토큰
+[globals.css](../src/app/globals.css)에서 종이색 `background`, 카드 `card`, 구역별 `crayon-*`, 행동 강조색 `brand`를 관리합니다. 주황 버튼은 `primary-foreground`로 대비를 맞추고 새 토큰에는 `.dark` 값도 둡니다. 제목은 Aido Hand, 본문은 Wanted Sans입니다. 화면 폭·여백은 `max-w-site`, `px-gutter`, `px-page`, `px-inset`, `gap-section`을 사용합니다. `--spacing-*`와 `--container-*`에 같은 이름을 쓰면 `max-w-*`가 간격 값이 될 수 있습니다.
 
-`src/app/globals.css` 한 곳에 있고, 손그림 테두리와 밑줄은 `src/components/sketch/sketch.css`의 유틸리티(`sketch-frame`, `sketch-button`, `sketch-underline`, `sketch-rule`…)입니다.
-
-- **색**: 종이(`background`) 위에 카드(`card`), 구역을 나누는 크레용 색(`crayon-*`), 행동에만 쓰는 주황(`brand`). 주황 위의 글자는 대비 때문에 흰색이 아닌 `primary-foreground`입니다.
-- **다크 모드**: `.dark`가 같은 이름의 값을 바꿉니다. 새 색은 두 모드에 함께 적습니다. next-themes가 첫 그리기 전에 기기 설정을 반영합니다.
-- **글자**: 제목은 `font-display`(Aido Hand), 본문은 Wanted Sans. 크기는 `text-display-xl|lg|md|sm`, `text-title`, `text-body-lg|body`, `text-label|caption|micro`입니다.
-- **폭과 여백**: `max-w-site`, `px-gutter`, `px-page`, `px-inset`, `gap-section`. `--spacing-*`와 `--container-*`에 같은 이름을 쓰면 `max-w-*`가 간격 값으로 바뀌므로 겹치지 않게 짓습니다.
-- `sketch-frame`의 테두리는 상자 밖으로 그려져 `overflow-hidden`을 주면 잘립니다. 화면을 잘라 보일 때는 안쪽에 `ScreenPeek`를 씁니다.
-- `cn`의 병합 표(`src/lib/cn-tables.ts`)는 `next.config.ts`의 `withCn`이 만드는 파일이라 직접 고치지 않습니다.
-
-움직임은 누른 결과를 보일 때만 CSS로 넣고, 동작 줄이기 설정에서는 모두 끕니다.
-
-## 이동과 포커스
-
-내부 이동은 `<Link>`, 같은 페이지 앵커는 `<a href="#…">`입니다. 모든 공개 페이지 바닥글에 `#download`가 있어 머리글의 앱 다운로드는 페이지를 떠나지 않습니다. `HashFocus`가 도착한 섹션의 제목으로 포커스를 옮기고, 지금 보는 페이지의 링크를 다시 누르면 맨 위 제목으로 보냅니다. 바깥 링크는 `target="_blank"`와 `rel="noopener noreferrer"`, 스크린리더용 새 창 안내를 함께 둡니다.
+[sketch.css](../src/components/sketch/sketch.css)의 `sketch-frame`은 상자 바깥까지 그립니다. 캡처를 잘라야 할 때는 안쪽 `ScreenPeek`에만 잘라내기를 적용합니다. 모션은 동작 줄이기 설정을 따릅니다. `src/lib/cn-tables.ts`는 빌드에서 `withCn`이 생성합니다. 직접 수정하지 않습니다.
