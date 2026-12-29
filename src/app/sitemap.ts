@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next';
 
-import { SERVICE_CONTENT_UPDATED_AT } from '@/components/media/data/app-screenshots';
 import { COMPARE_UPDATED_AT } from '@/features/compare/data/compare';
 import { featureGuides, featuresHubUpdatedAt } from '@/features/feature-guides/data/feature-guides';
 import { legalDocuments } from '@/features/legal/data/legal-documents';
@@ -19,7 +18,7 @@ const pages: { path: PublicPath; updatedAt: string }[] = [
   },
   {
     path: '/features',
-    updatedAt: UpdatePolicy.lastChangedOn([featuresHubUpdatedAt, SERVICE_CONTENT_UPDATED_AT]),
+    updatedAt: featuresHubUpdatedAt,
   },
   ...featureGuides,
   { path: '/compare', updatedAt: COMPARE_UPDATED_AT },

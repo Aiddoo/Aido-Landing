@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
 
-import { type FeatureGuide, premiumOnlyGuides } from '../data/feature-guides';
+import { type FeatureGuide, FeatureGuidePolicy } from '../domains/feature-guide.model';
 import { GuideIcon } from './guide-icon';
 
 export type GuideLinkProps = Omit<ComponentProps<typeof Link>, 'href' | 'locale'> & {
@@ -49,7 +49,7 @@ export function GuideSummaryLink({ locale, guide, placement }: GuideSummaryLinkP
       <span className="min-w-0">
         <span className="flex flex-wrap items-center gap-2 text-body-lg leading-snug font-bold underline-offset-4 group-hover:underline">
           {content.label}
-          {premiumOnlyGuides.has(guide.slug) && (
+          {FeatureGuidePolicy.isPremiumOnly(guide) && (
             <Badge className="bg-foreground text-background">{featureHub.premiumBadge}</Badge>
           )}
         </span>

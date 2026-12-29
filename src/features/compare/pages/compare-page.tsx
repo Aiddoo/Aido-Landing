@@ -15,12 +15,13 @@ import { Doodle } from '@/components/sketch/doodle';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { Grid, HStack, ReadableContent, VStack } from '@/components/ui/layout';
 import { GuideIcon } from '@/features/feature-guides/components/guide-icon';
-import { getFeatureGuide } from '@/features/feature-guides/data/feature-guides';
+import { featureGuidePath } from '@/features/feature-guides/data/feature-guide-routes';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
 
-import { COMPARE_CHECKED_AT, COMPARE_UPDATED_AT, compareApps } from '../data/compare';
+import { COMPARE_CHECKED_AT, COMPARE_UPDATED_AT } from '../data/compare';
+import { ComparePolicy } from '../domains/compare.model';
 
 const PHONE_SIZES = '(min-width: 640px) 220px, 32vw';
 
@@ -64,14 +65,7 @@ export function ComparePage({ locale }: { locale: Locale }) {
           locale={locale}
           caption={compare.tableCaption}
           labelHeader={compare.featureLabel}
-          columns={compareApps.map((app) => compare.apps[app])}
-          highlightedColumn={0}
-          groups={compare.rowGroups.map((rows) =>
-            rows.map((row) => ({
-              label: row.feature,
-              values: compareApps.map((app) => row[app]),
-            })),
-          )}
+          {...ComparePolicy.table(compare)}
         />
         <p className="text-caption text-muted-foreground">{compare.tableNote}</p>
       </Section>
@@ -92,7 +86,7 @@ export function ComparePage({ locale }: { locale: Locale }) {
               <p>{highlight.body}</p>
               <HStack wrap="wrap" className="gap-x-6 gap-y-1.5">
                 {highlight.links.map((link) => (
-                  <TextLink key={link.slug} locale={locale} path={getFeatureGuide(link.slug).path}>
+                  <TextLink key={link.slug} locale={locale} path={featureGuidePath(link.slug)}>
                     {link.label}
                   </TextLink>
                 ))}
@@ -124,7 +118,7 @@ export function ComparePage({ locale }: { locale: Locale }) {
                 <VStack gap={1}>
                   <h3 className="text-title">
                     <Link
-                      href={localizedPath(locale, getFeatureGuide(point.slug).path)}
+                      href={localizedPath(locale, featureGuidePath(point.slug))}
                       className="underline-offset-4 hover:underline"
                     >
                       {point.title}

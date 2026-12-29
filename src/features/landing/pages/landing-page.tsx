@@ -21,7 +21,8 @@ import { StickyNote } from '@/components/sketch/sticky-note';
 import { buttonVariants } from '@/components/ui/button-variants';
 import { Box, HStack, ReadableContent, VStack } from '@/components/ui/layout';
 import { GuideLink } from '@/features/feature-guides/components/guide-link';
-import { getFeatureGuide } from '@/features/feature-guides/data/feature-guides';
+import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import { FeatureGuidePolicy } from '@/features/feature-guides/domains/feature-guide.model';
 import { getReleaseHighlightByVersion } from '@/features/updates/data/release-highlights';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
@@ -497,7 +498,7 @@ function InviteSection({ locale }: SectionProps) {
           <p className="text-caption text-muted-foreground">{invite.conditionNote}</p>
           <GuideLink
             locale={locale}
-            guide={getFeatureGuide('friend-invite')}
+            guide={FeatureGuidePolicy.requireBySlug(featureGuides, 'friend-invite')}
             placement="home_guides"
             className={buttonVariants({ variant: 'outline' })}
           >

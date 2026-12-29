@@ -1,17 +1,10 @@
-import type { FeatureGuideSlug } from '@/features/feature-guides/data/feature-guides';
+import type { Comparison } from '@/features/compare/domains/compare.model';
+import type { FeatureGuideSlug } from '@/features/feature-guides/data/feature-guide-routes';
 
 import type { Localized } from '../config';
 
-type CompareRow = {
-  feature: string;
-  aido: string;
-  todomate: string;
-  ticktick: string;
-  todoist: string;
-};
-
 /** 경쟁 앱 정보는 공식 페이지·스토어에서 확인한 사실만 쓴다. */
-type CompareContent = {
+type CompareContent = Comparison & {
   title: string;
   metaTitle: string;
   description: string;
@@ -20,9 +13,6 @@ type CompareContent = {
   tableTitle: string;
   tableCaption: string;
   featureLabel: string;
-  apps: { aido: string; todomate: string; ticktick: string; todoist: string };
-  /** 성격이 비슷한 행끼리 묶는다. */
-  rowGroups: CompareRow[][];
   tableNote: string;
   whyTitle: string;
   highlight: { title: string; body: string; links: { label: string; slug: FeatureGuideSlug }[] };

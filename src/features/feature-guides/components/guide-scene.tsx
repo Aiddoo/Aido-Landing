@@ -6,7 +6,8 @@ import { Box } from '@/components/ui/layout';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 
-import type { FeatureGroupId, FeatureGuide, FeatureGuideSlug } from '../data/feature-guides';
+import type { FeatureGuideSlug } from '../data/feature-guide-routes';
+import type { FeatureGroupId, FeatureGuide, GuideScreens } from '../domains/feature-guide.model';
 import { GuideScreen } from './guide-screen';
 
 const cloud = <Doodle name="cloud" className="absolute top-9 left-[5%] w-36 lg:w-43" />;
@@ -78,18 +79,19 @@ const guideDoodles: Partial<Record<FeatureGuideSlug, ReactNode>> = {
 export interface GuideSceneProps {
   locale: Locale;
   guide: FeatureGuide;
+  hero: GuideScreens['hero'];
 }
 
 /** 가이드 머리의 오른쪽 그림. 첫 화면과 묶음을 소개하는 쪽지를 보여 준다. */
-export function GuideScene({ locale, guide }: GuideSceneProps) {
-  const { featureGuides, featureHub } = getMessages(locale);
+export function GuideScene({ locale, guide, hero }: GuideSceneProps) {
+  const { featureHub } = getMessages(locale);
   return (
     <Box className="relative h-105 lg:h-full lg:min-h-130">
       {guideDoodles[guide.slug] ?? groupDoodles[guide.group]}
       <GuideScreen
         locale={locale}
-        screen={guide.screens[0]}
-        alt={featureGuides.guides[guide.slug].screens[0].alt}
+        screen={hero.screen}
+        alt={hero.alt}
         sizes="(min-width: 1024px) 290px, 240px"
         preload
         fetchPriority="high"

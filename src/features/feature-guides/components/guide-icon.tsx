@@ -17,7 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 
-import type { FeatureGuideSlug } from '../data/feature-guides';
+import type { FeatureGuideSlug } from '../data/feature-guide-routes';
 
 const guideIcons: Record<FeatureGuideSlug, LucideIcon> = {
   'todo-calendar': CalendarDays,

@@ -1,13 +1,16 @@
 import * as z from 'zod/mini';
 
-import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import {
+  featureGuidePath,
+  featureGuideSlugs,
+} from '@/features/feature-guides/data/feature-guide-routes';
 import { type Locale, locales } from '@/i18n/config';
 import { getPublicPath, localizedPath, type PublicPath, publicPaths } from '@/lib/public-routes';
 import { sanitizeCampaign } from '@/lib/sanitize-campaign';
 import { SITE_URL } from '@/lib/seo';
 
 const localeSchema = z.enum(['ko', 'en']);
-const featureSlugSchema = z.enum(featureGuides.map((guide) => guide.slug));
+const featureSlugSchema = z.enum(featureGuideSlugs);
 
 /** GA4와 Vercel에 같은 이름과 파라미터로 보낸다. 여기 없는 이벤트는 보내지 않는다. */
 export const analyticsEventSchema = z.discriminatedUnion('name', [
@@ -98,7 +101,7 @@ function toPage(rawUrl: string, fallbackLocale: Locale): AnalyticsPage | null {
 
   const prefix = url.pathname.split('/')[1];
   const locale = locales.find((item) => item === prefix) ?? fallbackLocale;
-  const guide = featureGuides.find((item) => item.path === path);
+  const featureSlug = featureGuideSlugs.find((slug) => featureGuidePath(slug) === path);
   const location = new URL(localizedPath(locale, path), SITE_URL);
   // 초대 코드는 UTM 값에도 들어갈 수 있어 초대 경로에서는 쿼리를 모두 버린다.
   if (path !== '/invite') location.search = sanitizeCampaign(url.searchParams).toString();
@@ -106,9 +109,9 @@ function toPage(rawUrl: string, fallbackLocale: Locale): AnalyticsPage | null {
   const page = analyticsPageSchema.safeParse({
     location: location.href,
     path: location.pathname,
-    type: guide ? 'feature_guide' : toPageType(path),
+    type: featureSlug ? 'feature_guide' : toPageType(path),
     locale,
-    ...(guide ? { featureSlug: guide.slug } : {}),
+    ...(featureSlug ? { featureSlug } : {}),
   });
   return page.success ? page.data : null;
 }

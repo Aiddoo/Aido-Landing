@@ -1,4 +1,5 @@
-import { getFeatureGroups } from '@/features/feature-guides/data/feature-guides';
+import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import { FeatureGuidePolicy } from '@/features/feature-guides/domains/feature-guide.model';
 import { legalDocumentIds, legalDocuments } from '@/features/legal/data/legal-documents';
 import { releaseNotes } from '@/features/updates/data/patch-notes';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
@@ -109,7 +110,14 @@ function platforms({ home }: MessageCatalog) {
 }
 
 function pagesIn(locale: Locale) {
-  const { compare, featureGuides, featureHub, legal, meta, patchNotes } = getMessages(locale);
+  const {
+    compare,
+    featureGuides: guideLabels,
+    featureHub,
+    legal,
+    meta,
+    patchNotes,
+  } = getMessages(locale);
   const { language, pages, policies } = headings[locale];
   const { appStore, googlePlay } = getStoreLinks(locale);
   const link = (path: PublicPath, title: string, description: string) =>
@@ -126,11 +134,11 @@ function pagesIn(locale: Locale) {
       link('/compare', compare.title, compare.description),
       link('/patch-notes', patchNotes.title, patchNotes.description),
     ]),
-    ...getFeatureGroups().map(({ id, guides }) =>
+    ...FeatureGuidePolicy.groups(featureGuides).map(({ id, guides }) =>
       section(
         featureHub.groups[id].title,
         guides.map(({ path, slug }) => {
-          const guide = featureGuides.guides[slug];
+          const guide = guideLabels.guides[slug];
           return link(path, guide.title, guide.cardDescription);
         }),
       ),

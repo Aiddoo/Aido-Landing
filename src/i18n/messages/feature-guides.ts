@@ -1,9 +1,8 @@
+import type { GuideScreenCopy } from '@/features/feature-guides/domains/feature-guide.model';
+
 import type { Localized } from '../config';
 
-/** 가이드 화면(data/feature-guides.ts의 screens)과 같은 순서. 첫 화면은 머리 그림이라 설명이 없다. */
-type GuideScreensCopy = [{ alt: string }, ...{ alt: string; caption: string }[]];
-
-type FeatureGuideContent = {
+type FeatureGuideContent = GuideScreenCopy & {
   /** 메뉴·현재 위치·관련 기능에 쓰는 짧은 이름 */
   label: string;
   title: string;
@@ -14,9 +13,6 @@ type FeatureGuideContent = {
   details: { title: string; body: string }[];
   plans: { free: string; premium: string };
   faq: { question: string; answer: string }[];
-  screens: GuideScreensCopy;
-  /** data/feature-guides.ts의 wideScreens와 같은 순서다. */
-  wideScreens?: { name: string; body: string; alt: string }[];
 };
 
 /** 모두 무료라 요금제를 나누지 않는 가이드 */

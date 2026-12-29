@@ -16,7 +16,6 @@ export const screenshotFiles = {
 } as const;
 
 export type AppScreenshotKey = keyof typeof screenshotFiles;
-export const SERVICE_CONTENT_UPDATED_AT = '2026-12-28';
 
 export function getAppScreenshot(locale: Locale, key: AppScreenshotKey) {
   const [platform, filename] = screenshotFiles[key];

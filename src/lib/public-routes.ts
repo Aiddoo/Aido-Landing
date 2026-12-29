@@ -1,4 +1,7 @@
-import { featureGuides } from '@/features/feature-guides/data/feature-guides';
+import {
+  featureGuidePath,
+  featureGuideSlugs,
+} from '@/features/feature-guides/data/feature-guide-routes';
 import { releaseHighlightPaths } from '@/features/updates/data/release-highlight-paths';
 import type { Locale } from '@/i18n/config';
 
@@ -13,7 +16,7 @@ export const publicPaths = [
   '/privacy',
   '/account-deletion',
   '/invite',
-  ...featureGuides.map((guide) => guide.path),
+  ...featureGuideSlugs.map(featureGuidePath),
   ...releaseHighlightPaths,
 ] as const;
 

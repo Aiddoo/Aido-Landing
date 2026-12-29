@@ -1,5 +1,5 @@
-import type { FeatureGroupId } from '@/features/feature-guides/data/feature-guides';
 import type { ServiceFeatureId } from '@/features/feature-guides/data/service-features';
+import type { FeatureGroupId } from '@/features/feature-guides/domains/feature-guide.model';
 
 import type { Localized } from '../config';
 
