@@ -9,6 +9,7 @@ import { resolveLocale } from '@/i18n/resolve-locale';
 import { buildPageMetadata } from '@/lib/seo';
 
 type Props = PageProps<'/[locale]/patch-notes'>;
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = resolveLocale((await params).locale);
   return buildPageMetadata({

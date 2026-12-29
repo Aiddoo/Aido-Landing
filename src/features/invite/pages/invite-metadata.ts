@@ -22,8 +22,6 @@ export function buildInviteMetadata(locale: Locale): Metadata {
   return {
     title: { absolute: title },
     description: invite.metaDescription,
-    // 레이아웃의 홈 canonical과 hreflang을 물려받지 않는다.
-    alternates: {},
     robots: { index: false, follow: false },
     openGraph: { ...openGraph, url: undefined, images },
     twitter: { ...twitter, images },

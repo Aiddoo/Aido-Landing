@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from 'next-themes';
 import type { Organization, WebSite, WithContext } from 'schema-dts';
 
@@ -12,9 +12,9 @@ import { languageTags, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { resolveLocale } from '@/i18n/resolve-locale';
 import {
-  buildSocialMetadata,
+  APP_STORE_ID,
   INSTAGRAM_URL,
-  languageAlternates,
+  SEARCH_ROBOTS,
   LINK_HUB_URL,
   SITE_NAME,
   SITE_URL,
@@ -22,39 +22,48 @@ import {
   YOUTUBE_URL,
 } from '@/lib/seo';
 
-type LocaleLayoutProps = LayoutProps<'/[locale]'>;
+import '../globals.css';
+
+export const viewport = {
+  // 머리글 배경(--card)과 같은 색
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#282138' },
+  ],
+} satisfies Viewport;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  category: 'productivity',
+  creator: '레드밴드',
+  publisher: '레드밴드',
+  manifest: '/site.webmanifest',
+  itunes: {
+    appId: APP_STORE_ID,
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.NAVER_SITE_VERIFICATION
+      ? { 'naver-site-verification': process.env.NAVER_SITE_VERIFICATION }
+      : undefined,
+  },
+  robots: SEARCH_ROBOTS,
+  icons: {
+    icon: [
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
+};
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
 }
 
-export async function generateMetadata({
-  params,
-}: Omit<LocaleLayoutProps, 'children'>): Promise<Metadata> {
-  const locale = resolveLocale((await params).locale);
-  const messages = getMessages(locale);
-
-  return {
-    metadataBase: new URL(SITE_URL),
-    title: {
-      default: messages.meta.title,
-      template: `%s | ${SITE_NAME}`,
-    },
-    description: messages.meta.description,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: languageAlternates(''),
-    },
-    ...buildSocialMetadata({
-      locale,
-      title: messages.meta.openGraphTitle,
-      description: messages.meta.openGraphDescription,
-      path: '',
-    }),
-  };
-}
-
-export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
+export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const locale = resolveLocale((await params).locale);
   const messages = getMessages(locale);
 

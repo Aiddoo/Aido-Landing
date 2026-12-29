@@ -40,6 +40,23 @@ describe('초대 링크', () => {
 });
 
 describe('언어 고르기', () => {
+  it.each([
+    ['en;q=0,ko;q=1', '/ko'],
+    ['ko-KR;q=0.4, en-US;q=0.9', '/en'],
+    ['fr;q=1, en-GB;q=0.8, ko;q=0.8', '/en'],
+    ['en;q=2, ko', '/ko'],
+    ['ko;q=0, *;q=0.8', '/en'],
+  ])('지원 언어의 선호도와 순서에 맞춰 %s를 %s로 연다', (acceptLanguage, destination) => {
+    // Given
+    const headers = { 'accept-language': acceptLanguage };
+
+    // When
+    const target = rewriteTarget('/', headers);
+
+    // Then
+    expect(target).toBe(destination);
+  });
+
   it('쿠키, 브라우저 언어, 한국어 순으로 고른다', () => {
     expect(rewriteTarget('/', { cookie: 'NEXT_LOCALE=en', 'accept-language': 'ko' })).toBe('/en');
     expect(rewriteTarget('/privacy', { 'accept-language': 'en-US,en;q=0.9' })).toBe('/en/privacy');

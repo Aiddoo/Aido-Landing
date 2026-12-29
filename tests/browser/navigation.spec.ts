@@ -1,8 +1,43 @@
 import { expect, type Page } from '@playwright/test';
 
+import { SITE_URL } from '@/lib/seo';
+
 import { collectErrors, test } from './support/visitor';
 
 const PHONE = { width: 390, height: 844 };
+
+test('언어 없는 주소는 브라우저 언어로 같은 페이지를 열고 주소를 유지한다', async ({ request }) => {
+  // Given
+  const paths = ['/', '/terms', '/privacy', '/account-deletion', '/patch-notes', '/features'];
+
+  for (const path of paths) {
+    // When
+    const response = await request.get(`${path}?utm_source=test`, {
+      headers: { 'accept-language': 'en-US,ko;q=0.7' },
+      maxRedirects: 0,
+    });
+
+    // Then
+    expect(response.status(), path).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('<html lang="en"');
+    expect(html).toContain(`rel="canonical" href="${SITE_URL}/en${path === '/' ? '' : path}"`);
+    expect(response.headers()['cache-control']).toContain('no-store');
+  }
+});
+
+test('등록되지 않은 언어와 상세 주소는 404로 응답한다', async ({ request }) => {
+  // Given
+  const paths = ['/fr', '/ko/features/unknown', '/en/patch-notes/unknown'];
+
+  for (const path of paths) {
+    // When
+    const response = await request.get(path);
+
+    // Then
+    expect(response.status(), path).toBe(404);
+  }
+});
 
 const mainNavigation = (page: Page) => page.getByRole('navigation', { name: '주요 메뉴' });
 

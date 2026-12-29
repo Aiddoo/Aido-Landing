@@ -11,7 +11,16 @@ const inviteCode = (page: Page) => page.locator('[data-slot=invite-code]:visible
 const playLink = (page: Page) => page.locator('a[data-analytics*=google_play]:visible');
 const copyButton = (page: Page) => page.getByRole('button', { name: '초대 코드 복사' });
 
-for (const path of ['/i/BCD234', '/i/invalid', '/ko/invite/invalid', '/en/invite/invalid']) {
+for (const path of [
+  '/i/BCD234',
+  '/i/invalid',
+  '/invite',
+  '/invite/BCD234',
+  '/ko/invite',
+  '/en/invite',
+  '/ko/invite/invalid',
+  '/en/invite/invalid',
+]) {
   test(`${path} 응답은 저장·색인·referrer 전송을 막는다`, async ({ request }) => {
     const response = await request.get(path);
     expect(response.ok()).toBe(true);
