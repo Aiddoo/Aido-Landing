@@ -5,7 +5,7 @@
 - 구현에는 코드·문서·관련 검증을 포함합니다. 작업 중에는 바꾼 부분을 검사하고 머지 전에는 로컬에서 `pnpm check`를 한 번 실행합니다.
 - PR에는 최종 동작, 선택 이유, 검사 결과와 남은 한계를 적습니다. 성능은 측정 조건과 근거를 함께 씁니다. PR 생성·머지·외부 게시와 운영 수집 요청은 요청한 범위에 맞춰 진행합니다.
 - [Aido Landing 보드](https://github.com/orgs/Aiddoo/projects/1)에 Issue와 PR을 연결하고 실제 담당자를 지정합니다. Issue에는 문제와 완료 조건을 적고 Feature, Bug, Task 중 알맞은 유형을 선택합니다. 관련 PR에서 Closes로 연결합니다.
-- 보드 상태는 Todo → In Progress → Done 순서입니다. 장애·배포 차단은 P1, 일반 개선은 P2, 문서·기록 정비는 P3입니다. PR에는 enhancement, bug, documentation, maintenance, dependencies, design, seo 중 필요한 라벨만 붙입니다.
+- 보드 상태는 Todo → In Progress → Done 순서입니다. 장애·배포 차단은 P1, 일반 개선은 P2, 문서·기록 정비는 P3입니다. 저장소의 `type: bug`, `type: refactor` 같은 작업 유형과 `area: invite`, `area: seo` 같은 변경 영역에서 필요한 라벨만 고릅니다.
 
 ## 검사 명령
 
