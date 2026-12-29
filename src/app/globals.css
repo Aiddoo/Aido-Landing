@@ -283,6 +283,13 @@
   }
 }
 
+/* 스크립트가 없으면 링크를 따라가도 details가 열려 있어 스토어 버튼을 가린다. */
+body:has(#download:target) [data-slot='site-header']:has([data-slot='mobile-menu-static']) {
+  @variant max-lg {
+    position: relative;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
