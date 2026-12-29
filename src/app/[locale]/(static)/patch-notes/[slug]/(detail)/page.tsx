@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { ReleaseHighlightPolicy } from '@/features/updates/domains/release-highlight.model';
 import { ReleaseHighlightsPage } from '@/features/updates/pages/release-highlights-page';
-import { brandNames, buildPageMetadata, describeCover } from '@/lib/seo';
+import { buildPageMetadata, describeCover } from '@/lib/page-metadata';
+import { brandNames } from '@/lib/seo';
 
 import { resolveRelease } from '../resolve-release';
 

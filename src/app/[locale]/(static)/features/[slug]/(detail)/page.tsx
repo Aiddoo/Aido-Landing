@@ -4,7 +4,7 @@ import { featureGuideSlugs } from '@/features/feature-guides/data/feature-guide-
 import { FeatureGuidePolicy } from '@/features/feature-guides/domains/feature-guide.model';
 import { FeatureGuidePage } from '@/features/feature-guides/pages/feature-guide-page';
 import { getMessages } from '@/i18n/messages';
-import { buildPageMetadata, describeCover } from '@/lib/seo';
+import { buildPageMetadata, describeCover } from '@/lib/page-metadata';
 
 import { resolveGuide } from '../resolve-guide';
 
