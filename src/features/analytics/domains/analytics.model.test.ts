@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
+import { locales } from '@/i18n/config';
+import { localizedPath, publicPaths } from '@/lib/public-routes';
+
 import { analyticsConfigSchema, analyticsEventSchema, AnalyticsPolicy } from './analytics.model';
 
 describe('analyticsEventSchema', () => {
+  // Given
   it.each([
     { name: 'download_click', store: 'app_store', cta_placement: 'invite' },
     {
@@ -14,9 +18,14 @@ describe('analyticsEventSchema', () => {
     { name: 'language_switch', target_locale: 'en' },
     { name: 'invite_code_copy', copy_result: 'manual' },
   ])('약속한 이벤트 $name을 받는다', (event) => {
-    expect(analyticsEventSchema.safeParse(event).success).toBe(true);
+    // When
+    const result = analyticsEventSchema.safeParse(event);
+
+    // Then
+    expect(result.success).toBe(true);
   });
 
+  // Given
   it.each([
     { name: 'download_click', store: 'app_store', placement: 'hero' },
     {
@@ -29,14 +38,24 @@ describe('analyticsEventSchema', () => {
     { name: 'invite_code_copy', copy_result: 'copied', code: 'BCD234' },
     { name: 'feature_guide_click', slug: 'ai-todo' },
   ])('모르는 이름과 추가 파라미터는 거부한다 (%#)', (event) => {
-    expect(analyticsEventSchema.safeParse(event).success).toBe(false);
+    // When
+    const result = analyticsEventSchema.safeParse(event);
+
+    // Then
+    expect(result.success).toBe(false);
   });
 });
 
 describe('analyticsConfigSchema', () => {
   it('공개 GA4 측정 ID 형식이 아니면 거부한다', () => {
+    // Given
     const config = { providers: [{ id: 'ga4', measurementId: 'secret' }] };
-    expect(analyticsConfigSchema.safeParse(config).success).toBe(false);
+
+    // When
+    const result = analyticsConfigSchema.safeParse(config);
+
+    // Then
+    expect(result.success).toBe(false);
   });
 });
 
@@ -50,61 +69,73 @@ describe('AnalyticsPolicy.parseAttributes', () => {
     } as const;
 
     // When
-    const analytics = AnalyticsPolicy.toAttributes(event)['data-analytics'];
+    const attributes = AnalyticsPolicy.toAttributes(event);
+    const restored = AnalyticsPolicy.parseAttributes(attributes['data-analytics']);
 
     // Then
-    expect(AnalyticsPolicy.parseAttributes(analytics)).toEqual(event);
+    expect(restored).toEqual(event);
   });
 
+  // Given
   it.each([
     '{bad json',
     undefined,
     '{"name":"invite_code_copy","copy_result":"manual","code":"BCD234"}',
   ])('읽을 수 없는 속성은 버린다 (%#)', (attribute) => {
-    expect(AnalyticsPolicy.parseAttributes(attribute)).toBeNull();
+    // When
+    const event = AnalyticsPolicy.parseAttributes(attribute);
+
+    // Then
+    expect(event).toBeNull();
   });
 });
 
 describe('AnalyticsPolicy.toPage', () => {
-  it.each(
-    (['ko', 'en'] as const).flatMap((locale) =>
-      [
-        '',
-        '/features',
-        '/compare',
-        '/features/ai-todo',
-        '/features/voice-notes',
-        '/patch-notes',
-        '/patch-notes/1-19-0',
-        '/privacy',
-        '/account-deletion',
-      ].map((route) => ({ locale, route })),
-    ),
-  )('/$locale$route에서 개인정보가 담긴 쿼리와 해시를 지운다', ({ locale, route }) => {
-    // Given
-    const url = `https://aido.kr/${locale}${route}?email=private%40example.com&token=secret#private`;
+  it.each(locales)(
+    '등록된 %s 페이지에서 임의 쿼리와 해시를 지우고 정규 경로를 보낸다',
+    (locale) => {
+      // Given
+      const paths = publicPaths.map((path) => localizedPath(locale, path));
 
-    // When
-    const page = AnalyticsPolicy.toPage(url, locale);
+      for (const path of paths) {
+        const url = `https://aido.kr${path}?email=private%40example.com&token=secret#private`;
 
-    // Then
-    expect(page).toMatchObject({
-      path: `/${locale}${route}`,
-      location: `https://aido.kr/${locale}${route}`,
-      locale,
-    });
-  });
+        // When
+        const page = AnalyticsPolicy.toPage(url, locale);
+
+        // Then
+        expect(page, path).toMatchObject({
+          path,
+          location: `https://aido.kr${path}`,
+          locale,
+        });
+      }
+    },
+  );
 
   it('주소의 언어를 먼저 쓰고, 없으면 화면 언어로 집계한다', () => {
-    expect(AnalyticsPolicy.toPage('/en/features', 'ko')).toMatchObject({
-      path: '/en/features',
-      type: 'features',
-    });
-    expect(AnalyticsPolicy.toPage('/', 'en')?.path).toBe('/en');
+    // Given
+    const englishFeatures = '/en/features';
+    const root = '/';
+
+    // When
+    const explicit = AnalyticsPolicy.toPage(englishFeatures, 'ko');
+    const fallback = AnalyticsPolicy.toPage(root, 'en');
+
+    // Then
+    expect(explicit).toMatchObject({ path: '/en/features', type: 'features' });
+    expect(fallback?.path).toBe('/en');
   });
 
   it('버전별 소개도 패치노트로 집계한다', () => {
-    expect(AnalyticsPolicy.toPage('/ko/patch-notes/1-19-0', 'ko')?.type).toBe('patch_notes');
+    // Given
+    const path = '/ko/patch-notes/1-19-0';
+
+    // When
+    const page = AnalyticsPolicy.toPage(path, 'ko');
+
+    // Then
+    expect(page?.type).toBe('patch_notes');
   });
 
   it('형식이 맞는 캠페인 값만 남긴다', () => {
@@ -119,6 +150,7 @@ describe('AnalyticsPolicy.toPage', () => {
     expect(page?.location).toBe('https://aido.kr/ko?utm_source=instagram');
   });
 
+  // Given
   it.each([
     '/ko/unknown-private-id',
     '/ko/services',
@@ -129,16 +161,22 @@ describe('AnalyticsPolicy.toPage', () => {
     'https://aido.kr/i/a/b',
     'https://aido.kr/ko/invite/a/b',
   ])('공개 경로가 아닌 %s는 집계하지 않는다', (url) => {
-    expect(AnalyticsPolicy.toPage(url, 'ko')).toBeNull();
+    // When
+    const page = AnalyticsPolicy.toPage(url, 'ko');
+
+    // Then
+    expect(page).toBeNull();
   });
 
-  it.each(['ko', 'en'] as const)('초대 코드는 어디에도 남기지 않는다 (%s)', (locale) => {
-    for (const path of ['i/BCD234', 'invite/BCD234', `${locale}/invite/BCD234`]) {
+  it.each(locales)('초대 코드를 경로와 캠페인 값 어디에도 남기지 않는다 (%s)', (locale) => {
+    // Given
+    const paths = ['i/BCD234', 'invite/BCD234', `${locale}/invite/BCD234`, `${locale}/invite`];
+
+    for (const path of paths) {
+      const url = `https://aido.kr/${path}?utm_content=BCD234&token=secret#private`;
+
       // When
-      const page = AnalyticsPolicy.toPage(
-        `https://aido.kr/${path}?utm_content=BCD234&token=secret#private`,
-        locale,
-      );
+      const page = AnalyticsPolicy.toPage(url, locale);
 
       // Then
       expect(page).toEqual({
@@ -174,11 +212,17 @@ describe('페이지별 분석 이벤트', () => {
 });
 
 describe('AnalyticsPolicy.toReferrer', () => {
-  it('외부 유입 주소는 도메인까지만 남긴다', () => {
-    expect(AnalyticsPolicy.toReferrer('https://google.com/search?q=private#personal')).toBe(
-      'https://google.com',
-    );
-    expect(AnalyticsPolicy.toReferrer('javascript:secret')).toBe('');
-    expect(AnalyticsPolicy.toReferrer('')).toBe('');
+  // Given
+  it.each([
+    ['https://google.com/search?q=private#personal', 'https://google.com'],
+    ['https://aido.kr/i/BCD234', 'https://aido.kr'],
+    ['javascript:secret', ''],
+    ['', ''],
+  ])('참조 주소의 경로와 쿼리를 제거하고 HTTP 출처만 남긴다 (%#)', (url, expected) => {
+    // When
+    const origin = AnalyticsPolicy.toReferrer(url);
+
+    // Then
+    expect(origin).toBe(expected);
   });
 });
