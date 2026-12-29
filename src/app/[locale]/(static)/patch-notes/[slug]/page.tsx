@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
 
-import { getReleaseHighlight, releaseHighlights } from '@/features/updates/data/release-highlights';
+import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { ReleaseHighlightsPage } from '@/features/updates/pages/release-highlights-page';
-import { resolveLocale } from '@/i18n/resolve-locale';
 import { buildPageMetadata } from '@/lib/seo';
+
+import { resolveRelease } from './resolve-release';
 
 type Props = PageProps<'/[locale]/patch-notes/[slug]'>;
 
@@ -15,10 +15,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale: rawLocale, slug } = await params;
-  const locale = resolveLocale(rawLocale);
-  const highlight = getReleaseHighlight(slug);
-  if (!highlight) notFound();
+  const { locale, highlight } = resolveRelease(await params);
   return buildPageMetadata({
     locale,
     path: highlight.path,
@@ -29,9 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { locale: rawLocale, slug } = await params;
-  const locale = resolveLocale(rawLocale);
-  const highlight = getReleaseHighlight(slug);
-  if (!highlight) notFound();
-  return <ReleaseHighlightsPage locale={locale} highlight={highlight} />;
+  const { locale, highlight, release } = resolveRelease(await params);
+  return <ReleaseHighlightsPage locale={locale} highlight={highlight} release={release} />;
 }

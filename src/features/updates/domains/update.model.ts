@@ -32,43 +32,70 @@ export type UpdateNote =
   | (ReleaseNote & { kind: 'app'; id: string })
   | (ServiceUpdate & { kind: 'service' });
 
-export const UpdatePolicy = {
-  toTimeline,
-  lastChangedOn,
-  anchorId,
-  headline,
-  formatStoreNotes,
-} as const;
-
-/** 앱 업데이트와 서비스 개선을 최신순 한 줄로 합친다. */
-function toTimeline(releases: ReleaseNote[], services: ServiceUpdate[]): UpdateNote[] {
-  return [
-    ...releases.map((release) => ({
-      ...release,
-      kind: 'app' as const,
-      id: anchorId(release),
-    })),
-    ...services.map((service) => ({ ...service, kind: 'service' as const })),
-  ].toSorted((a, b) => b.date.localeCompare(a.date));
+export interface UpdateMonth {
+  month: string;
+  updates: readonly UpdateNote[];
 }
 
-function lastChangedOn(dates: string[]) {
-  return dates.toSorted().at(-1) ?? '';
+const RECENT_COUNT = 4;
+
+export function toTimeline(
+  releases: readonly ReleaseNote[],
+  services: readonly ServiceUpdate[],
+): UpdateNote[] {
+  const apps = releases.map<UpdateNote>((release) => ({
+    ...release,
+    kind: 'app',
+    id: anchorId(release),
+  }));
+  const changes = services.map<UpdateNote>((service) => ({ ...service, kind: 'service' }));
+  return [...apps, ...changes].toSorted((a, b) => b.date.localeCompare(a.date));
+}
+
+export function archive(timeline: readonly UpdateNote[]) {
+  const recent = timeline.slice(0, RECENT_COUNT);
+  const older = timeline.slice(RECENT_COUNT);
+  const months = Map.groupBy(older, (update) => update.date.slice(0, 7));
+  return {
+    recent,
+    months: Array.from(months, ([month, updates]): UpdateMonth => ({ month, updates })),
+    publishedOn: timeline.at(-1)?.date,
+  };
+}
+
+export function isLatestRelease(update: UpdateNote, latest: ReleaseNote) {
+  return update.kind === 'app' && update.version === latest.version;
+}
+
+export function metaDescription(release: ReleaseNote, locale: Locale, template: string) {
+  return template
+    .replace('{version}', () => release.version)
+    .replace('{summary}', () => release.summary[locale]);
 }
 
 /** 공유한 링크가 끊기지 않도록 형식을 바꾸지 않는다. */
-function anchorId({ version }: Pick<ReleaseNote, 'version'>) {
+export function anchorId({ version }: Pick<ReleaseNote, 'version'>) {
   return `release-${version.replaceAll('.', '-')}`;
 }
 
-function headline(update: UpdateContent, locale: Locale) {
+export function headline(update: UpdateContent, locale: Locale) {
   return update.title
     ? { title: update.title[locale], description: update.summary[locale] }
     : { title: update.summary[locale], description: null };
 }
 
 /** 웹의 복사 버튼과 스토어 제출에 똑같이 쓰는 문안 */
-function formatStoreNotes(release: ReleaseNote, locale: Locale) {
+export function formatStoreNotes(release: ReleaseNote, locale: Locale) {
   const lines = release.storeNotes[locale].map((line) => `- ${line}`);
   return [release.summary[locale], '', ...lines].join('\n');
 }
+
+export const UpdatePolicy = {
+  toTimeline,
+  archive,
+  isLatestRelease,
+  metaDescription,
+  anchorId,
+  headline,
+  formatStoreNotes,
+};

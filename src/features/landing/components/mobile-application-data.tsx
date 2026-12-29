@@ -1,5 +1,5 @@
 import { StructuredData } from '@/components/seo/structured-data';
-import { releaseNotes } from '@/features/updates/data/patch-notes';
+import { latestRelease } from '@/features/updates/data/patch-notes';
 import { languageTags, type Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
@@ -26,7 +26,7 @@ export function MobileApplicationData({ locale }: { locale: Locale }) {
         installUrl: [appStore, googlePlay],
         description: home.hero.description,
         inLanguage: Object.values(languageTags),
-        softwareVersion: releaseNotes[0].version,
+        softwareVersion: latestRelease.version,
         releaseNotes: `${SITE_URL}${localizedPath(locale, '/patch-notes')}`,
         publisher: { '@id': structuredDataIds.organization },
         featureList: [

@@ -50,16 +50,17 @@ import { formatContentDate } from '@/lib/format-content-date';
 import { cn } from '@/lib/utils';
 
 import { ReleaseScreen } from '../components/release-screen';
-import { releaseNotes } from '../data/patch-notes';
-import { type ReleaseHighlight, releaseHighlights } from '../data/release-highlights';
+import { releaseHighlights } from '../data/release-highlights';
 import { releaseScreenFiles, type ReleaseScreenKey } from '../data/release-screens';
 import {
   type HighlightComparison,
   type HighlightIcon,
   type HighlightScreen,
   type HighlightSection,
+  type ReleaseHighlight,
   ReleaseHighlightPolicy,
 } from '../domains/release-highlight.model';
+import type { ReleaseNote } from '../domains/update.model';
 
 const PLANS_ID = 'plans';
 /** 화면이 이만큼이면 나란한 예시가 아니라 이어지는 순서로 보여 준다. */
@@ -73,20 +74,19 @@ function isWideScreen(key: ReleaseScreenKey) {
 
 const SECTION_TONES: CrayonTone[] = ['blue', 'lavender', 'pink', 'yellow', 'mint'];
 
-export interface ReleaseHighlightsPageProps {
+interface HighlightProps {
   locale: Locale;
   highlight: ReleaseHighlight;
 }
 
-/** 큰 앱 업데이트를 실제 화면과 함께 소개한다. 전체 변경 목록은 패치노트가 맡는다. */
-export function ReleaseHighlightsPage({ locale, highlight }: ReleaseHighlightsPageProps) {
-  const { releaseHighlights: labels, patchNotes } = getMessages(locale);
-  const release = releaseNotes.find((item) => item.version === highlight.version);
-  if (!release) {
-    throw new Error(`${highlight.version} is not released`);
-  }
+export interface ReleaseHighlightsPageProps extends HighlightProps {
+  release: ReleaseNote;
+}
 
-  const { older, newer } = ReleaseHighlightPolicy.neighbors(releaseHighlights, highlight.version);
+/** 큰 앱 업데이트를 실제 화면과 함께 소개한다. 전체 변경 목록은 패치노트가 맡는다. */
+export function ReleaseHighlightsPage({ locale, highlight, release }: ReleaseHighlightsPageProps) {
+  const { releaseHighlights: labels, patchNotes } = getMessages(locale);
+  const { older, newer } = ReleaseHighlightPolicy.neighbors(highlight, releaseHighlights);
 
   return (
     <MarketingLayout locale={locale} path={highlight.path}>
@@ -161,7 +161,7 @@ export function ReleaseHighlightsPage({ locale, highlight }: ReleaseHighlightsPa
 }
 
 /** 페이지 안 섹션으로 가는 목차. 해시 링크라 JavaScript 없이 동작한다. */
-function Contents({ locale, highlight }: ReleaseHighlightsPageProps) {
+function Contents({ locale, highlight }: HighlightProps) {
   const labels = getMessages(locale).releaseHighlights;
   const items = [...highlight.sections, { id: PLANS_ID, navLabel: highlight.plans.navLabel }];
   return (
@@ -363,7 +363,7 @@ function ScreenComparison({ locale, comparison: { before, after } }: ScreenCompa
   );
 }
 
-function PlansSection({ locale, highlight: { plans } }: ReleaseHighlightsPageProps) {
+function PlansSection({ locale, highlight: { plans } }: HighlightProps) {
   const labels = getMessages(locale).releaseHighlights;
   return (
     <ReadableContent

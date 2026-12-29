@@ -23,7 +23,8 @@ import { Box, HStack, ReadableContent, VStack } from '@/components/ui/layout';
 import { GuideLink } from '@/features/feature-guides/components/guide-link';
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
 import { FeatureGuidePolicy } from '@/features/feature-guides/domains/feature-guide.model';
-import { getReleaseHighlightByVersion } from '@/features/updates/data/release-highlights';
+import { releaseHighlights } from '@/features/updates/data/release-highlights';
+import { ReleaseHighlightPolicy } from '@/features/updates/domains/release-highlight.model';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
@@ -40,7 +41,8 @@ import { NudgeDemo } from '../components/nudge-demo';
 
 const PHONE_SIZES = '(min-width: 1280px) 289px, 233px';
 /** 첫 화면과 달력 소개가 알리는 업데이트 */
-const FEATURED_RELEASE_PATH = getReleaseHighlightByVersion('2.0.0')?.path ?? '/patch-notes';
+const FEATURED_RELEASE_PATH =
+  ReleaseHighlightPolicy.findByVersion(releaseHighlights, '2.0.0')?.path ?? '/patch-notes';
 const STAMPED_PAWS = 5;
 const PREMIUM_PREVIEW_ROWS = 6;
 

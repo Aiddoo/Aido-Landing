@@ -1,7 +1,8 @@
 import { getGuideScreen } from '@/features/feature-guides/data/guide-screens';
-import { releaseNotes } from '@/features/updates/data/patch-notes';
-import { getReleaseHighlightByVersion } from '@/features/updates/data/release-highlights';
+import { latestRelease } from '@/features/updates/data/patch-notes';
+import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { getReleaseScreen } from '@/features/updates/data/release-screens';
+import { ReleaseHighlightPolicy } from '@/features/updates/domains/release-highlight.model';
 import { locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { resolveLocale } from '@/i18n/resolve-locale';
@@ -18,13 +19,13 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ locale: string }> }) {
   const locale = resolveLocale((await params).locale);
   const { patchNotes } = getMessages(locale);
-  const [latest] = releaseNotes;
-  const highlightScreen = getReleaseHighlightByVersion(latest.version)?.sections[0]?.screens[0];
+  const highlight = ReleaseHighlightPolicy.findByVersion(releaseHighlights, latestRelease.version);
+  const highlightScreen = highlight && ReleaseHighlightPolicy.previewScreens(highlight)[0];
   return renderOgImage({
     locale,
     sky: 'pink',
-    title: `${patchNotes.title}\n${latest.version}`,
-    description: latest.summary[locale],
+    title: `${patchNotes.title}\n${latestRelease.version}`,
+    description: latestRelease.summary[locale],
     screenSrc: highlightScreen
       ? getReleaseScreen(locale, highlightScreen.key).src
       : getGuideScreen(locale, 'todo-home').src,

@@ -3,10 +3,10 @@ import type { MetadataRoute } from 'next';
 import { COMPARE_UPDATED_AT } from '@/features/compare/data/compare';
 import { featureGuides, featuresHubUpdatedAt } from '@/features/feature-guides/data/feature-guides';
 import { legalDocuments } from '@/features/legal/data/legal-documents';
-import { patchNotesUpdatedAt, releaseNotes } from '@/features/updates/data/patch-notes';
+import { patchNotesUpdatedAt, latestRelease } from '@/features/updates/data/patch-notes';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
-import { UpdatePolicy } from '@/features/updates/domains/update.model';
 import { locales } from '@/i18n/config';
+import { latestContentDate } from '@/lib/content-date';
 import { localizedPath, type PublicPath } from '@/lib/public-routes';
 import { HOME_CONTENT_UPDATED_AT, languageAlternates, SITE_URL } from '@/lib/seo';
 
@@ -14,7 +14,7 @@ import { HOME_CONTENT_UPDATED_AT, languageAlternates, SITE_URL } from '@/lib/seo
 const pages: { path: PublicPath; updatedAt: string }[] = [
   {
     path: '',
-    updatedAt: UpdatePolicy.lastChangedOn([HOME_CONTENT_UPDATED_AT, releaseNotes[0].date]),
+    updatedAt: latestContentDate([HOME_CONTENT_UPDATED_AT, latestRelease.date]),
   },
   {
     path: '/features',

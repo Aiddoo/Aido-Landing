@@ -1,4 +1,3 @@
-import { groupBy } from 'es-toolkit';
 import { ChevronDown } from 'lucide-react';
 
 import { MarketingLayout } from '@/components/layout/marketing-layout';
@@ -25,28 +24,22 @@ import { UpdateChanges } from '../components/update-changes';
 import { FilterableUpdates, UpdateFilter } from '../components/update-filter';
 import {
   patchNotesUpdatedAt,
-  releaseNotes,
+  latestRelease,
   reviewSubmissions,
   updateNotes,
 } from '../data/patch-notes';
-import { getReleaseHighlightByVersion, releaseHighlights } from '../data/release-highlights';
+import { releaseHighlights } from '../data/release-highlights';
 import { ReleaseHighlightPolicy } from '../domains/release-highlight.model';
-import { type ReviewSubmission, type UpdateNote, UpdatePolicy } from '../domains/update.model';
-
-/** 접지 않고 본문에 펼쳐 두는 최근 업데이트 수 */
-const RECENT_COUNT = 4;
-
-/** 검색 결과 설명. 최신 앱 출시를 넣어 배포마다 새 소식이 보이게 한다. */
-export function getPatchNotesMetaDescription(locale: Locale) {
-  const [release] = releaseNotes;
-  return getMessages(locale)
-    .patchNotes.metaDescription.replace('{version}', release.version)
-    .replace('{summary}', release.summary[locale]);
-}
+import {
+  type ReviewSubmission,
+  type UpdateMonth,
+  type UpdateNote,
+  UpdatePolicy,
+} from '../domains/update.model';
 
 export function PatchNotesPage({ locale }: { locale: Locale }) {
   const { patchNotes: labels, home } = getMessages(locale);
-  const firstReleaseDate = updateNotes.at(-1)?.date ?? patchNotesUpdatedAt;
+  const { recent, months, publishedOn } = UpdatePolicy.archive(updateNotes);
   return (
     <MarketingLayout locale={locale} path="/patch-notes">
       <WebPageData
@@ -54,8 +47,8 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
         path="/patch-notes"
         type="CollectionPage"
         name={labels.metaTitle}
-        description={getPatchNotesMetaDescription(locale)}
-        datePublished={firstReleaseDate}
+        description={UpdatePolicy.metaDescription(latestRelease, locale, labels.metaDescription)}
+        datePublished={publishedOn ?? patchNotesUpdatedAt}
         dateModified={patchNotesUpdatedAt}
       />
       <PageHero
@@ -92,10 +85,10 @@ export function PatchNotesPage({ locale }: { locale: Locale }) {
         {reviewSubmissions.map((submission) => (
           <SubmissionEntry key={submission.version} locale={locale} submission={submission} />
         ))}
-        {updateNotes.slice(0, RECENT_COUNT).map((update) => (
+        {recent.map((update) => (
           <RecentUpdate key={update.id} locale={locale} update={update} />
         ))}
-        <UpdateArchive locale={locale} updates={updateNotes.slice(RECENT_COUNT)} />
+        {months.length > 0 && <UpdateArchive locale={locale} months={months} />}
       </FilterableUpdates>
       <ReadableContent className="flex items-center justify-center gap-5">
         <PawStamp
@@ -139,8 +132,8 @@ function RecentUpdate({ locale, update }: UpdateEntryProps) {
   const labels = getMessages(locale).patchNotes;
   const { title, description } = UpdatePolicy.headline(update, locale);
   const isApp = update.kind === 'app';
-  const isLatestRelease = isApp && update.version === releaseNotes[0].version;
-  const highlight = isApp && getReleaseHighlightByVersion(update.version);
+  const isLatestRelease = UpdatePolicy.isLatestRelease(update, latestRelease);
+  const highlight = ReleaseHighlightPolicy.forUpdate(update, releaseHighlights);
   return (
     <SplitLayout
       render={<article aria-labelledby={`${update.id}-title`} />}
@@ -176,7 +169,7 @@ function RecentUpdate({ locale, update }: UpdateEntryProps) {
       {highlight && (
         <SketchCard tone={isLatestRelease ? 'yellow' : 'blue'} className="mt-7 before:hidden">
           <ScreenPeek className="h-80 sm:h-108">
-            {ReleaseHighlightPolicy.previewScreens(highlight.sections).map((screen, index) => (
+            {ReleaseHighlightPolicy.previewScreens(highlight).map((screen, index) => (
               <ReleaseScreen
                 key={screen.key}
                 locale={locale}
@@ -197,26 +190,30 @@ function RecentUpdate({ locale, update }: UpdateEntryProps) {
               {labels.highlightsLink.replace('{version}', highlight.version)}
             </TextLink>
           )}
-          {isLatestRelease && (
-            <CopyUpdateSummary
-              text={UpdatePolicy.formatStoreNotes(update, locale)}
-              labels={{
-                copySummary: labels.copySummary,
-                summaryCopied: labels.summaryCopied,
-                copySummaryFallback: labels.copySummaryFallback,
-                updateSummary: labels.updateSummary,
-              }}
-            />
-          )}
+          {isLatestRelease && <LatestReleaseCopy locale={locale} />}
         </HStack>
       )}
     </SplitLayout>
   );
 }
 
-function UpdateArchive({ locale, updates }: { locale: Locale; updates: UpdateNote[] }) {
+function LatestReleaseCopy({ locale }: { locale: Locale }) {
   const labels = getMessages(locale).patchNotes;
-  const months = Object.entries(groupBy(updates, (update) => update.date.slice(0, 7)));
+  return (
+    <CopyUpdateSummary
+      text={UpdatePolicy.formatStoreNotes(latestRelease, locale)}
+      labels={{
+        copySummary: labels.copySummary,
+        summaryCopied: labels.summaryCopied,
+        copySummaryFallback: labels.copySummaryFallback,
+        updateSummary: labels.updateSummary,
+      }}
+    />
+  );
+}
+
+function UpdateArchive({ locale, months }: { locale: Locale; months: readonly UpdateMonth[] }) {
+  const labels = getMessages(locale).patchNotes;
   return (
     <SplitSection
       data-filterable
@@ -224,7 +221,7 @@ function UpdateArchive({ locale, updates }: { locale: Locale; updates: UpdateNot
       description={labels.archiveDescription}
       aside={<Doodle name="cat" className="hidden w-32 -rotate-6 lg:block" />}
     >
-      {months.map(([month, monthUpdates], index) => (
+      {months.map(({ month, updates: monthUpdates }, index) => (
         <details
           key={month}
           open={index === 0}
@@ -261,7 +258,8 @@ function UpdateArchive({ locale, updates }: { locale: Locale; updates: UpdateNot
 function ArchivedUpdate({ locale, update }: UpdateEntryProps) {
   const labels = getMessages(locale).patchNotes;
   const { title, description } = UpdatePolicy.headline(update, locale);
-  const highlight = update.kind === 'app' && getReleaseHighlightByVersion(update.version);
+  const isLatestRelease = UpdatePolicy.isLatestRelease(update, latestRelease);
+  const highlight = ReleaseHighlightPolicy.forUpdate(update, releaseHighlights);
   return (
     <details
       id={update.id}
@@ -271,7 +269,10 @@ function ArchivedUpdate({ locale, update }: UpdateEntryProps) {
       className="group/update border-b last:border-b-0"
     >
       <summary className="grid grid-cols-[1fr_auto] items-baseline gap-x-5 gap-y-1 py-3.5 text-label sm:grid-cols-[6.5rem_minmax(0,1fr)_auto]">
-        <h4>{update.kind === 'app' ? update.version : labels.serviceUpdate}</h4>
+        <h4>
+          {update.kind === 'app' ? update.version : labels.serviceUpdate}
+          {isLatestRelease && <Badge className="ml-2">{labels.latest}</Badge>}
+        </h4>
         <span className="col-span-2 row-start-2 decoration-rule underline-offset-4 group-hover/update:underline sm:col-span-1 sm:row-start-auto">
           {keepPhrasesTogether(title)}
         </span>
@@ -293,6 +294,7 @@ function ArchivedUpdate({ locale, update }: UpdateEntryProps) {
             {labels.highlightsLink.replace('{version}', highlight.version)}
           </TextLink>
         )}
+        {isLatestRelease && <LatestReleaseCopy locale={locale} />}
       </VStack>
     </details>
   );

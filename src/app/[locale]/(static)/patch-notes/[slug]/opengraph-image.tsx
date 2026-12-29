@@ -1,11 +1,12 @@
 import { notFound } from 'next/navigation';
 
-import { releaseNotes } from '@/features/updates/data/patch-notes';
-import { getReleaseHighlight, releaseHighlights } from '@/features/updates/data/release-highlights';
+import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { getReleaseScreen } from '@/features/updates/data/release-screens';
+import { ReleaseHighlightPolicy } from '@/features/updates/domains/release-highlight.model';
 import { locales } from '@/i18n/config';
-import { resolveLocale } from '@/i18n/resolve-locale';
 import { ogImageContentType, ogImageSize, renderOgImage } from '@/lib/og-image';
+
+import { resolveRelease } from './resolve-release';
 
 export const alt = '아이두 업데이트 소개 | What is new in Aido';
 export const size = ogImageSize;
@@ -20,18 +21,14 @@ export default async function Image({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale: rawLocale, slug } = await params;
-  const locale = resolveLocale(rawLocale);
-  const highlight = getReleaseHighlight(slug);
-  const release = releaseNotes.find((item) => item.version === highlight?.version);
-  if (!highlight || !release) notFound();
-  const [firstSection] = highlight.sections;
-  if (!firstSection?.screens[0]) notFound();
+  const { locale, highlight, release } = resolveRelease(await params);
+  const [cover] = ReleaseHighlightPolicy.previewScreens(highlight);
+  if (!cover) notFound();
   return renderOgImage({
     locale,
     sky: 'pink',
     title: highlight.title[locale],
     description: release.summary[locale],
-    screenSrc: getReleaseScreen(locale, firstSection.screens[0].key).src,
+    screenSrc: getReleaseScreen(locale, cover.key).src,
   });
 }

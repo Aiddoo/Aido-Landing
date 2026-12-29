@@ -1,7 +1,7 @@
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
 import { FeatureGuidePolicy } from '@/features/feature-guides/domains/feature-guide.model';
 import { legalDocumentIds, legalDocuments } from '@/features/legal/data/legal-documents';
-import { releaseNotes } from '@/features/updates/data/patch-notes';
+import { latestRelease } from '@/features/updates/data/patch-notes';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
 import { type Locale, type Localized, locales } from '@/i18n/config';
 import { getMessages, type MessageCatalog } from '@/i18n/messages';
@@ -55,8 +55,6 @@ const facts: Localized<Facts> = {
   },
 };
 
-const [latest] = releaseNotes;
-
 /** https://llmstxt.org 형식: 제목, 요약, 제목 없는 본문(한눈에 보는 사실), H2마다 링크 목록 */
 export function GET() {
   const ko = getMessages('ko');
@@ -66,7 +64,7 @@ export function GET() {
     `> ${ko.meta.description}\n>\n> ${en.meta.description}`,
     ...locales.map(factsIn),
     [
-      `- 최신 앱 버전 / Latest app version: ${latest.version} (${latest.date})`,
+      `- 최신 앱 버전 / Latest app version: ${latestRelease.version} (${latestRelease.date})`,
       `- YouTube: ${YOUTUBE_URL}`,
       `- Instagram: ${INSTAGRAM_URL}`,
       `- 공식 링크 모음 / All official links: ${LINK_HUB_URL}`,
