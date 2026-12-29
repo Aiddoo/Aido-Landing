@@ -103,6 +103,31 @@ test('소문자나 하이픈이 섞인 코드도 같은 초대로 연다', async
   await expect(inviteCode(page)).toHaveText('BCD234');
 });
 
+test('초대를 보는 동안 다른 문서를 받지 않고 푸터를 누르면 약관이 열린다', async ({ page }) => {
+  // Given
+  await page.setViewportSize({ width: 1440, height: 920 });
+  const documents = new Set<string>();
+  page.on('request', (request) => {
+    if (request.resourceType() !== 'fetch') return;
+    const { pathname } = new URL(request.url());
+    if (pathname === '/ko' || pathname.startsWith('/ko/')) documents.add(pathname);
+  });
+
+  // When
+  await page.goto('/i/BCD234');
+  await expect(copyButton(page)).toBeEnabled();
+  const terms = page.locator('footer').getByRole('link', { name: '이용약관' });
+  await terms.scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
+  const beforeClick = [...documents];
+  await terms.click();
+
+  // Then
+  await expect(page).toHaveURL(/\/ko\/terms$/);
+  await expect(title(page)).toBeVisible();
+  expect(beforeClick).toEqual([]);
+});
+
 test('초대 코드를 복사한다', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/i/BCD234');
