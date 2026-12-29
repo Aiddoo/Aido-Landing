@@ -4,8 +4,7 @@ import type { NextConfig } from 'next';
 const isDev = process.env.NODE_ENV === 'development';
 
 // 공개 페이지는 SSG라 요청마다 nonce를 넣을 수 없다(Next 공식 CSP 가이드 "Without Nonces").
-// Next 부트스트랩·next-themes 인라인 스크립트 때문에 'unsafe-inline'은 남기고,
-// 외부 스크립트와 통신은 GA4(Consent Mode 기본 거부)에 필요한 출처만 허용한다.
+// Next 부트스트랩·next-themes 인라인 스크립트 때문에 'unsafe-inline'은 남긴다.
 // Vercel Analytics는 같은 출처(/_vercel/insights)라 'self'로 충분하다.
 const contentSecurityPolicy = [
   "default-src 'self'",

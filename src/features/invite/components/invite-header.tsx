@@ -23,7 +23,7 @@ export function InviteHeader({ locale, brandLabel, skipLabel }: InviteHeaderProp
           gutter="card"
           className="h-16 lg:h-18"
         >
-          <Link href={localizedPath(locale, '')}>
+          <Link href={localizedPath(locale, '')} prefetch={false}>
             <BrandLogo locale={locale} />
           </Link>
           <p className="text-label font-bold">{brandLabel}</p>

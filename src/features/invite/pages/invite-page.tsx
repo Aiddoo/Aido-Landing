@@ -41,6 +41,7 @@ export function InvitePage({ locale, invitation }: InvitePageProps) {
             {invite.rewardTermsNote}{' '}
             <Link
               href={localizedPath(locale, '/terms')}
+              prefetch={false}
               className="font-semibold text-foreground underline underline-offset-4"
             >
               {invite.rewardTermsLink}
