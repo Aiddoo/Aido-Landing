@@ -5,11 +5,18 @@ import * as z from 'zod';
 
 import { englishDisplayFont, koreanDisplayFont } from '@/components/fonts/font-assets';
 import { screenImages } from '@/components/media/data/screen-images';
+import { featureGuides } from '@/features/feature-guides/data/feature-guides';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
-import { locales } from '@/i18n/config';
+import { languageTags, locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath, type PublicPath } from '@/lib/public-routes';
-import { getDownloadLinks, IS_PREVIEW, languageAlternates, SITE_URL } from '@/lib/seo';
+import {
+  getDownloadLinks,
+  IS_PREVIEW,
+  languageAlternates,
+  SITE_URL,
+  structuredDataIds,
+} from '@/lib/seo';
 
 import { indexedPaths, readBuild, readBuildJson, readPage } from './support';
 
@@ -22,6 +29,17 @@ const prerender = z
     dynamicRoutes: z.record(z.string(), z.object({ fallback: z.unknown() })),
   })
   .parse(await readBuildJson('prerender-manifest.json'));
+
+const sitemap = await readBuild('server/app/sitemap.xml.body');
+const modifiedByUrl = new Map(
+  [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
+    ([entry]) =>
+      [
+        entry.match(/<loc>([^<]+)<\/loc>/)?.[1],
+        entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
+      ] as const,
+  ),
+);
 
 const pages = await Promise.all(
   locales.flatMap((locale) =>
@@ -43,8 +61,26 @@ const sharesHomeImage: ReadonlySet<PublicPath> = new Set([
 ]);
 
 describe('렌더링 방식', () => {
+  it('빌드한 한영 HTML 주소와 공개 목록, 초대 안내가 정확히 일치한다', async () => {
+    // Given
+    const files = await Array.fromAsync(glob('**/*.html', { cwd: '.next/server/app' }));
+
+    // When
+    const generated = files
+      .map((file) => '/' + file.slice(0, -'.html'.length))
+      .filter((route) =>
+        locales.some((locale) => route === `/${locale}` || route.startsWith(`/${locale}/`)),
+      );
+    const announced = [
+      ...pages.map(({ route }) => route),
+      ...locales.map((locale) => localizedPath(locale, '/invite')),
+    ];
+
+    // Then
+    expect(generated.toSorted()).toEqual(announced.toSorted());
+  });
+
   it('공개 페이지를 모두 빌드할 때 만들고 다시 만들지 않는다', () => {
-    expect(pages).toHaveLength(54);
     for (const { route } of pages)
       expect(prerender.routes[route], route).toEqual({
         initialRevalidateSeconds: false,
@@ -59,16 +95,31 @@ describe('렌더링 방식', () => {
     },
   );
 
+  it('검색 제목·설명은 페이지마다 다르고 영문 브랜드는 한 번만 표시한다', () => {
+    // Given
+    const titles = pages.map(({ page }) => page.document.title);
+    const descriptions = pages.map(({ page }) => page.meta('description'));
+
+    // When
+    const repeatedBrands = titles.filter((title) => title.match(/\bAido\b/gi)?.length !== 1);
+
+    // Then
+    expect(repeatedBrands).toEqual([]);
+    expect(new Set(titles).size).toBe(pages.length);
+    expect(new Set(descriptions).size).toBe(pages.length);
+  });
+
   it('글꼴 CSS를 사이트 스타일시트에 묶는다', async () => {
     const files = await readdir('.next/static/css');
     const styles = await Promise.all(files.map((file) => readBuild(`static/css/${file}`)));
     expect(styles.some((css) => css.includes(koreanDisplayFont))).toBe(true);
   });
 
-  it('앱 화면 목록과 패치노트 본문을 브라우저 JavaScript에 싣지 않는다', async () => {
+  it('앱 화면 목록과 가이드·패치노트 본문을 브라우저 JavaScript에 싣지 않는다', async () => {
     // Given
     const serverOnlyTexts = [
       ...Object.keys(screenImages),
+      ...featureGuides.map(({ slug }) => getMessages('en').featureGuides.guides[slug].summary),
       ...releaseHighlights.map(({ metaTitle }) => metaTitle.ko),
     ];
 
@@ -101,6 +152,35 @@ describe.each(pages)('$route', ({ locale, path, route, page }) => {
       expect(page.link(`[hreflang="${language}"]`)).toBe(url);
     expect(page.meta('robots')).toMatch(IS_PREVIEW ? /noindex/ : /^index/);
     expect(page.meta('googlebot')).toMatch(/max-image-preview:large/);
+  });
+
+  it('페이지 설명과 언어, 수정일이 대표 주소 및 사이트맵과 일치한다', () => {
+    // Given
+    const canonical = page.link('[rel="canonical"]');
+
+    // When
+    const descriptions = page.jsonLd.filter(
+      (data) => data['@type'] === 'WebPage' || data['@type'] === 'CollectionPage',
+    );
+
+    // Then
+    expect(descriptions).toHaveLength(1);
+    expect(descriptions[0]).toMatchObject({
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      description: page.meta('description'),
+      inLanguage: languageTags[locale],
+      dateModified: modifiedByUrl.get(canonical),
+      isPartOf: { '@id': structuredDataIds.website },
+      about: { '@id': structuredDataIds.app },
+    });
+  });
+
+  it('정적 HTML에서 검색 도구용 안내와 언어별 RSS를 찾을 수 있다', () => {
+    expect(page.link('[rel="describedby"]')).toBe('/llms.txt');
+    expect(page.link('[rel="alternate"][type="application/rss+xml"]')).toBe(
+      `${SITE_URL}/${locale}/feed.xml`,
+    );
   });
 
   it('모든 다운로드 버튼이 본문 언어로 아이두 스토어를 연다', () => {

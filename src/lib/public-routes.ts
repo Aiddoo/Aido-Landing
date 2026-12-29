@@ -21,6 +21,7 @@ export const publicPaths = [
 ] as const;
 
 export type PublicPath = (typeof publicPaths)[number];
+export type IndexablePath = Exclude<PublicPath, '/invite'>;
 
 // 모든 초대 주소는 언어나 별칭과 관계없이 코드를 버리고 집계한다.
 export function getPublicPath(pathname: string): PublicPath | null {

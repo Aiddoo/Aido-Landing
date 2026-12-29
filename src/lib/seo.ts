@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 
 import type { Locale, Localized } from '@/i18n/config';
+import type { IndexablePath, PublicPath } from '@/lib/public-routes';
 
 export const SITE_URL = 'https://aido.kr';
 export const SITE_NAME = 'Aido';
-export const brandNames: Localized<string> = { ko: '아이두', en: 'Aido' };
-export const HOME_CONTENT_UPDATED_AT = '2026-12-28';
+export const brandNames: Localized<string> = { ko: '아이두', en: SITE_NAME };
 
 export const structuredDataIds = {
   organization: `${SITE_URL}/#organization`,
@@ -55,7 +55,7 @@ export const LINK_HUB_URL = 'https://moyeo.io/@aido.app';
 export const API_URL = 'https://api.aido.kr';
 
 /** 메타데이터와 사이트맵이 함께 쓰는 hreflang */
-export function languageAlternates(path: string) {
+export function languageAlternates(path: IndexablePath) {
   return {
     ko: `${SITE_URL}/ko${path}`,
     en: `${SITE_URL}/en${path}`,
@@ -68,7 +68,7 @@ type SocialMetadataInput = {
   title: string;
   description: string;
   /** 로케일 세그먼트를 제외한 경로. 홈은 "", 그 외 "/patch-notes" 형태 */
-  path: string;
+  path: PublicPath;
   /** 폴더에 opengraph-image.tsx가 있으면 true. images 키가 있으면(undefined여도) Next가 그 파일을 쓰지 않는다. */
   ownImage?: boolean;
 };
@@ -123,6 +123,17 @@ export const SEARCH_ROBOTS: Metadata['robots'] = {
   },
 };
 
+export function brandedTitle(title: string) {
+  const mentionsBrand = title.toLowerCase().split(/\W+/).includes(SITE_NAME.toLowerCase());
+  return mentionsBrand ? title : `${title} | ${SITE_NAME}`;
+}
+
+type PageMetadataInput = SocialMetadataInput & {
+  path: IndexablePath;
+  socialTitle?: string;
+  socialDescription?: string;
+};
+
 export function buildPageMetadata({
   locale,
   title,
@@ -131,12 +142,9 @@ export function buildPageMetadata({
   socialTitle = title,
   socialDescription = description,
   ownImage = false,
-}: SocialMetadataInput & {
-  socialTitle?: string;
-  socialDescription?: string;
-}): Metadata {
+}: PageMetadataInput): Metadata {
   return {
-    title: { absolute: path ? `${title} | ${SITE_NAME}` : title },
+    title: { absolute: brandedTitle(title) },
     description,
     alternates: {
       canonical: `${SITE_URL}/${locale}${path}`,

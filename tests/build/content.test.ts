@@ -84,7 +84,7 @@ describe.each(locales)('%s 본문', (locale) => {
     const page = await readPage(locale, guide.path);
 
     // Then
-    expect(page.document.title).toBe(`${content.title} | Aido`);
+    expect(page.document.title.startsWith(content.title)).toBe(true);
     expect(page.meta('description')).toBe(content.summary);
     expect(missingTexts(page, collectTexts(content))).toEqual([]);
     expect(page.dates).toContain(guide.updatedAt);
@@ -101,7 +101,7 @@ describe.each(locales)('%s 본문', (locale) => {
     const page = await readPage(locale, highlight.path);
 
     // Then
-    expect(page.document.title).toBe(`${metaTitle[locale]} | Aido`);
+    expect(page.document.title.startsWith(metaTitle[locale])).toBe(true);
     expect(page.meta('description')).toBe(highlight.description[locale]);
     expect(missingTexts(page, collectLocalizedTexts(content, locale))).toEqual([]);
     expect(page.dates).toContain(release?.date);

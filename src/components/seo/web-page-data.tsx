@@ -1,12 +1,12 @@
 import { languageTags, type Locale } from '@/i18n/config';
-import { localizedPath, type PublicPath } from '@/lib/public-routes';
+import { localizedPath, type IndexablePath } from '@/lib/public-routes';
 import { SITE_URL, structuredDataIds } from '@/lib/seo';
 
 import { StructuredData } from './structured-data';
 
 export interface WebPageDataProps {
   locale: Locale;
-  path: PublicPath;
+  path: IndexablePath;
   /** 여러 항목을 모아 둔 페이지는 CollectionPage로 알린다. */
   type?: 'WebPage' | 'CollectionPage';
   name: string;
@@ -16,7 +16,7 @@ export interface WebPageDataProps {
   datePublished?: string;
 }
 
-/** 하위 페이지가 무엇을 언제 기준으로 설명하는지 검색 엔진과 AI에 알린다. */
+/** 색인할 페이지의 설명과 수정일을 검색 엔진에 알린다. */
 export function WebPageData({
   locale,
   path,
@@ -26,18 +26,21 @@ export function WebPageData({
 }: WebPageDataProps) {
   const url = `${SITE_URL}${localizedPath(locale, path)}`;
   return (
-    <StructuredData
-      data={{
-        '@context': 'https://schema.org',
-        '@type': type,
-        '@id': `${url}#webpage`,
-        url,
-        ...page,
-        ...(datePublished && { datePublished }),
-        inLanguage: languageTags[locale],
-        isPartOf: { '@id': structuredDataIds.website },
-        about: { '@id': structuredDataIds.app },
-      }}
-    />
+    <>
+      <link rel="describedby" href="/llms.txt" />
+      <StructuredData
+        data={{
+          '@context': 'https://schema.org',
+          '@type': type,
+          '@id': `${url}#webpage`,
+          url,
+          ...page,
+          ...(datePublished && { datePublished }),
+          inLanguage: languageTags[locale],
+          isPartOf: { '@id': structuredDataIds.website },
+          about: { '@id': structuredDataIds.app },
+        }}
+      />
+    </>
   );
 }

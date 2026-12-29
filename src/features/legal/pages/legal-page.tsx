@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { MarketingLayout } from '@/components/layout/marketing-layout';
 import { PageHero } from '@/components/layout/page-hero';
 import { CatScene } from '@/components/marketing/cat-scene';
+import { WebPageData } from '@/components/seo/web-page-data';
 import { Doodle } from '@/components/sketch/doodle';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { Tape } from '@/components/sketch/tape';
@@ -24,13 +25,20 @@ export interface LegalPageProps {
 
 export async function LegalPage({ locale, document }: LegalPageProps) {
   const { legal } = getMessages(locale);
-  const { path, related } = legalDocuments[document];
+  const { path, related, updatedAt } = legalDocuments[document];
   const { title, description } = legal.documents[document];
   const { preface, sections } = LegalDocumentPolicy.parse(
     await readLegalDocument(document, locale),
   );
   return (
     <MarketingLayout locale={locale} path={path}>
+      <WebPageData
+        locale={locale}
+        path={path}
+        name={title}
+        description={description}
+        dateModified={updatedAt}
+      />
       <PageHero
         locale={locale}
         path={path}

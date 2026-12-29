@@ -1,26 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from 'next-themes';
-import type { Organization, WebSite, WithContext } from 'schema-dts';
 
 import { englishDisplayFont, koreanDisplayFont } from '@/components/fonts/font-assets';
 import { FontPreload } from '@/components/fonts/font-preload';
 import { HashFocus } from '@/components/navigation/hash-focus';
-import { StructuredData } from '@/components/seo/structured-data';
+import { SiteIdentityData } from '@/components/seo/site-identity-data';
 import { getAnalyticsConfig } from '@/features/analytics/apis/analytics-config.server';
 import { AnalyticsProvider } from '@/features/analytics/components/analytics-provider';
-import { languageTags, locales } from '@/i18n/config';
+import { locales } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { resolveLocale } from '@/i18n/resolve-locale';
-import {
-  APP_STORE_ID,
-  INSTAGRAM_URL,
-  SEARCH_ROBOTS,
-  LINK_HUB_URL,
-  SITE_NAME,
-  SITE_URL,
-  structuredDataIds,
-  YOUTUBE_URL,
-} from '@/lib/seo';
+import { APP_STORE_ID, SEARCH_ROBOTS, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 import '../globals.css';
 
@@ -65,49 +55,19 @@ export function generateStaticParams() {
 
 export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const locale = resolveLocale((await params).locale);
-  const messages = getMessages(locale);
-
+  const { analyticsConsent } = getMessages(locale);
   const analyticsConfig = getAnalyticsConfig();
-  const organizationJsonLd: WithContext<Organization> = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': structuredDataIds.organization,
-    name: messages.footer.companyValue,
-    alternateName: locale === 'ko' ? 'RedBand' : '레드밴드',
-    url: SITE_URL,
-    logo: `${SITE_URL}/logo.png`,
-    sameAs: [YOUTUBE_URL, INSTAGRAM_URL, LINK_HUB_URL],
-    email: messages.footer.inquiryValue,
-  };
-
-  const websiteJsonLd: WithContext<WebSite> = {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE_NAME,
-    '@id': structuredDataIds.website,
-    url: SITE_URL,
-    alternateName: ['아이두', 'Aido'],
-    publisher: { '@id': structuredDataIds.organization },
-    description: messages.meta.description,
-    inLanguage: languageTags[locale],
-  };
-
   return (
     <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <FontPreload href={locale === 'ko' ? koreanDisplayFont : englishDisplayFont} />
         <HashFocus />
-        <StructuredData data={organizationJsonLd} />
-        <StructuredData data={websiteJsonLd} />
+        <SiteIdentityData locale={locale} />
         <ThemeProvider attribute="class" disableTransitionOnChange>
           {children}
         </ThemeProvider>
         {analyticsConfig.providers.length > 0 && (
-          <AnalyticsProvider
-            locale={locale}
-            labels={messages.analyticsConsent}
-            config={analyticsConfig}
-          />
+          <AnalyticsProvider locale={locale} labels={analyticsConsent} config={analyticsConfig} />
         )}
       </body>
     </html>
