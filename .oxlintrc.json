@@ -58,7 +58,7 @@
   },
   "overrides": [
     {
-      "files": ["src/lib/og-image.tsx"],
+      "files": ["src/lib/og-image.tsx", "src/components/media/responsive-image.tsx"],
       "rules": {
         "nextjs/no-img-element": "off"
       }

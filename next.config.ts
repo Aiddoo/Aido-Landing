@@ -122,12 +122,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  images: {
-    loader: 'custom',
-    loaderFile: './src/components/media/static-image-loader.ts',
-    deviceSizes: [320, 480, 640, 960, 1280],
-    imageSizes: [48, 96, 160, 240],
-  },
+  images: { unoptimized: true },
 };
 
 // cn의 병합 표를 실제로 쓰는 클래스만으로 빌드 때 만들어 브라우저 JavaScript를 줄인다.

@@ -1,8 +1,9 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
 
+import { getArtSource } from '@/components/media/image-source';
+import { ResponsiveImage } from '@/components/media/responsive-image';
 import { Doodle } from '@/components/sketch/doodle';
 import { StickyNote } from '@/components/sketch/sticky-note';
 import { Button } from '@/components/ui/button';
@@ -44,8 +45,8 @@ export function NudgeDemo({ content, className, ...props }: NudgeDemoProps) {
           onClick={() => setCount(count + 1)}
           className="relative rounded-full p-0 duration-200 ease-spring hover:bg-transparent active:not-aria-[haspopup]:scale-x-107 active:not-aria-[haspopup]:scale-y-88"
         >
-          <Image
-            src={profileCats.orange_tabby}
+          <ResponsiveImage
+            source={getArtSource(profileCats.orange_tabby)}
             alt=""
             width={208}
             height={208}

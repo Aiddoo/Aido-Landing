@@ -1,6 +1,3 @@
-import Image from 'next/image';
-import type { ComponentProps } from 'react';
-
 import {
   getHomeScreen,
   getHomeWidget,
@@ -11,12 +8,10 @@ import type { Locale } from '@/i18n/config';
 import { cn } from '@/lib/utils';
 
 import { DeviceFrame, type DeviceKind } from './device-frame';
+import { ResponsiveImage, type ResponsiveImageOptions } from './responsive-image';
 import { getScreenSource } from './screen-source.server';
 
-export interface DeviceScreenProps extends Omit<
-  ComponentProps<typeof Image>,
-  'src' | 'width' | 'height' | 'fill' | 'overrideSrc' | 'className'
-> {
+export interface DeviceScreenProps extends ResponsiveImageOptions {
   device: DeviceKind;
   src: string;
   /** 다크 모드에서 대신 보여 줄 캡처. 없으면 밝은 화면을 그대로 쓴다. */
@@ -24,7 +19,6 @@ export interface DeviceScreenProps extends Omit<
   /** 원본 이미지 크기 */
   width: number;
   height: number;
-  className?: string | undefined;
 }
 
 /** 실제 앱 캡처를 기기 틀에 넣는다. */
@@ -39,16 +33,16 @@ export function DeviceScreen({
 }: DeviceScreenProps) {
   return (
     <DeviceFrame device={device} ratio={width / height} className={className}>
-      <Image
-        src={getScreenSource(src)}
+      <ResponsiveImage
+        source={getScreenSource(src)}
         fill
         className={cn('object-cover', darkSrc && 'dark:hidden')}
         {...imageProps}
       />
       {/* 숨긴 lazy 이미지는 내려받지 않으므로 화면 모드에 맞는 한 장만 받는다. */}
       {darkSrc && (
-        <Image
-          src={getScreenSource(darkSrc)}
+        <ResponsiveImage
+          source={getScreenSource(darkSrc)}
           fill
           className="hidden object-cover dark:block"
           {...imageProps}
@@ -71,20 +65,17 @@ export function HomeScreen({ locale, screen, ...props }: HomeScreenProps) {
   return <DeviceScreen {...getHomeScreen(locale, screen)} {...props} />;
 }
 
-export type HomeWidgetProps = Omit<
-  ComponentProps<typeof Image>,
-  'src' | 'width' | 'height' | 'fill' | 'overrideSrc'
-> & {
+export interface HomeWidgetProps extends ResponsiveImageOptions {
   locale: Locale;
   widget: HomeWidgetKey;
-};
+}
 
 /** 실제 위젯을 오려 붙인 것처럼 보여 준다. */
 export function HomeWidget({ locale, widget, className, ...props }: HomeWidgetProps) {
   const { src, ...size } = getHomeWidget(locale, widget);
   return (
-    <Image
-      src={getScreenSource(src)}
+    <ResponsiveImage
+      source={getScreenSource(src)}
       className={cn('h-auto drop-shadow-lg', className)}
       {...size}
       {...props}

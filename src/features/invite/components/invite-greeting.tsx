@@ -1,9 +1,10 @@
 'use client';
 
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 import { CatFigure } from '@/components/marketing/cat-figure';
+import { getArtSource } from '@/components/media/image-source';
+import { ResponsiveImage } from '@/components/media/responsive-image';
 import { SketchCard } from '@/components/sketch/sketch-card';
 import { Tape } from '@/components/sketch/tape';
 import { Button } from '@/components/ui/button';
@@ -168,9 +169,9 @@ function CatPhoto({ src, alt, name }: CatPhotoProps) {
   return (
     <SketchCard className="absolute bottom-14 left-0 z-3 w-36 -rotate-4 p-3 sketch-frame-sm sm:w-41">
       <Tape />
-      <Image
+      <ResponsiveImage
         key={src}
-        src={src}
+        source={getArtSource(src)}
         alt={alt}
         width={AVATAR_SIZE}
         height={AVATAR_SIZE}
