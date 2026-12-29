@@ -1,6 +1,6 @@
 # 프론트엔드 아키텍처
 
-기능을 바꿀 때는 해당 `pages/`에서 화면 순서를 읽고, 판단이 필요한 줄에서 `XxxPolicy`를 따라가면 됩니다. 기능 가이드를 예로 들면 [경로](../src/app/%5Blocale%5D/%28static%29/features/%5Bslug%5D/page.tsx)에서 언어와 가이드를 확인하고 [화면](../src/features/feature-guides/pages/feature-guide-page.tsx)에서 섹션을 조립합니다. 대표 화면 선택과 설명 개수 검증은 [가이드 모델](../src/features/feature-guides/domains/feature-guide.model.ts)이 맡습니다.
+기능을 바꿀 때는 해당 `pages/`에서 화면 순서를 읽고, 판단이 필요한 줄에서 `XxxPolicy`를 따라가면 됩니다. 기능 가이드를 예로 들면 [경로](../src/app/%5Blocale%5D/%28static%29/features/%5Bslug%5D/%28detail%29/page.tsx)에서 언어와 가이드를 확인하고 [화면](../src/features/feature-guides/pages/feature-guide-page.tsx)에서 섹션을 조립합니다. 대표 화면 선택과 설명 개수 검증은 [가이드 모델](../src/features/feature-guides/domains/feature-guide.model.ts)이 맡습니다.
 
 ## 폴더와 의존 방향
 
@@ -15,7 +15,6 @@ src/
     domains/                모델, 순수 함수, Policy, 바로 옆의 단위 테스트
     data/                   Git 콘텐츠와 공개 문서 구성
     apis/                   API, 파일, 저장소, 분석 SDK와의 입출력
-    queries/                초대 쿼리 키와 조회 수명
     hooks/                  기능에 필요한 React 상태와 구독
   components/               공용 UI, 레이아웃, 손그림, 미디어, 내비게이션, SEO
   hooks/                    여러 기능에서 쓰는 훅
@@ -38,9 +37,9 @@ tests/                      assets, build, browser 검증
 
 `domains/<이름>.model.ts`의 위쪽에 클라이언트가 사용하는 모델을 선언하고, 그 아래에 이름 있는 순수 함수와 조합한 `XxxPolicy`를 둡니다. 모델이 있으면 첫 인자로 받고, 언어·현재 시각·목표 값 등 필요한 입력만 뒤에 받습니다. 입력을 바꾸지 않고 계산 결과를 반환합니다. 화면은 Policy를 호출합니다.
 
-- 네트워크와 저장소에서 읽은 값은 `unknown`으로 다룹니다. [초대 API](../src/features/invite/apis/fetch-invite-preview.ts)는 응답 모양을 검증하고 `profileImage`를 `catKey`로 바꿉니다. [초대 모델](../src/features/invite/domains/invite.model.ts)은 `Inviter`의 이름과 허용된 고양이 키만 사용합니다. 새 응답 필드가 추가돼도 클라이언트에 자동으로 넘어가지 않습니다.
+- 네트워크와 저장소에서 읽은 값은 `unknown`으로 다룹니다. [초대 API](../src/features/invite/apis/fetch-invite-preview.server.ts)는 응답 모양을 검증하고 `profileImage`를 `catKey`로 바꿉니다. [초대 모델](../src/features/invite/domains/invite.model.ts)은 `Inviter`의 이름과 허용된 고양이 키만 사용합니다. 새 응답 필드가 추가돼도 클라이언트에 자동으로 넘어가지 않습니다.
 - 런타임 검증이 필요한 모델은 Zod 스키마와 `z.infer`를 함께 둡니다. Git에 적은 정적 자료는 `interface`, 판별 가능한 유니온, `satisfies`로 검사합니다. 언어별 설명 개수나 실제 파일의 존재 여부는 별도로 테스트합니다.
-- 도메인은 React, Next.js, TanStack Query, 화면 컴포넌트에 의존하지 않습니다. [oxlint 설정](../.oxlintrc.json)이 순환 참조와 프레임워크·입출력 의존성을 검사합니다. 모델에서 직접 `fetch`, `localStorage`, `Date.now()`, `Math.random()`을 쓰면 오류가 납니다. 타입 좁히기와 `as const`를 활용하고 `as SomeType`, non-null 단언, `any`를 사용하지 않습니다.
+- 도메인은 React, Next.js, 화면 컴포넌트에 의존하지 않습니다. [oxlint 설정](../.oxlintrc.json)이 순환 참조와 프레임워크·입출력 의존성을 검사합니다. 모델에서 직접 `fetch`, `localStorage`, `Date.now()`, `Math.random()`을 쓰면 오류가 납니다. 타입 좁히기와 `as const`를 활용하고 `as SomeType`, non-null 단언, `any`를 사용하지 않습니다.
 
 | 변경하려는 동작 | 먼저 볼 모델 |
 |---|---|
@@ -60,7 +59,8 @@ tests/                      assets, build, browser 검증
 
 - `page.tsx`는 언어·슬러그 확인, 정적 경로, 메타데이터, 요청에 필요한 데이터 준비를 맡습니다. `generateMetadata`와 공유 이미지가 같은 입력 검사를 쓰면 해당 경로 옆에 해석 함수를 둡니다. 페이지마다 별도 컨테이너나 공통 페이지 팩토리를 만들 필요는 없습니다.
 - 본문은 Server Component에서 만듭니다. FAQ와 보관함은 `<details>`, 패치노트 분류는 라디오와 `:has()`로 동작합니다. 상태·구독·브라우저 API가 필요한 가장 작은 경계에 `'use client'`를 둡니다. 데이터 전체를 props로 전달하지 않습니다.
-- 초대 코드가 유효하면 요청별 QueryClient로 조회를 시작하고 진행 중인 결과도 `dehydrate`합니다. `InviteGreeting`과 `InviteActions`는 `InviteQueryBoundary`로 같은 결과를 읽습니다. 복사와 스토어 버튼은 `InvitePolicy.shareableCode`로 한 번 판정한 값을 공유합니다. 실패 종류와 보호 헤더는 [초대 링크](rendering-seo.md#친구-초대-링크)에 정리했습니다.
+- [모바일 메뉴](../src/components/navigation/mobile-menu.tsx)는 첫 HTML에 `<details>`를 둡니다. 기본 메뉴는 문서와 함께 스크롤돼 내려받기 버튼을 가리지 않습니다. 스크립트가 연결되기 전에 연 메뉴는 닫거나 내려받기로 이동할 때까지 유지합니다. 이후 머리글을 고정하고 시트를 처음 열 때 코드를 불러옵니다.
+- 초대 경로는 검증한 코드와 서버 조회 결과를 `Invitation`으로 묶습니다. [InvitePage](../src/features/invite/pages/invite-page.tsx)는 이 결과로 인사말을 보여 주고 `InvitePolicy.shareableCode(invitation)`을 한 번 호출합니다. 복사와 설치 링크가 같은 값을 씁니다. 복사 버튼에는 `invite.code`를, 오류 경계에는 다시 시도할 때 필요한 문구만 전달합니다. 실패 종류와 보호 헤더는 [초대 링크](rendering-seo.md#친구-초대-링크)에 정리했습니다.
 - React Compiler가 켜져 있습니다. 렌더링 비용을 측정한 뒤 필요한 최적화만 적용합니다. [빌드 테스트](../tests/build/pages.test.ts)가 브라우저에 공개 본문 카탈로그가 섞이는지 검사합니다.
 
 ## 컴포넌트 규칙

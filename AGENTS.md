@@ -6,7 +6,7 @@
 
 - 작업할 코드와 가까운 테스트를 읽습니다. Next.js를 바꿀 때는 설치된 버전의 `node_modules/next/dist/docs/`에서 해당 API를 먼저 확인합니다.
 - 정규 주소는 `https://aido.kr/{ko|en}/…`입니다. 공식 도메인·스토어·채널 URL은 `src/lib/seo.ts`에서 가져옵니다.
-- 공개 문서는 Git 콘텐츠로 정적 생성합니다. `[locale]/(static)`의 `dynamic = 'error'`와 `dynamicParams = false`를 유지합니다. 초대 코드 페이지만 요청별로 스트리밍합니다.
+- 공개 문서는 Git 콘텐츠로 정적 생성합니다. `[locale]/(static)`의 `dynamic = 'error'`와 `dynamicParams = false`를 유지합니다. 초대 코드 페이지만 요청마다 조회합니다. 스크립트 없이도 이름과 코드 유효성을 알 수 있게 결과를 첫 HTML에 담습니다.
 
 ## 코드 작성
 

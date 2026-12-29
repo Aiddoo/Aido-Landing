@@ -26,7 +26,7 @@ pnpm dev
 
 ## 코드 읽기
 
-Next.js 16 App Router와 React 19를 사용합니다. 공개 페이지는 빌드에서 만들고 초대 코드 페이지만 요청마다 스트리밍합니다. Tailwind CSS 4와 shadcn·Base UI 위에 손그림 컴포넌트를 얹었습니다.
+Next.js 16 App Router와 React 19를 사용합니다. 공개 페이지는 빌드에서 만듭니다. 초대 코드 페이지만 요청마다 서버에서 조회해 결과를 첫 HTML에 담습니다. Tailwind CSS 4와 shadcn·Base UI 위에 손그림 컴포넌트를 얹었습니다.
 
 1. [app](src/app/)에서 언어·경로와 메타데이터를 확인합니다.
 2. [features](src/features/)의 `pages/`에서 섹션 순서를 읽습니다. 업무 규칙과 테스트는 `domains/`, 외부 입출력은 `apis/`에서 찾습니다.
