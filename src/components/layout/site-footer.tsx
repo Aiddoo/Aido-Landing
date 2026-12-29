@@ -30,43 +30,27 @@ export function SiteFooter({ locale, children }: SiteFooterProps) {
         {children}
         <Grid className="relative grid-cols-2 gap-8 pt-8 before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:rounded-full before:bg-current before:opacity-70 md:grid-cols-3">
           <FooterNav aria-label={footer.serviceTitle}>
-            <li>
-              <Link href={localizedPath(locale, '/features')} className={linkClass}>
-                {nav.features}
-              </Link>
-            </li>
-            <li>
-              <Link href={localizedPath(locale, '/features/friend-invite')} className={linkClass}>
-                {nav.invite}
-              </Link>
-            </li>
-            <li>
-              <Link href={localizedPath(locale, '/compare')} className={linkClass}>
-                {nav.compare}
-              </Link>
-            </li>
-            <li>
-              <Link href={localizedPath(locale, '/patch-notes')} className={linkClass}>
-                {nav.patchNotes}
-              </Link>
-            </li>
+            <FooterPageLink href={localizedPath(locale, '/features')}>
+              {nav.features}
+            </FooterPageLink>
+            <FooterPageLink href={localizedPath(locale, '/features/friend-invite')}>
+              {nav.invite}
+            </FooterPageLink>
+            <FooterPageLink href={localizedPath(locale, '/compare')}>{nav.compare}</FooterPageLink>
+            <FooterPageLink href={localizedPath(locale, '/patch-notes')}>
+              {nav.patchNotes}
+            </FooterPageLink>
           </FooterNav>
           <FooterNav aria-label={footer.policyTitle}>
-            <li>
-              <Link href={localizedPath(locale, '/terms')} className={linkClass}>
-                {footer.termsLabel}
-              </Link>
-            </li>
-            <li>
-              <Link href={localizedPath(locale, '/privacy')} className={linkClass}>
-                {footer.privacyLabel}
-              </Link>
-            </li>
-            <li>
-              <Link href={localizedPath(locale, '/account-deletion')} className={linkClass}>
-                {footer.accountDeletionLabel}
-              </Link>
-            </li>
+            <FooterPageLink href={localizedPath(locale, '/terms')}>
+              {footer.termsLabel}
+            </FooterPageLink>
+            <FooterPageLink href={localizedPath(locale, '/privacy')}>
+              {footer.privacyLabel}
+            </FooterPageLink>
+            <FooterPageLink href={localizedPath(locale, '/account-deletion')}>
+              {footer.accountDeletionLabel}
+            </FooterPageLink>
             {hasCookieConsent && (
               <li>
                 <AnalyticsSettingsButton
@@ -142,6 +126,21 @@ function FooterNav({ children, ...props }: ComponentProps<'nav'> & { 'aria-label
       </p>
       <ul>{children}</ul>
     </nav>
+  );
+}
+
+interface FooterPageLinkProps {
+  href: ReturnType<typeof localizedPath>;
+  children: string;
+}
+
+function FooterPageLink({ href, children }: FooterPageLinkProps) {
+  return (
+    <li>
+      <Link href={href} prefetch={false} className={linkClass}>
+        {children}
+      </Link>
+    </li>
   );
 }
 
