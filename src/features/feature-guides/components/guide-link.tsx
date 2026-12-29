@@ -49,7 +49,7 @@ export function GuideSummaryLink({ locale, guide, placement }: GuideSummaryLinkP
       <span className="min-w-0">
         <span className="flex flex-wrap items-center gap-2 text-body-lg leading-snug font-bold underline-offset-4 group-hover:underline">
           {content.label}
-          {FeatureGuidePolicy.isPremiumOnly(guide) && (
+          {FeatureGuidePolicy.showsPremiumBadge(guide) && (
             <Badge className="bg-foreground text-background">{featureHub.premiumBadge}</Badge>
           )}
         </span>

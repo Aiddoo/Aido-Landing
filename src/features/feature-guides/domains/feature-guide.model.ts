@@ -83,7 +83,7 @@ export function relatedGuides(guide: FeatureGuide, guides: readonly FeatureGuide
   return relatedGuideSlugs[guide.slug].map((slug) => requireBySlug(guides, slug));
 }
 
-export function isPremiumOnly(guide: FeatureGuide) {
+export function showsPremiumBadge(guide: FeatureGuide) {
   return guide.slug === 'ai-report';
 }
 
@@ -109,6 +109,6 @@ export const FeatureGuidePolicy = {
   requireBySlug,
   groups: groupGuides,
   related: relatedGuides,
-  isPremiumOnly,
+  showsPremiumBadge,
   screens: pairGuideScreens,
 };

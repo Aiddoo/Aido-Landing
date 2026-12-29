@@ -55,12 +55,12 @@ describe('기능 가이드', () => {
     ]);
   });
 
-  it('AI 리포트에만 프리미엄 전용 표시를 붙인다', () => {
+  it('AI 리포트에만 프리미엄 배지를 붙인다', () => {
     // Given
     const guides = featureGuides;
 
     // When
-    const premium = guides.filter(FeatureGuidePolicy.isPremiumOnly);
+    const premium = guides.filter(FeatureGuidePolicy.showsPremiumBadge);
 
     // Then
     expect(premium.map(({ slug }) => slug)).toEqual(['ai-report']);
