@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: patchNotes.metaTitle,
     description: UpdatePolicy.metaDescription(latestRelease, locale, patchNotes.metaDescription),
     path: '/patch-notes',
-    ownImage: true,
+    socialImage: 'file',
   });
 }
 

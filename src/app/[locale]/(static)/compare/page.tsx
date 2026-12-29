@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: compare.metaTitle,
     description: compare.description,
     path: '/compare',
-    ownImage: true,
+    socialImage: 'file',
   });
 }
 

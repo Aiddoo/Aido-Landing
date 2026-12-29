@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, ResolvingMetadata } from 'next';
 
 import type { Locale, Localized } from '@/i18n/config';
 import type { IndexablePath, PublicPath } from '@/lib/public-routes';
@@ -63,14 +63,21 @@ export function languageAlternates(path: IndexablePath) {
   };
 }
 
+export function describeCover(parent: Awaited<ResolvingMetadata>, alt: string) {
+  const image = parent.openGraph?.images?.[0];
+  if (typeof image !== 'object' || !('url' in image))
+    throw new Error('Missing opengraph-image for detail page');
+  return { ...image, alt };
+}
+
 type SocialMetadataInput = {
   locale: Locale;
   title: string;
   description: string;
   /** 로케일 세그먼트를 제외한 경로. 홈은 "", 그 외 "/patch-notes" 형태 */
   path: PublicPath;
-  /** 폴더에 opengraph-image.tsx가 있으면 true. images 키가 있으면(undefined여도) Next가 그 파일을 쓰지 않는다. */
-  ownImage?: boolean;
+  /** Next.js가 같은 폴더의 opengraph-image를 쓰려면 images 키를 생략해야 한다. */
+  socialImage?: 'file' | ReturnType<typeof describeCover>;
 };
 
 // Next.js 메타데이터는 openGraph/twitter를 부모와 딥 머지하지 않고 통째로
@@ -81,15 +88,16 @@ export function buildSocialMetadata({
   title,
   description,
   path,
-  ownImage = false,
+  socialImage,
 }: SocialMetadataInput): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const image = {
+  const image = socialImage ?? {
     url: `/${locale}/opengraph-image`,
     width: 1200,
     height: 630,
     alt: title,
     type: 'image/png',
   };
+  const imageFields = image === 'file' ? {} : { images: [image] };
   return {
     openGraph: {
       title,
@@ -99,13 +107,13 @@ export function buildSocialMetadata({
       locale: locale === 'ko' ? 'ko_KR' : 'en_US',
       type: 'website',
       alternateLocale: locale === 'ko' ? 'en_US' : 'ko_KR',
-      ...(ownImage ? {} : { images: [image] }),
+      ...imageFields,
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      ...(ownImage ? {} : { images: [image] }),
+      ...imageFields,
     },
   };
 }
@@ -135,14 +143,13 @@ type PageMetadataInput = SocialMetadataInput & {
 };
 
 export function buildPageMetadata({
-  locale,
   title,
   description,
-  path,
   socialTitle = title,
   socialDescription = description,
-  ownImage = false,
+  ...page
 }: PageMetadataInput): Metadata {
+  const { locale, path } = page;
   return {
     title: { absolute: brandedTitle(title) },
     description,
@@ -153,11 +160,9 @@ export function buildPageMetadata({
     },
     robots: SEARCH_ROBOTS,
     ...buildSocialMetadata({
-      locale,
+      ...page,
       title: socialTitle,
       description: socialDescription,
-      path,
-      ownImage,
     }),
   };
 }

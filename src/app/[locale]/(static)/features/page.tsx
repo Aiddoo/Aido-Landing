@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: featureHub.metaTitle,
     description: featureHub.description,
     path: '/features',
-    ownImage: true,
+    socialImage: 'file',
   });
 }
 
