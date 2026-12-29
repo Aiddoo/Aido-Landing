@@ -148,6 +148,21 @@ test('다른 페이지의 앵커로 오면 그 섹션 제목이 머리글 아래
   await expectBelowHeader(page, '#faq');
 });
 
+test('잘린 앵커로 들어와도 페이지를 읽고 다운로드로 이동할 수 있다', async ({ page }) => {
+  // Given
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  // When
+  await page.goto('/ko#download%');
+  await expect(page.locator('h1 button')).toBeEnabled();
+  await page.locator('header').getByRole('link', { name: '앱 다운로드' }).click();
+
+  // Then
+  await expect(page.locator('#download-title')).toBeFocused();
+  expect(errors).toEqual([]);
+});
+
 test('주요 메뉴는 새로고침 없이 이동하고 현재 위치를 알려요', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/ko');
