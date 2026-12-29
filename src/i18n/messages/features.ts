@@ -1,3 +1,4 @@
+import type { AppScreenshotKey } from '@/components/media/data/app-screenshots';
 import type { ServiceFeatureId } from '@/features/feature-guides/data/service-features';
 import type { FeatureGroupId } from '@/features/feature-guides/domains/feature-guide.model';
 
@@ -26,6 +27,7 @@ export type FeaturesMessages = {
     iosLabel: string;
     androidLabel: string;
     jumpLabel: string;
+    captions: Record<AppScreenshotKey, string>;
     features: Record<
       ServiceFeatureId,
       {
@@ -33,7 +35,6 @@ export type FeaturesMessages = {
         title: string;
         description: string;
         details: string[];
-        captions: string[];
       }
     >;
   };
@@ -128,6 +129,20 @@ export const featuresMessages: Localized<FeaturesMessages> = {
       iosLabel: 'iPhone',
       androidLabel: 'Android',
       jumpLabel: '보고 싶은 기능으로 이동',
+      captions: {
+        friend: '친구의 달력과 할\u00a0일',
+        comments: '할\u00a0일에 달린 댓글',
+        week: '주간 달력과 오늘 할\u00a0일',
+        year: '열두 달이 보이는 연간 달력',
+        speak: '듣는 동안 보이는 말풍선',
+        split: 'AI가 나눈 할\u00a0일 고르기',
+        recording: '회의 요약과 핵심',
+        recordingTodos: '녹음에서 찾은 할\u00a0일',
+        weather: '맑은 날의 날씨 화면',
+        androidWeather: '비와 겹치는 할\u00a0일 안내',
+        report: 'AI 주간 리포트',
+        badges: '모은 고양이 배지',
+      },
       features: {
         friends: {
           navigationLabel: '친구',
@@ -138,7 +153,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             '댓글과 답글, 하트로 이야기를\u00a0나눠요.',
             '친구는 5명까지 무료로 함께해요.',
           ],
-          captions: ['친구의 달력과 할\u00a0일', '할\u00a0일에 달린 댓글'],
         },
         planning: {
           navigationLabel: '달력',
@@ -149,7 +163,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             '감긴 실은 끝낸 일, 풀린 실은 남은 일이에요.',
             '어제 못 끝낸 일은 한 번에 오늘로\u00a0가져와요.',
           ],
-          captions: ['주간 달력과 오늘 할\u00a0일', '열두 달이 보이는 연간 달력'],
         },
         ai: {
           navigationLabel: '말하기',
@@ -160,7 +173,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             '확인하고 필요한 것만 추가해요.',
             '무료는 월 10번, 프리미엄은 월 1,000번까지\u00a0써요.',
           ],
-          captions: ['듣는 동안 보이는 말풍선', 'AI가 나눈 할\u00a0일 고르기'],
         },
         recordings: {
           navigationLabel: '녹음',
@@ -171,7 +183,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             '소리는 녹음한 휴대폰에만 있어요.',
             '무료는 월 3번, 한 번에 3분까지\u00a0써요.',
           ],
-          captions: ['회의 요약과 핵심', '녹음에서 찾은 할\u00a0일'],
         },
         weather: {
           navigationLabel: '날씨',
@@ -182,7 +193,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             '시간별·10일 예보도 함께 봐요.',
             '위치를 허용하지 않아도 할\u00a0일은 그대로\u00a0써요.',
           ],
-          captions: ['맑은 날의 날씨 화면', '비와 겹치는 할\u00a0일 안내'],
         },
         insights: {
           navigationLabel: '리포트와 배지',
@@ -193,7 +203,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             '리포트가 다음 주에 해 볼 일도\u00a0알려 줘요.',
             '고양이 배지는 모두 아홉 개예요.',
           ],
-          captions: ['AI 주간 리포트', '모은 고양이 배지'],
         },
       },
     },
@@ -287,6 +296,20 @@ export const featuresMessages: Localized<FeaturesMessages> = {
       iosLabel: 'iPhone',
       androidLabel: 'Android',
       jumpLabel: 'Jump to a feature',
+      captions: {
+        friend: 'A friend’s calendar and to-dos',
+        comments: 'Comments on a to-do',
+        week: 'Weekly calendar and today’s to-dos',
+        year: 'All twelve months in one view',
+        speak: 'The speech bubble while Aido listens',
+        split: 'Choosing from the to-dos AI found',
+        recording: 'A meeting summary and key points',
+        recordingTodos: 'To-dos found in a recording',
+        weather: 'Weather on a clear day',
+        androidWeather: 'To-dos that overlap with rain',
+        report: 'A weekly AI report',
+        badges: 'Cat badges collected so far',
+      },
       features: {
         friends: {
           navigationLabel: 'Friends',
@@ -297,7 +320,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             'Talk in comments, replies and hearts.',
             'Add up to 5 friends for free.',
           ],
-          captions: ['A friend’s calendar and to-dos', 'Comments on a to-do'],
         },
         planning: {
           navigationLabel: 'Calendar',
@@ -308,7 +330,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             'Wound yarn is done. Loose yarn is still left.',
             'Move yesterday’s leftovers to today in one\u00a0tap.',
           ],
-          captions: ['Weekly calendar and today’s to-dos', 'All twelve months in one view'],
         },
         ai: {
           navigationLabel: 'Voice',
@@ -319,7 +340,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             'Check them and add only what you need.',
             'Use it 10 times a month for free, or up to 1,000 with\u00a0Premium.',
           ],
-          captions: ['The speech bubble while Aido listens', 'Choosing from the to-dos AI found'],
         },
         recordings: {
           navigationLabel: 'Recordings',
@@ -330,7 +350,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             'Audio stays on the phone you recorded\u00a0with.',
             'Record 3 times a month for free, up to 3 minutes\u00a0each.',
           ],
-          captions: ['A meeting summary and key points', 'To-dos found in a recording'],
         },
         weather: {
           navigationLabel: 'Weather',
@@ -341,7 +360,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             'Check hourly and 10-day forecasts\u00a0too.',
             'To-dos work just the same without location\u00a0access.',
           ],
-          captions: ['Weather on a clear day', 'To-dos that overlap with rain'],
         },
         insights: {
           navigationLabel: 'Reports and badges',
@@ -352,7 +370,6 @@ export const featuresMessages: Localized<FeaturesMessages> = {
             'It suggests something to try next\u00a0week.',
             'There are nine cat badges to\u00a0collect.',
           ],
-          captions: ['A weekly AI report', 'Cat badges collected so far'],
         },
       },
     },

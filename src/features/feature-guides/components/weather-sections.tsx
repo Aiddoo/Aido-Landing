@@ -1,5 +1,3 @@
-import { zip } from 'es-toolkit';
-
 import { Section } from '@/components/layout/section';
 import { AutoplayVideo } from '@/components/media/autoplay-video';
 import { appVideos } from '@/components/media/data/app-videos';
@@ -82,7 +80,8 @@ function ScenesSection({ locale }: WeatherSectionProps) {
           </VStack>
         </Grid>
         <Grid render={<ul />} className="mt-9 grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {zip(weatherSceneVideos, scenes).map(([scene, text]) => {
+          {weatherSceneVideos.map((scene) => {
+            const text = scenes[scene.video];
             const { webm, mp4, poster, width, height } = appVideos[scene.video];
             return (
               <VStack key={scene.video} render={<li />} gap={2}>

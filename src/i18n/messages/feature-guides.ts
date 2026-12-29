@@ -1,3 +1,4 @@
+import type { WeatherSceneKey } from '@/features/feature-guides/data/guide-videos';
 import type { GuideScreenCopy } from '@/features/feature-guides/domains/feature-guide.model';
 import type { PlanComparison } from '@/features/feature-guides/domains/plan-comparison.model';
 
@@ -37,8 +38,7 @@ type WeatherGuideContent = Omit<FeatureGuideContent, 'plans'> & {
     rows: { when: string; shows: string }[];
     note: string;
   };
-  /** 움직이는 날씨 장면. data/guide-videos.ts의 weatherSceneVideos와 같은 순서다. */
-  scenes: { name: string; alt: string }[];
+  scenes: Record<WeatherSceneKey, { name: string; alt: string }>;
   /** 장면 옆의 Android 전체 화면 */
   scenePhone: { alt: string; caption: string };
 };
@@ -1091,80 +1091,80 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             },
           ],
           cardDescription: '비와 겹치는 할\u00a0일을 미리 알려\u00a0줘요.',
-          scenes: [
-            {
+          scenes: {
+            'weather-clear-night': {
               name: '맑음',
               alt: '밤하늘에 달과 별이 뜬 ‘맑음’ 날씨 장면',
             },
-            {
+            'weather-mostly-clear': {
               name: '대체로 맑음',
               alt: '파란 하늘에 해가 비치는 ‘대체로 맑음’ 날씨 장면',
             },
-            {
+            'weather-partly-cloudy': {
               name: '구름 조금',
               alt: '파란 하늘에 구름이 조금 흘러가는 ‘구름 조금’ 날씨 장면',
             },
-            {
+            'weather-mostly-cloudy': {
               name: '구름 많음',
               alt: '구름이 하늘을 덮어 가는 ‘구름 많음’ 날씨 장면',
             },
-            {
+            'weather-cloudy': {
               name: '흐림',
               alt: '회색 구름이 낮게 깔린 ‘흐림’ 날씨 장면',
             },
-            {
+            'weather-foggy': {
               name: '안개',
               alt: '뿌연 안개가 천천히 흘러가는 ‘안개’ 날씨 장면',
             },
-            {
+            'weather-hazy': {
               name: '뿌연 하늘',
               alt: '누런 먼지가 떠다니는 ‘뿌연 하늘’ 날씨 장면',
             },
-            {
+            'weather-windy': {
               name: '강한 바람',
               alt: '나뭇잎이 바람에 날리는 ‘강한 바람’ 날씨 장면',
             },
-            {
+            'weather-drizzle': {
               name: '이슬비',
               alt: '가는 빗방울이 떨어지는 ‘이슬비’ 날씨 장면',
             },
-            {
+            'weather-rain-night': {
               name: '비',
               alt: '어두운 밤에 빗줄기가 내리는 ‘비’ 날씨 장면',
             },
-            {
+            'weather-heavy-rain': {
               name: '폭우',
               alt: '굵은 빗줄기가 쏟아지는 ‘폭우’ 날씨 장면',
             },
-            {
+            'weather-thunderstorms-night': {
               name: '천둥번개',
               alt: '밤하늘에 번개가 번쩍이는 ‘천둥번개’ 날씨 장면',
             },
-            {
+            'weather-sleet': {
               name: '진눈깨비',
               alt: '비와 눈이 섞여 내리는 ‘진눈깨비’ 날씨 장면',
             },
-            {
+            'weather-snow': {
               name: '눈',
               alt: '눈송이가 천천히 내리는 ‘눈’ 날씨 장면',
             },
-            {
+            'weather-heavy-snow': {
               name: '폭설',
               alt: '큰 눈송이가 쏟아지는 ‘폭설’ 날씨 장면',
             },
-            {
+            'weather-hail': {
               name: '우박',
               alt: '얼음 알갱이가 튀어 떨어지는 ‘우박’ 날씨 장면',
             },
-            {
+            'weather-hot': {
               name: '무더위',
               alt: '붉은 하늘에 해가 이글거리는 ‘무더위’ 날씨 장면',
             },
-            {
+            'weather-frigid': {
               name: '강추위',
               alt: '가장자리에 성에가 끼고 눈꽃이 날리는 ‘강추위’ 날씨 장면',
             },
-          ],
+          },
           scenePhone: {
             alt: '비 오는 하늘 아래 비와 겹치는 할\u00a0일 2개가 보이는 Android 아이두 날씨 화면',
             caption: 'Android에서 본 비 오는 날',
@@ -2466,80 +2466,80 @@ export const featureGuidesMessages: Localized<FeatureGuidesMessages> = {
             },
           ],
           cardDescription: 'Know ahead when rain overlaps a to-do.',
-          scenes: [
-            {
+          scenes: {
+            'weather-clear-night': {
               name: 'Clear',
               alt: '“Clear” weather scene with the moon and stars in the night sky',
             },
-            {
+            'weather-mostly-clear': {
               name: 'Mostly clear',
               alt: '“Mostly clear” weather scene with the sun in a blue sky',
             },
-            {
+            'weather-partly-cloudy': {
               name: 'Partly cloudy',
               alt: '“Partly cloudy” weather scene with a few clouds drifting by',
             },
-            {
+            'weather-mostly-cloudy': {
               name: 'Mostly cloudy',
               alt: '“Mostly cloudy” weather scene with clouds filling the sky',
             },
-            {
+            'weather-cloudy': {
               name: 'Cloudy',
               alt: '“Cloudy” weather scene with low gray clouds',
             },
-            {
+            'weather-foggy': {
               name: 'Foggy',
               alt: '“Foggy” weather scene with mist slowly drifting by',
             },
-            {
+            'weather-hazy': {
               name: 'Hazy',
               alt: '“Hazy” weather scene with dust floating in a yellowish sky',
             },
-            {
+            'weather-windy': {
               name: 'Windy',
               alt: '“Windy” weather scene with leaves blowing in the wind',
             },
-            {
+            'weather-drizzle': {
               name: 'Drizzle',
               alt: '“Drizzle” weather scene with fine raindrops',
             },
-            {
+            'weather-rain-night': {
               name: 'Rain',
               alt: '“Rain” weather scene with rain falling at night',
             },
-            {
+            'weather-heavy-rain': {
               name: 'Heavy rain',
               alt: '“Heavy rain” weather scene with heavy rain pouring down',
             },
-            {
+            'weather-thunderstorms-night': {
               name: 'Thunderstorms',
               alt: '“Thunderstorms” weather scene with lightning flashing in the night sky',
             },
-            {
+            'weather-sleet': {
               name: 'Sleet',
               alt: '“Sleet” weather scene with rain and snow falling together',
             },
-            {
+            'weather-snow': {
               name: 'Snow',
               alt: '“Snow” weather scene with snowflakes drifting down',
             },
-            {
+            'weather-heavy-snow': {
               name: 'Heavy snow',
               alt: '“Heavy snow” weather scene with big snowflakes pouring down',
             },
-            {
+            'weather-hail': {
               name: 'Hail',
               alt: '“Hail” weather scene with ice pellets bouncing',
             },
-            {
+            'weather-hot': {
               name: 'Hot',
               alt: '“Hot” weather scene with a blazing sun in a red sky',
             },
-            {
+            'weather-frigid': {
               name: 'Freezing',
               alt: '“Freezing” weather scene with frost at the edges and snowflakes swirling',
             },
-          ],
+          },
           scenePhone: {
             alt: 'Aido weather on Android with a rainy sky and 2 to-dos that overlap with rain',
             caption: 'A rainy day on Android',
