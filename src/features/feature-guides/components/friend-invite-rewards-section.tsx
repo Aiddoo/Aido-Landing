@@ -7,8 +7,6 @@ import { Grid, VStack } from '@/components/ui/layout';
 import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 
-const STAMPED_PAWS = 5;
-
 /** 누가 언제 무엇을 받는지와 지켜야 할 조건 */
 export function FriendInviteRewardsSection({ locale }: { locale: Locale }) {
   const labels = getMessages(locale).featureGuides;
@@ -33,7 +31,7 @@ export function FriendInviteRewardsSection({ locale }: { locale: Locale }) {
       </Grid>
       <Grid align="center" className="mt-3 gap-x-12 gap-y-9 md:grid-cols-[20rem_minmax(0,1fr)]">
         <SketchCard className="mx-auto w-full max-w-80 p-6">
-          <PawBoard stamped={STAMPED_PAWS} label={labels.pawBoardLabel} />
+          <PawBoard label={labels.pawBoardLabel} />
         </SketchCard>
         <VStack align="start" gap={4}>
           <h3 className="font-display text-display-sm">{labels.rewardsLimitsTitle}</h3>

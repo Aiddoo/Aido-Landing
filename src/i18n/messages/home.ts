@@ -3,7 +3,7 @@ import type { ProfileCatKey } from '@/lib/profile-cats';
 import type { Localized } from '../config';
 
 /** 하루의 한 장면. time은 시각, moment는 그때의 상황이다. */
-type DayScene = {
+export type DaySceneContent = {
   time: string;
   moment: string;
   title: string;
@@ -60,13 +60,13 @@ export type HomeMessages = {
       titleLineTwo: string;
       /** 제목에서 색연필로 동그라미 칠 낱말. 제목 안에 그대로 있어야 한다. */
       circledWord: string;
-      morning: DayScene & {
+      morning: DaySceneContent & {
         note: string;
         widgetsLink: string;
         remindersLink: string;
         weatherLink: string;
       };
-      noon: DayScene & {
+      noon: DaySceneContent & {
         /** 말한 내용을 나눈 화면. screenAlt는 말하는 중인 화면이다. */
         splitAlt: string;
         exampleTitle: string;
@@ -76,9 +76,13 @@ export type HomeMessages = {
         repeatLink: string;
         recordingLink: string;
       };
-      afternoon: DayScene & { nudge: NudgeDemoContent; nudgeLink: string; shareLink: string };
-      evening: DayScene & { commentsLink: string };
-      night: DayScene & { premiumNote: string; reportLink: string };
+      afternoon: DaySceneContent & {
+        nudge: NudgeDemoContent;
+        nudgeLink: string;
+        shareLink: string;
+      };
+      evening: DaySceneContent & { commentsLink: string };
+      night: DaySceneContent & { premiumNote: string; reportLink: string };
     };
     calendar: {
       title: string;
@@ -289,7 +293,7 @@ export const homeMessages: Localized<HomeMessages> = {
         conditionNote:
           '친구가 가입하고 14일 안에 끝낸 날만 세고, 하루에 여러 개를 끝내도 1일이에요. 보상은 30일마다 최대 30일, 모두 합쳐 90일까지예요.',
         boardTitle: '발자국 판',
-        boardSummary: '12칸 중 5칸에 발자국이 찍혔어요',
+        boardSummary: '{capacity}칸 중 {stamped}칸에 발자국이 찍혔어요',
         boardHint: '12칸을 다 채우면 새 판이 열려요',
         guideLink: '친구 초대 자세히 보기',
       },
@@ -565,7 +569,7 @@ export const homeMessages: Localized<HomeMessages> = {
         conditionNote:
           'Only days within 14\u00a0days of joining count, and several to-dos on the same day are 1\u00a0day. You can earn up to 30\u00a0days of Premium every 30\u00a0days, and 90\u00a0days in\u00a0total.',
         boardTitle: 'Paw print board',
-        boardSummary: '5 of 12 paw prints added',
+        boardSummary: '{stamped} of {capacity} paw prints added',
         boardHint: 'Fill all 12 and a new board opens',
         guideLink: 'How friend invites work',
       },

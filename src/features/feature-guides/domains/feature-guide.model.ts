@@ -1,11 +1,22 @@
 import { zip } from 'es-toolkit';
 
-import type { FeatureGuideSlug } from '../data/feature-guide-routes';
-import { featureGroupIds, type featureGuides } from '../data/feature-guides';
+import type { FeatureGuideSlug, FeatureGuidePath } from '../data/feature-guide-routes';
 import type { GuideScreenKey } from '../data/guide-screens';
 
-export type FeatureGuide = (typeof featureGuides)[number];
+const featureGroupIds = ['plan', 'voice', 'friends', 'daily', 'me'] as const;
 export type FeatureGroupId = (typeof featureGroupIds)[number];
+
+export interface GuideDetails {
+  group: FeatureGroupId;
+  updatedAt: string;
+  screens: readonly [GuideScreenKey, ...GuideScreenKey[]];
+  wideScreens?: readonly GuideScreenKey[];
+}
+
+export interface FeatureGuide extends GuideDetails {
+  slug: FeatureGuideSlug;
+  path: FeatureGuidePath;
+}
 
 export interface FeatureGroup {
   id: FeatureGroupId;
@@ -30,7 +41,7 @@ const groupLeads = {
   friends: 'nudge',
   daily: 'weather',
   me: 'customize',
-} satisfies { [Id in FeatureGroupId]: Extract<FeatureGuide, { group: Id }>['slug'] };
+} satisfies Record<FeatureGroupId, FeatureGuideSlug>;
 
 const relatedGuideSlugs: {
   [Slug in FeatureGuideSlug]: Exclude<FeatureGuideSlug, Slug>[];
@@ -62,11 +73,10 @@ export function requireBySlug(guides: readonly FeatureGuide[], slug: FeatureGuid
 }
 
 export function groupGuides(guides: readonly FeatureGuide[]): FeatureGroup[] {
-  return featureGroupIds.map((id) => ({
-    id,
-    lead: requireBySlug(guides, groupLeads[id]),
-    guides: guides.filter((guide) => guide.group === id),
-  }));
+  return featureGroupIds.map((id) => {
+    const members = guides.filter((guide) => guide.group === id);
+    return { id, guides: members, lead: requireBySlug(members, groupLeads[id]) };
+  });
 }
 
 export function relatedGuides(guide: FeatureGuide, guides: readonly FeatureGuide[]) {
@@ -80,7 +90,7 @@ export function isPremiumOnly(guide: FeatureGuide) {
 export function pairGuideScreens(guide: FeatureGuide, copy: GuideScreenCopy): GuideScreens {
   const [cover, ...examples] = guide.screens;
   const [coverText, ...captions] = copy.screens;
-  const wide = 'wideScreens' in guide ? guide.wideScreens : [];
+  const wide = guide.wideScreens ?? [];
   const descriptions = copy.wideScreens ?? [];
 
   if (examples.length !== captions.length || wide.length !== descriptions.length) {

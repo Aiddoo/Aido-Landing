@@ -90,9 +90,7 @@ describe('기능 가이드', () => {
       // Then
       expect(hero.alt, guide.slug).toBeTruthy();
       expect([hero, ...examples].map(({ screen }) => screen)).toEqual(guide.screens);
-      expect(wide.map(({ screen }) => screen)).toEqual(
-        'wideScreens' in guide ? guide.wideScreens : [],
-      );
+      expect(wide.map(({ screen }) => screen)).toEqual(guide.wideScreens ?? []);
     }
   });
 

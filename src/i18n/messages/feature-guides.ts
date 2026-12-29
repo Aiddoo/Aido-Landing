@@ -1,4 +1,5 @@
 import type { GuideScreenCopy } from '@/features/feature-guides/domains/feature-guide.model';
+import type { PlanComparison } from '@/features/feature-guides/domains/plan-comparison.model';
 
 import type { Localized } from '../config';
 
@@ -44,11 +45,10 @@ type WeatherGuideContent = Omit<FeatureGuideContent, 'plans'> & {
 
 /** 비교 표는 앱 구독 화면의 비교 표와 같은 값이다. 지어내지 않는다. */
 type PremiumGuideContent = FeatureGuideContent & {
-  comparison: {
+  comparison: PlanComparison & {
     title: string;
     caption: string;
     featureLabel: string;
-    rows: { feature: string; free: string; premium: string }[];
   };
 };
 

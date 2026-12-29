@@ -4,14 +4,12 @@ import type { CrayonTone } from '@/components/sketch/crayon-tone';
 import { Doodle, type DoodleProps } from '@/components/sketch/doodle';
 import { TornBand } from '@/components/sketch/torn-band';
 import { Box, HStack, ReadableContent, VStack } from '@/components/ui/layout';
+import type { DaySceneContent } from '@/i18n/messages/home';
 import { cn } from '@/lib/utils';
 
 export interface DaySceneProps {
   tone: CrayonTone;
-  time: string;
-  moment: string;
-  title: string;
-  description: string;
+  content: DaySceneContent;
   /** 시각을 나타내는 그림. 좁은 화면에서는 이 그림만 남는다. */
   doodle: Pick<DoodleProps, 'name' | 'fill' | 'className'>;
   /** 넓은 화면에서만 보이는 배경 그림 */
@@ -27,10 +25,7 @@ export interface DaySceneProps {
 /** 하루 중 한 장면. 시각, 이야기, 앱 화면을 한 줄로 놓는다. */
 export function DayScene({
   tone,
-  time,
-  moment,
-  title,
-  description,
+  content: { time, moment, title, description },
   doodle,
   background,
   visual,

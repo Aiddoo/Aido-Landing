@@ -59,6 +59,8 @@ export function DeviceScreen({
   );
 }
 
+export const HOME_PHONE_SIZES = '(min-width: 1280px) 289px, 233px';
+
 export type HomeScreenProps = Omit<DeviceScreenProps, 'device' | 'src' | 'width' | 'height'> & {
   locale: Locale;
   screen: HomeScreenKey;

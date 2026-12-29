@@ -1,5 +1,6 @@
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
 import { FeatureGuidePolicy } from '@/features/feature-guides/domains/feature-guide.model';
+import { PlanComparisonPolicy } from '@/features/feature-guides/domains/plan-comparison.model';
 import { legalDocumentIds, legalDocuments } from '@/features/legal/data/legal-documents';
 import { latestRelease } from '@/features/updates/data/patch-notes';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
@@ -82,17 +83,14 @@ function factsIn(locale: Locale) {
   const messages = getMessages(locale);
   const { featureGuides, footer, home } = messages;
   const fact = facts[locale];
-  const limits = (plan: 'free' | 'premium') =>
-    featureGuides.guides.premium.comparison.rows
-      .map((row) => `${row.feature} ${row[plan]}`)
-      .join(' / ');
+  const { comparison } = featureGuides.guides.premium;
   return [
     `**${fact.title}**`,
     [
       `- ${fact.app}: ${home.hero.description}`,
       `- ${fact.features}: ${fact.featureList}`,
-      `- ${fact.free}: ${limits('free')}`,
-      `- ${fact.premium}: ${limits('premium')}`,
+      `- ${fact.free}: ${PlanComparisonPolicy.limits(comparison, 'free').join(' / ')}`,
+      `- ${fact.premium}: ${PlanComparisonPolicy.limits(comparison, 'premium').join(' / ')}`,
       `- ${fact.devices}: ${platforms(messages)}`,
       `- ${fact.languages}: ${fact.languageList}`,
       `- ${fact.maker}: ${footer.companyValue}`,

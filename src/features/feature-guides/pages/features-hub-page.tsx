@@ -146,6 +146,7 @@ function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps)
   const { featureHub: hub, featureGuides: labels } = getMessages(locale);
   const text = hub.groups[group.id];
   const { lead } = group;
+  const { hero } = FeatureGuidePolicy.screens(lead, labels.guides[lead.slug]);
   const titleId = `group-${group.id}-title`;
   return (
     <SketchCard
@@ -174,8 +175,8 @@ function FeatureGroupCard({ locale, group, screenFirst }: FeatureGroupCardProps)
       <ScreenPeek className={cn('h-80 self-end md:h-105', screenFirst && 'md:order-first')}>
         <GuideScreen
           locale={locale}
-          screen={lead.screens[0]}
-          alt={labels.guides[lead.slug].screens[0].alt}
+          screen={hero.screen}
+          alt={hero.alt}
           sizes="240px"
           className={cn('w-64', screenFirst ? '-rotate-2' : 'rotate-2')}
         />

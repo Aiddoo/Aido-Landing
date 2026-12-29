@@ -17,6 +17,8 @@ export const featureGuideSlugs = [
 
 export type FeatureGuideSlug = (typeof featureGuideSlugs)[number];
 
-export function featureGuidePath(slug: FeatureGuideSlug): `/features/${FeatureGuideSlug}` {
+export type FeatureGuidePath = `/features/${FeatureGuideSlug}`;
+
+export function featureGuidePath(slug: FeatureGuideSlug): FeatureGuidePath {
   return `/features/${slug}`;
 }
