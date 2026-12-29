@@ -143,22 +143,59 @@ test('메뉴 코드를 못 받으면 기본 메뉴로 대신한다', async ({ pa
   await expect(fallback.getByRole('navigation')).toBeHidden();
 });
 
+async function openMenuWhileReading(page: Page) {
+  const menu = page.locator('[data-slot=mobile-menu]');
+  const trigger = menu.locator('summary');
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight));
+  await expect(trigger).toBeInViewport({ ratio: 1 });
+  await trigger.click();
+  return menu;
+}
+
 test.describe('자바스크립트가 꺼져 있을 때', () => {
-  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  test.use({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+
+  test('다운로드로 바로 이동한 후에도 본문에서 메뉴를 열 수 있다', async ({ page }) => {
+    // Given
+    await page.goto('/ko#download');
+    await expect(page.locator('#download-title')).toBeInViewport();
+
+    // When
+    const menu = await openMenuWhileReading(page);
+
+    // Then
+    await expect(menu.getByRole('link', { name: '기능 소개', exact: true })).toBeInViewport();
+  });
+
+  test('태블릿 머리글에서 다운로드로 이동한 후에도 본문에서 메뉴를 열 수 있다', async ({
+    page,
+  }) => {
+    // Given
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/ko');
+    const header = page.locator('[data-slot=site-header]');
+
+    // When
+    await header.getByRole('link', { name: '앱 다운로드' }).click();
+    await expect(page.locator('#download-title')).toBeInViewport();
+    const menu = await openMenuWhileReading(page);
+
+    // Then
+    await expect(menu.getByRole('link', { name: '기능 소개', exact: true })).toBeInViewport();
+  });
 
   test('본문을 읽다가 고정 메뉴에서 앱 다운로드로 이동해 두 스토어 링크를 누를 수 있다', async ({
     page,
   }) => {
     // Given
-    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/ko');
-    const menu = page.locator('[data-slot=mobile-menu]');
-    const trigger = menu.locator('summary');
 
     // When
-    await page.evaluate(() => window.scrollBy(0, window.innerHeight));
-    await expect(trigger).toBeInViewport({ ratio: 1 });
-    await trigger.click();
+    const menu = await openMenuWhileReading(page);
     await menu.getByRole('link', { name: '앱 다운로드' }).click();
 
     // Then
