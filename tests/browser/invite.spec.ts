@@ -106,13 +106,49 @@ test('초대 코드를 복사한다', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('BCD234');
 });
 
-test('자바스크립트가 꺼져 있어도 초대 코드와 스토어 링크가 보인다', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false, locale: 'ko-KR' });
-  const page = await context.newPage();
-  await page.goto('/i/BCD234');
-  await expect(inviteCode(page)).toHaveText('BCD234');
-  await expect(playLink(page)).toHaveAttribute('href', /BCD234/);
-  await context.close();
+test.describe('자바스크립트가 꺼진 초대 화면', () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const { path, greeting, code } of [
+    { path: '/i/BCD234', greeting: '마루님이 아이두에 초대했어요', code: 'BCD234' },
+    { path: '/en/invite/BCD234', greeting: '마루 invited you to Aido', code: 'BCD234' },
+    { path: '/i/DWN555', greeting: '친구 정보를 불러오지 못했어요', code: 'DWN555' },
+  ]) {
+    test(`${path}는 조회 결과와 사용할 코드를 함께 보여 준다`, async ({ page }) => {
+      // Given
+      const heading = title(page);
+
+      // When
+      await page.goto(path);
+
+      // Then
+      await expect(heading).toHaveText(greeting);
+      await expect(inviteCode(page)).toHaveText(code);
+      await expect(playLink(page)).toHaveAttribute(
+        'href',
+        new RegExp(`referrer=inviteCode%3D${code}`),
+      );
+    });
+  }
+
+  for (const { code, reason } of [
+    { code: 'CHNGD2', reason: '친구가 초대 링크를 새로 만들었어요' },
+    { code: 'NTFND2', reason: '초대 코드를 찾을 수 없어요' },
+    { code: 'BND222', reason: '지금은 초대를 받을 수 없어요' },
+  ]) {
+    test(`${code}는 쓸 수 없는 이유를 알리고 코드와 설치 리퍼러를 숨긴다`, async ({ page }) => {
+      // Given
+      const path = `/i/${code}`;
+
+      // When
+      await page.goto(path);
+
+      // Then
+      await expect(playLink(page)).not.toHaveAttribute('href', /referrer=/);
+      await expect(inviteCode(page)).not.toHaveText(code);
+      await expect(title(page)).toHaveText(reason);
+    });
+  }
 });
 
 for (const { code, reason } of [

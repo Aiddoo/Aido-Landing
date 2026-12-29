@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
 
 import { englishDisplayFont, koreanDisplayFont } from '@/components/fonts/font-assets';
+import { artImages } from '@/components/media/data/art-images';
 import { screenImages } from '@/components/media/data/screen-images';
 import { featureGuides } from '@/features/feature-guides/data/feature-guides';
 import { releaseHighlights } from '@/features/updates/data/release-highlights';
@@ -60,6 +61,10 @@ const sharesHomeImage: ReadonlySet<PublicPath> = new Set([
   '/account-deletion',
 ]);
 
+const imageCandidates = new Set(
+  Object.values({ ...artImages, ...screenImages }).flatMap((srcSet) => srcSet.split(', ')),
+);
+
 describe('렌더링 방식', () => {
   it('빌드한 한영 HTML 주소와 공개 목록, 초대 안내가 정확히 일치한다', async () => {
     // Given
@@ -113,6 +118,44 @@ describe('렌더링 방식', () => {
     const files = await readdir('.next/static/css');
     const styles = await Promise.all(files.map((file) => readBuild(`static/css/${file}`)));
     expect(styles.some((css) => css.includes(koreanDisplayFont))).toBe(true);
+  });
+
+  it('이미지와 미리 받는 파일의 너비가 생성한 WebP의 실제 너비와 일치한다', () => {
+    // Given
+    const candidates = new Set<string>();
+
+    // When
+    for (const { page } of pages) {
+      for (const image of page.document.querySelectorAll('img[srcset], link[imagesrcset]')) {
+        const srcSet = image.getAttribute('srcset') ?? image.getAttribute('imagesrcset') ?? '';
+        for (const candidate of srcSet.split(',')) candidates.add(candidate.trim());
+      }
+    }
+
+    // Then
+    expect([...candidates].filter((candidate) => !imageCandidates.has(candidate))).toEqual([]);
+  });
+
+  it('기능과 버전별 공유 카드의 대체 문구에 해당 언어의 표지 제목이 있다', () => {
+    // Given
+    const covers = pages.flatMap(({ locale, path, page, route }) => {
+      const guide = featureGuides.find((item) => item.path === path);
+      const release = releaseHighlights.find((item) => item.path === path);
+      if (guide)
+        return [{ page, route, title: getMessages(locale).featureGuides.guides[guide.slug].title }];
+      if (release) return [{ page, route, title: release.title[locale] }];
+      return [];
+    });
+
+    // When
+    const missing = covers.filter(({ page, title }) => {
+      const alt = page.meta('og:image:alt');
+      return !alt.includes(title) || alt !== page.meta('twitter:image:alt');
+    });
+
+    // Then
+    expect(covers).toHaveLength(locales.length * (featureGuides.length + releaseHighlights.length));
+    expect(missing.map(({ route }) => route)).toEqual([]);
   });
 
   it('앱 화면 목록과 가이드·패치노트 본문을 브라우저 JavaScript에 싣지 않는다', async () => {
@@ -259,10 +302,20 @@ describe.each(pages)('$route', ({ locale, path, route, page }) => {
       return !(
         image.getAttribute('src')?.startsWith('/responsive/') &&
         image.hasAttribute('srcset') &&
+        image.getAttribute('sizes') &&
         image.hasAttribute('alt') &&
         (isSized || fillsBox)
       );
     });
     expect(broken.map((image) => image.outerHTML)).toEqual([]);
+    const preloads = [...page.document.querySelectorAll('link[rel="preload"][as="image"]')];
+    for (const image of page.document.querySelectorAll('img[fetchpriority="high"]')) {
+      const matches = preloads.filter(
+        (link) =>
+          link.getAttribute('imagesrcset') === image.getAttribute('srcset') &&
+          link.getAttribute('imagesizes') === image.getAttribute('sizes'),
+      );
+      expect(matches, image.getAttribute('src') ?? route).toHaveLength(1);
+    }
   });
 });
