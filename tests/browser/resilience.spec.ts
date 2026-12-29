@@ -53,41 +53,52 @@ test('폰트가 늦게 와도 자리가 밀리지 않고, 다시 방문해도 �
 test.describe('모바일 첫 방문', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test('스크립트가 오기 전 첫 터치로 연 메뉴가 로드 뒤에도 유지된다', async ({ page }) => {
-    // Given
-    const errors = collectErrors(page);
-    const scripts = Promise.withResolvers<void>();
-    await page.route('**/_next/static/chunks/*.js', async (route) => {
-      await scripts.promise;
-      await route.continue();
-    });
-    const menu = page.locator('[data-slot=mobile-menu]');
-    const trigger = menu.getByLabel('메뉴 열기', { exact: true });
-    const features = menu.getByRole('link', { name: '기능 소개', exact: true });
-
-    // When
-    try {
-      await page.goto('/ko', { waitUntil: 'commit' });
-      await expect(trigger).toBeVisible();
-      const point = await trigger.evaluate((element) => {
-        const { x, y, width, height } = element.getBoundingClientRect();
-        return { x: x + width / 2, y: y + height / 2 };
+  for (const closeWith of ['터치', 'Escape']) {
+    test(`스크립트가 오기 전 첫 터치로 연 메뉴를 로드 뒤 ${closeWith}로 닫는다`, async ({
+      page,
+    }) => {
+      // Given
+      const errors = collectErrors(page);
+      const scripts = Promise.withResolvers<void>();
+      await page.route('**/_next/static/chunks/**/*.js', async (route) => {
+        await scripts.promise;
+        await route.continue();
       });
-      await page.touchscreen.tap(point.x, point.y);
-      await expect(features).toBeVisible();
-    } finally {
-      scripts.resolve();
-    }
+      const menu = page.locator('[data-slot=mobile-menu]');
+      const trigger = menu.getByLabel('메뉴 열기', { exact: true });
+      const features = menu.getByRole('link', { name: '기능 소개', exact: true });
 
-    // Then
-    await expect(page.locator('h1 button')).toBeEnabled();
-    await expect(features).toBeVisible();
-    await trigger.tap();
-    await expect(features).toBeHidden();
-    await menu.getByRole('button', { name: '메뉴 열기' }).tap();
-    await expect(page.getByRole('dialog', { name: '메뉴' })).toBeVisible();
-    expect(errors).toEqual([]);
-  });
+      // When
+      try {
+        await page.goto('/ko', { waitUntil: 'commit' });
+        await expect(trigger).toBeVisible();
+        const point = await trigger.evaluate((element) => {
+          const { x, y, width, height } = element.getBoundingClientRect();
+          return { x: x + width / 2, y: y + height / 2 };
+        });
+        await page.touchscreen.tap(point.x, point.y);
+        await expect(features).toBeVisible();
+      } finally {
+        scripts.resolve();
+      }
+
+      // Then
+      await expect(page.locator('h1 button')).toBeEnabled();
+      await expect(features).toBeVisible();
+      if (closeWith === 'Escape') {
+        await features.focus();
+        await page.keyboard.press('Escape');
+      } else {
+        await trigger.tap();
+      }
+      await expect(features).toBeHidden();
+      const sheetTrigger = menu.getByRole('button', { name: '메뉴 열기' });
+      if (closeWith === 'Escape') await expect(sheetTrigger).toBeFocused();
+      await sheetTrigger.tap();
+      await expect(page.getByRole('dialog', { name: '메뉴' })).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
 });
 
 test('메뉴 코드를 못 받으면 기본 메뉴로 대신한다', async ({ page }) => {
