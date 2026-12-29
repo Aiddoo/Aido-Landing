@@ -130,6 +130,11 @@ export type HomeMessages = {
   };
 };
 
+export const aiDataUse: Localized<string> = {
+  ko: 'AI 기능에 동의했을 때만 입력하거나 말한 글을 Anthropic·Google·OpenAI로 보내 처리해요. 음성을 글자로 바꿀 때는 Apple이나 Google의 음성 인식을 쓸 수 있어요. 녹음 파일은 아이두 서버로 보내지 않아요. 동의는 앱에서 언제든 철회할 수\u00a0있어요.',
+  en: 'Only if you agree to AI features, the text you type or say is sent to Anthropic, Google and OpenAI for processing. Apple or Google speech recognition may turn your voice into text. Recordings are never sent to Aido’s servers, and you can withdraw consent in the app\u00a0anytime.',
+};
+
 export const homeMessages: Localized<HomeMessages> = {
   ko: {
     home: {
@@ -386,8 +391,7 @@ export const homeMessages: Localized<HomeMessages> = {
         },
         {
           question: '내가 말한 내용은 어디로 보내져요?',
-          answer:
-            'AI 기능에 동의했을 때만 입력하거나 말한 글을 Anthropic·Google·OpenAI로 보내 처리해요. 음성을 글자로 바꿀 때는 Apple이나 Google의 음성 인식을 쓸 수 있어요. 녹음 파일은 아이두 서버로 보내지 않아요. 동의는 앱에서 언제든 철회할 수\u00a0있어요.',
+          answer: aiDataUse.ko,
         },
         {
           question: '친구를 초대하면 뭘 받아요?',
@@ -662,8 +666,7 @@ export const homeMessages: Localized<HomeMessages> = {
         },
         {
           question: 'Where does what I say get sent?',
-          answer:
-            'Only if you agree to AI features, the text you type or say is sent to Anthropic, Google and OpenAI for processing. Apple or Google speech recognition may turn your voice into text. Recordings are never sent to Aido’s servers, and you can withdraw consent in the app\u00a0anytime.',
+          answer: aiDataUse.en,
         },
         {
           question: 'What do I get for inviting friends?',
