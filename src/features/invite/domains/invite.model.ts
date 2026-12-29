@@ -31,7 +31,10 @@ export type InvitePreview =
   | { status: 'ready'; inviter: Inviter }
   | { status: 'failed'; failure: InvitePreviewFailure };
 
-export type InvitePreviewState = InvitePreview | { status: 'pending' | 'renderError' };
+export interface Invitation {
+  code: InviteCode;
+  preview: InvitePreview;
+}
 
 export function parseInviteCode(segment: string): InviteCode | null {
   const decoded = decodeSegment(segment);
@@ -54,11 +57,11 @@ export function parseInviteCodeFromPathname(pathname: string): InviteCode | null
   return segment === undefined ? null : parseInviteCode(segment);
 }
 
-/** 화면에 보이고 스토어로 넘겨도 되는 코드. 조회만 실패한 코드는 아직 유효할 수 있어 그대로 쓴다. */
-export function getShareableCode(preview: InvitePreviewState, code: InviteCode): InviteCode | null {
-  if (preview.status === 'pending' || preview.status === 'ready') return code;
-  if (preview.status === 'failed' && preview.failure === 'unknown') return code;
-  return null;
+export function getShareableCode(invitation: Invitation | null): InviteCode | null {
+  if (invitation === null) return null;
+  const { code, preview } = invitation;
+  if (preview.status === 'ready') return code;
+  return preview.failure === 'unknown' ? code : null;
 }
 
 export function getInviteStoreLinks(code: InviteCode | null, locale: Locale): StoreLinks {

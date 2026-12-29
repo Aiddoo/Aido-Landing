@@ -121,8 +121,18 @@ describe.each(locales)('%s 초대 스토어 링크', (locale) => {
 });
 
 describe('보여도 되는 코드', () => {
+  it('형식이 잘못돼 조회하지 않은 초대는 코드가 없다', () => {
+    // Given
+    const invitation = null;
+
+    // When
+    const result = InvitePolicy.shareableCode(invitation);
+
+    // Then
+    expect(result).toBeNull();
+  });
+
   it.each([
-    { situation: '조회 중에는', preview: { status: 'pending' } },
     {
       situation: '정상 응답이면',
       preview: { status: 'ready', inviter: { name: '마루', catKey: null } },
@@ -133,7 +143,7 @@ describe('보여도 되는 코드', () => {
     const validCode = inviteCodeSchema.parse('BCD234');
 
     // When
-    const result = InvitePolicy.shareableCode(preview, validCode);
+    const result = InvitePolicy.shareableCode({ code: validCode, preview });
 
     // Then
     expect(result).toBe(validCode);
@@ -143,13 +153,12 @@ describe('보여도 되는 코드', () => {
     { situation: '없는 링크', preview: { status: 'failed', failure: 'notFound' } },
     { situation: '바뀐 코드', preview: { status: 'failed', failure: 'changed' } },
     { situation: '사용 불가', preview: { status: 'failed', failure: 'unavailable' } },
-    { situation: '화면 오류', preview: { status: 'renderError' } },
   ] as const)('$situation 상태에서는 복사와 스토어 전달을 모두 막는다', ({ preview }) => {
     // Given
     const validCode = inviteCodeSchema.parse('BCD234');
 
     // When
-    const result = InvitePolicy.shareableCode(preview, validCode);
+    const result = InvitePolicy.shareableCode({ code: validCode, preview });
 
     // Then
     expect(result).toBeNull();

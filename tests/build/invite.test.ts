@@ -57,23 +57,19 @@ describe('친구 초대', () => {
     expect(image).toMatchObject({ format: 'png', ...shareImageSize });
   });
 
-  it('TanStack Query는 초대 화면에서만 내려받는다', async () => {
+  it('초대 조회 주소가 브라우저 JavaScript에 포함되지 않는다', async () => {
     // Given
-    const chunks: string[] = [];
-    for await (const file of glob('.next/static/chunks/**/*.js'))
-      if ((await readBuild(file.replace('.next/', ''))).includes('No QueryClient set'))
-        chunks.push(file.replace('.next', '/_next'));
+    const chunks = await Array.fromAsync(glob('.next/static/chunks/**/*.js'));
 
     // When
     const leaks: string[] = [];
-    for await (const file of glob('.next/server/app/{ko,en}{,/**/*}.html')) {
-      const html = await readBuild(file.replace('.next/', ''));
-      if (!file.endsWith('/invite.html') && chunks.some((chunk) => html.includes(chunk)))
-        leaks.push(file);
+    for (const file of chunks) {
+      const script = await readBuild(file.replace('.next/', ''));
+      if (script.includes('/v1/invites/')) leaks.push(file);
     }
 
     // Then
-    expect(chunks).not.toHaveLength(0);
+    expect(chunks.length).toBeGreaterThan(0);
     expect(leaks).toEqual([]);
   });
 });

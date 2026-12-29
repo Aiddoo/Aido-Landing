@@ -1,3 +1,4 @@
+import 'server-only';
 import { match } from 'ts-pattern';
 import * as z from 'zod/mini';
 

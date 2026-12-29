@@ -6,27 +6,29 @@ import type { Locale } from '@/i18n/config';
 import { getMessages } from '@/i18n/messages';
 import { localizedPath } from '@/lib/public-routes';
 
-import { InviteActions } from '../components/invite-actions';
+import { InviteCodeCopy } from '../components/invite-code-copy';
 import { InviteGreeting } from '../components/invite-greeting';
 import { InviteLayout } from '../components/invite-layout';
 import { InviteReceipt } from '../components/invite-receipt';
-import type { InviteCode } from '../domains/invite.model';
+import { InviteStoreLinks } from '../components/invite-store-links';
+import { type Invitation, InvitePolicy } from '../domains/invite.model';
 
 export interface InvitePageProps {
   locale: Locale;
-  /** 라우트가 검증한 코드. null이면 형식이 틀린 링크다. */
-  code: InviteCode | null;
+  invitation: Invitation | null;
 }
 
-export function InvitePage({ locale, code }: InvitePageProps) {
+export function InvitePage({ locale, invitation }: InvitePageProps) {
   const { invite, storeButtons, accessibility } = getMessages(locale);
+  const shareableCode = InvitePolicy.shareableCode(invitation);
+
   return (
     <>
       <InviteLayout
         locale={locale}
         brandLabel={invite.brandLabel}
         skipLabel={accessibility.skip}
-        greeting={<InviteGreeting labels={invite} code={code} />}
+        greeting={<InviteGreeting labels={invite} preview={invitation?.preview ?? null} />}
       >
         <InviteReceipt label={invite.receiptLabel}>
           <HStack align="baseline" justify="between" wrap="wrap" className="gap-x-4 gap-y-1">
@@ -45,7 +47,9 @@ export function InvitePage({ locale, code }: InvitePageProps) {
             </Link>
           </p>
           <InviteReceipt.Divider />
-          <InviteActions locale={locale} labels={invite} storeButtons={storeButtons} code={code} />
+          <InviteCodeCopy labels={invite} code={shareableCode} />
+          <InviteReceipt.Divider />
+          <InviteStoreLinks locale={locale} content={storeButtons} code={shareableCode} />
         </InviteReceipt>
         <p className="px-2 text-caption text-muted-foreground">{invite.outdatedNote}</p>
       </InviteLayout>

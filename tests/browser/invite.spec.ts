@@ -5,7 +5,6 @@ import { collectErrors, test } from './support/visitor';
 // 서버가 부르는 API는 support/mock-invite-api.ts가 대신 답한다.
 test.use({ locale: 'ko-KR' });
 
-// 스트리밍하는 동안 화면에 끼우기 전의 숨은 사본이 잠깐 함께 있어 보이는 것만 고른다.
 const title = (page: Page) => page.getByRole('heading', { level: 1 });
 const inviteCode = (page: Page) => page.locator('[data-slot=invite-code]:visible');
 const playLink = (page: Page) => page.locator('a[data-analytics*=google_play]:visible');
@@ -25,6 +24,7 @@ for (const path of [
     const response = await request.get(path);
     expect(response.ok()).toBe(true);
     const headers = response.headers();
+    expect(headers['content-security-policy']).not.toContain('https://api.aido.kr');
     expect(headers['referrer-policy']).toBe('no-referrer');
     expect(headers['cache-control']).toContain('no-store');
     expect(headers['x-robots-tag']).toBe('noindex, nofollow');

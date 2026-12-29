@@ -12,5 +12,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 /** 코드가 없거나 형식이 틀린 초대 링크. proxy가 잘못된 `/i/{코드}`를 이곳으로 보낸다. */
 export default async function Page({ params }: Props) {
-  return <InvitePage locale={resolveLocale((await params).locale)} code={null} />;
+  return <InvitePage locale={resolveLocale((await params).locale)} invitation={null} />;
 }

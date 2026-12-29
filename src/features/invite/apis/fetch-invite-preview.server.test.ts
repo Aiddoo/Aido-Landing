@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { inviteCodeSchema } from '../domains/invite.model';
-import { fetchInvitePreview } from './fetch-invite-preview';
+import { fetchInvitePreview } from './fetch-invite-preview.server';
+
+vi.mock('server-only', () => ({}));
 
 const code = inviteCodeSchema.parse('BCD234');
 

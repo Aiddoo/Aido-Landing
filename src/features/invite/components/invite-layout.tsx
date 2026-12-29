@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { CONTENT_ID } from '@/components/navigation/skip-link';
+import { CrayonPreload } from '@/components/sketch/crayon-preload';
 import { ReadableContent, VStack } from '@/components/ui/layout';
 import type { Locale } from '@/i18n/config';
 
@@ -17,6 +18,7 @@ export interface InviteLayoutProps extends InviteHeaderProps {
 export function InviteLayout({ greeting, children, ...header }: InviteLayoutProps) {
   return (
     <>
+      <CrayonPreload />
       <InviteHeader {...header} />
       <ReadableContent
         id={CONTENT_ID}

@@ -7,7 +7,6 @@ export type InviteMessages = {
     /** 카카오톡 초대 메시지와 링크 미리보기 그림. `\n`은 줄바꿈이다. */
     shareImage: { title: string; description: string };
     brandLabel: string;
-    loadingLabel: string;
     /** `{name}`을 초대한 사람의 닉네임으로 바꾼다. */
     titleTemplate: string;
     titleFallback: string;
@@ -47,7 +46,6 @@ export const inviteMessages: Localized<InviteMessages> = {
         description: '혼자 하면 미루고, 같이 하면 끝내요',
       },
       brandLabel: '아이두 친구 초대',
-      loadingLabel: '초대 정보를 불러오는 중이에요',
       titleTemplate: '{name}님이 아이두에 초대했어요',
       titleFallback: '친구가 아이두에 초대했어요',
       lead: '함께 시작하면 서로의 할\u00a0일을 응원하며 하루를 끝낼 수\u00a0있어요.',
@@ -107,7 +105,6 @@ export const inviteMessages: Localized<InviteMessages> = {
         description: 'Put it off alone, finish it together',
       },
       brandLabel: 'Aido friend invite',
-      loadingLabel: 'Loading your invite',
       titleTemplate: '{name} invited you to Aido',
       titleFallback: 'A friend invited you to Aido',
       lead: 'Start together and cheer each other on until today’s to-dos are\u00a0done.',

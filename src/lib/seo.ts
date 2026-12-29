@@ -51,7 +51,6 @@ export const INSTAGRAM_URL = 'https://www.instagram.com/aiddoo_official/';
 export const YOUTUBE_URL = 'https://www.youtube.com/@aidoapp';
 /** 공식 링크 모음(moyeo). 푸터 링크와 JSON-LD sameAs가 함께 쓴다. */
 export const LINK_HUB_URL = 'https://moyeo.io/@aido.app';
-/** 아이두 API 서버. 초대 미리보기처럼 공개된 읽기 전용 엔드포인트만 브라우저에서 호출한다. */
 export const API_URL = 'https://api.aido.kr';
 
 /** 메타데이터와 사이트맵이 함께 쓰는 hreflang */
