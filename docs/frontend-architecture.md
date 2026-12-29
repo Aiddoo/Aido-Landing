@@ -40,7 +40,7 @@ tests/                      assets, build, browser 검증
 
 - 네트워크와 저장소에서 읽은 값은 `unknown`으로 다룹니다. [초대 API](../src/features/invite/apis/fetch-invite-preview.ts)는 응답 모양을 검증하고 `profileImage`를 `catKey`로 바꿉니다. [초대 모델](../src/features/invite/domains/invite.model.ts)은 `Inviter`의 이름과 허용된 고양이 키만 사용합니다. 새 응답 필드가 추가돼도 클라이언트에 자동으로 넘어가지 않습니다.
 - 런타임 검증이 필요한 모델은 Zod 스키마와 `z.infer`를 함께 둡니다. Git에 적은 정적 자료는 `interface`, 판별 가능한 유니온, `satisfies`로 검사합니다. 언어별 설명 개수나 실제 파일의 존재 여부는 별도로 테스트합니다.
-- 도메인은 React, Next.js, TanStack Query, 화면 컴포넌트에 의존하지 않습니다. 순환 참조와 금지된 import는 [oxlint 설정](../.oxlintrc.json)에서 검사합니다. 타입 좁히기와 `as const`를 활용하고 `as SomeType`, non-null 단언, `any`를 사용하지 않습니다.
+- 도메인은 React, Next.js, TanStack Query, 화면 컴포넌트에 의존하지 않습니다. [oxlint 설정](../.oxlintrc.json)이 순환 참조와 프레임워크·입출력 의존성을 검사합니다. 모델에서 직접 `fetch`, `localStorage`, `Date.now()`, `Math.random()`을 쓰면 오류가 납니다. 타입 좁히기와 `as const`를 활용하고 `as SomeType`, non-null 단언, `any`를 사용하지 않습니다.
 
 | 변경하려는 동작 | 먼저 볼 모델 |
 |---|---|

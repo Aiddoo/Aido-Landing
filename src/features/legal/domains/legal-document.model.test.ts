@@ -1,14 +1,6 @@
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
-import { legalDocuments } from '../data/legal-documents';
 import { LegalDocumentPolicy } from './legal-document.model';
-
-function readDocument(name: string) {
-  return readFileSync(path.join(process.cwd(), 'src/content/legal', name), 'utf8');
-}
 
 describe('LegalDocumentPolicy.parse', () => {
   it('머리말과 조항을 나누고 구분선과 문서 제목은 버린다', () => {
@@ -55,35 +47,5 @@ describe('LegalDocumentPolicy.parse', () => {
 
     // Then
     expect(content).toEqual({ preface: '본문', sections: [] });
-  });
-
-  it.each(Object.values(legalDocuments))(
-    '$file 한영 문서는 조항 수와 고정 주소가 같다',
-    ({ file }) => {
-      // Given
-      const koreanDocument = readDocument(`${file}.md`);
-      const englishDocument = readDocument(`${file}.en.md`);
-
-      // When
-      const ko = LegalDocumentPolicy.parse(koreanDocument);
-      const en = LegalDocumentPolicy.parse(englishDocument);
-
-      // Then
-      expect(ko.sections.length).toBeGreaterThan(0);
-      expect(en.sections.map((section) => section.id)).toEqual(
-        ko.sections.map((section) => section.id),
-      );
-    },
-  );
-
-  it('앱이 여는 개인정보 국외이전 조항 주소를 지킨다', () => {
-    // Given
-    const markdown = readDocument('privacy-policy.md');
-
-    // When
-    const { sections } = LegalDocumentPolicy.parse(markdown);
-
-    // Then
-    expect(sections.filter((section) => section.id === 'overseas-transfer')).toHaveLength(1);
   });
 });
