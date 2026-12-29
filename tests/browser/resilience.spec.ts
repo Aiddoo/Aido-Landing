@@ -50,8 +50,42 @@ test('폰트가 늦게 와도 자리가 밀리지 않고, 다시 방문해도 �
   expect(await readLayoutShift()).toBeLessThanOrEqual(GOOD_CLS);
 });
 
+async function delayScripts(page: Page) {
+  const scripts = Promise.withResolvers<void>();
+  await page.route('**/_next/static/chunks/**/*.js', async (route) => {
+    await scripts.promise;
+    await route.continue();
+  });
+  return scripts.resolve;
+}
+
 test.describe('모바일 첫 방문', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('스크립트가 오기 전에 앱 다운로드를 누르면 스토어 버튼이 가려지지 않는다', async ({
+    page,
+  }) => {
+    // Given
+    const releaseScripts = await delayScripts(page);
+    const menu = page.locator('[data-slot=mobile-menu]');
+    const store = page.locator('#download a[href*="apps.apple.com"]');
+
+    // When
+    try {
+      await page.goto('/ko', { waitUntil: 'commit' });
+      await menu.locator('summary').tap();
+      await menu.getByRole('link', { name: '앱 다운로드' }).tap();
+      await expect(page).toHaveURL(/#download$/);
+    } finally {
+      releaseScripts();
+    }
+
+    // Then
+    await expect(page.locator('h1 button')).toBeEnabled();
+    await expect(menu.getByRole('navigation')).toBeHidden();
+    await expect(page.locator('#download-title')).toBeFocused();
+    await store.tap({ trial: true });
+  });
 
   for (const closeWith of ['터치', 'Escape']) {
     test(`스크립트가 오기 전 첫 터치로 연 메뉴를 로드 뒤 ${closeWith}로 닫는다`, async ({
@@ -59,11 +93,7 @@ test.describe('모바일 첫 방문', () => {
     }) => {
       // Given
       const errors = collectErrors(page);
-      const scripts = Promise.withResolvers<void>();
-      await page.route('**/_next/static/chunks/**/*.js', async (route) => {
-        await scripts.promise;
-        await route.continue();
-      });
+      const releaseScripts = await delayScripts(page);
       const menu = page.locator('[data-slot=mobile-menu]');
       const trigger = menu.getByLabel('메뉴 열기', { exact: true });
       const features = menu.getByRole('link', { name: '기능 소개', exact: true });
@@ -79,7 +109,7 @@ test.describe('모바일 첫 방문', () => {
         await page.touchscreen.tap(point.x, point.y);
         await expect(features).toBeVisible();
       } finally {
-        scripts.resolve();
+        releaseScripts();
       }
 
       // Then
@@ -115,6 +145,32 @@ test('메뉴 코드를 못 받으면 기본 메뉴로 대신한다', async ({ pa
 
 test.describe('자바스크립트가 꺼져 있을 때', () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test('기본 메뉴에서 앱 다운로드로 이동해 두 스토어 링크를 누를 수 있다', async ({ page }) => {
+    // Given
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/ko');
+    const menu = page.locator('[data-slot=mobile-menu]');
+
+    // When
+    await menu.locator('summary').click();
+    await menu.getByRole('link', { name: '앱 다운로드' }).click();
+
+    // Then
+    await expect(page).toHaveURL(/#download$/);
+    const stores = page.locator('#download [data-slot=store-buttons] a');
+    await expect(stores).toHaveCount(2);
+    await expect
+      .poll(() =>
+        stores.evaluateAll((links) =>
+          links.map((link) => {
+            const { x, y, width, height } = link.getBoundingClientRect();
+            return link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+          }),
+        ),
+      )
+      .toEqual([true, true]);
+  });
 
   test('메뉴와 FAQ가 열린다', async ({ page }) => {
     await page.goto('/ko');
