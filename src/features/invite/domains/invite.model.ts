@@ -1,6 +1,7 @@
 import * as z from 'zod/mini';
 
 import type { Locale } from '@/i18n/config';
+import { decodeUrlComponent } from '@/lib/decode-url-component';
 import { INVITE_LINK_PATTERN } from '@/lib/invite-link';
 import { profileCatKeys, profileCats } from '@/lib/profile-cats';
 import { getDownloadLinks, type StoreLinks } from '@/lib/seo';
@@ -36,19 +37,11 @@ export interface Invitation {
 }
 
 export function parseInviteCode(segment: string): InviteCode | null {
-  const decoded = decodeSegment(segment);
+  const decoded = decodeUrlComponent(segment);
   // 대문자로 바꾸면 ß처럼 허용한 영문자로 변하는 문자가 있다.
   if (decoded === null || /[^A-Za-z0-9\s-]/.test(decoded)) return null;
   const result = inviteCodeSchema.safeParse(decoded.replaceAll(/[\s-]/g, '').toUpperCase());
   return result.success ? result.data : null;
-}
-
-function decodeSegment(segment: string) {
-  try {
-    return decodeURIComponent(segment);
-  } catch {
-    return null;
-  }
 }
 
 export function parseInviteCodeFromPathname(pathname: string): InviteCode | null {
