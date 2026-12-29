@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { buttonVariants } from '@/components/ui/button-variants';
 import { Box } from '@/components/ui/layout';
+import { DOWNLOAD_ID } from '@/lib/public-routes';
 import { cn } from '@/lib/utils';
 
 import { MobileMenuLinks, type MobileMenuLinksProps } from './mobile-menu-links';
@@ -40,7 +41,7 @@ export function MobileMenu(props: MobileMenuProps) {
       ) : (
         <StaticMenu
           {...props}
-          onClosed={(focused) => {
+          onReadyForSheet={(focused) => {
             restoreFocus.current = focused;
             setEnhanced(true);
           }}
@@ -119,18 +120,20 @@ function useSheetMenu(requested: boolean) {
 
 interface StaticMenuProps extends MobileMenuLinksProps {
   open?: boolean;
-  onClosed?: (focused: boolean) => void;
+  onReadyForSheet?: (focused: boolean) => void;
 }
 
-function StaticMenu({ open, onClosed, ...props }: StaticMenuProps) {
+function StaticMenu({ open, onReadyForSheet, ...props }: StaticMenuProps) {
   const menu = useRef<HTMLDetailsElement>(null);
 
   useLayoutEffect(() => {
     const details = menu.current;
     if (!details) return;
 
-    const enhanceWhenClosed = () => {
-      if (!details.open) onClosed?.(details.matches(':focus-within'));
+    const checkNavigation = () => {
+      const focused = details.matches(':focus-within');
+      const reachedDownload = !focused && window.location.hash === `#${DOWNLOAD_ID}`;
+      if (!details.open || reachedDownload) onReadyForSheet?.(focused);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !details.open) return;
@@ -138,14 +141,14 @@ function StaticMenu({ open, onClosed, ...props }: StaticMenuProps) {
       details.open = false;
     };
 
-    enhanceWhenClosed();
-    details.addEventListener('toggle', enhanceWhenClosed);
+    checkNavigation();
+    details.addEventListener('toggle', checkNavigation);
     details.addEventListener('keydown', closeOnEscape);
     return () => {
-      details.removeEventListener('toggle', enhanceWhenClosed);
+      details.removeEventListener('toggle', checkNavigation);
       details.removeEventListener('keydown', closeOnEscape);
     };
-  }, [onClosed]);
+  }, [onReadyForSheet]);
 
   // 스크립트가 도착하기 전에 사용자가 열면 브라우저가 open 속성을 바꾼다.
   return (

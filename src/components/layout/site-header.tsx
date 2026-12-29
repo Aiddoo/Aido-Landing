@@ -34,7 +34,10 @@ export function SiteHeader({ locale, path }: SiteHeaderProps) {
   return (
     <>
       <SkipLink>{accessibility.skip}</SkipLink>
-      <header data-slot="site-header" className="sketch-rule sticky top-0 z-40 bg-card">
+      <header
+        data-slot="site-header"
+        className="sketch-rule relative top-0 z-40 bg-card has-[[data-slot=mobile-menu-enhanced]]:sticky lg:sticky"
+      >
         <ReadableContent
           render={<HStack align="center" justify="between" gap={3} />}
           gutter="card"
