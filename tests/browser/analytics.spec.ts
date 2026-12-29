@@ -239,6 +239,7 @@ test('비공개 주소를 거쳐 같은 공개 페이지로 돌아오면 두 도
 });
 
 test('저장에 실패하면 알리고 분석 저장을 막아 둔다', async ({ page }) => {
+  // Given
   await mockVendors(page);
   await page.addInitScript(() => {
     Storage.prototype.setItem = () => {
@@ -246,9 +247,16 @@ test('저장에 실패하면 알리고 분석 저장을 막아 둔다', async ({
     };
   });
   await page.goto('/ko');
+
+  // When
   await page.getByRole('button', { name: '허용', exact: true }).click();
+
+  // Then
   await expect(
     page.getByRole('status').filter({ hasText: '선택을 저장하지 못했어요' }),
   ).toBeVisible();
-  expect(await consentCommands(page)).toHaveLength(1);
+  await expect.poll(() => gaEvents(page, 'page_view')).toHaveLength(1);
+  expect(await consentCommands(page)).toEqual([
+    ['consent', 'default', expect.objectContaining({ analytics_storage: 'denied' })],
+  ]);
 });
